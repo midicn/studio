@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "20261231a",
+  "build": "20261231b",
   "files": {
     ".gitattributes": {
       "bytes": 8,
@@ -61,6 +61,10 @@
     "assets/fonts/p.5071456938.478ec383bcf3.woff2": {
       "bytes": 12176,
       "sha256": "478ec383bcf33e050181aa64497e6176465fc3bb749acb74952af746cd7a905f"
+    },
+    "assets/fonts/p.681c8fb6a0.d735da51407c.woff2": {
+      "bytes": 7136,
+      "sha256": "d735da51407c9f58967159a89982f24f05bc4f50945a6713fa653ab0cc2059d5"
     },
     "assets/fonts/p.94a4a4df1a.09d474bcc35e.woff2": {
       "bytes": 12932,
@@ -389,6 +393,10 @@
     "assets/ui/studio-theme.8a531e421dfa.js": {
       "bytes": 24796,
       "sha256": "8a531e421dfa01e6c02cb81c2ae2bb6d9f9b490548e03da333aa2aefa951fd1e"
+    },
+    "assets/ui/studio-theme.aacb4ff67da3.js": {
+      "bytes": 24850,
+      "sha256": "aacb4ff67da36988232e94c1e62cc7335ed0cb87aa9561c9190689abfc971028"
     },
     "assets/ui/studio-tutorials.0aa6b3466206.css": {
       "bytes": 13007,
@@ -1359,12 +1367,12 @@
       "sha256": "756f00b211278accad381d3a20576dae14d7155892f4ba803d630eaf1231110c"
     },
     "file-manifest.json": {
-      "bytes": 42999,
-      "sha256": "028521dfb7ac39a8715efdbe50b0e6176c3f28a9c73097b2f9e2612cb7f36c56"
+      "bytes": 43270,
+      "sha256": "f8e2dffa406ed0f15042d8df08ff8b5fac839b5aabbd5c20e04ab47337c5710f"
     },
     "index.html": {
-      "bytes": 26330,
-      "sha256": "91ba14789327713baae7b3e6aaa91f6a47f24b9fdb53c4cbe49ec4e6b9da6b05"
+      "bytes": 26581,
+      "sha256": "6dec9147e0972144e4503bf87b2ae0be99d083abbd9a85995d9054a0ff87d71c"
     },
     "library.html": {
       "bytes": 22591,
@@ -1396,23 +1404,23 @@
     },
     "release.json": {
       "bytes": 4478,
-      "sha256": "6b753dce8736819730e1b59305fc5772dd3a8b49d6ebabc836723d42915113a8"
+      "sha256": "435f4bda5982800a1cfb2c85b175f346be07a6321046fdee92ff0156772772d3"
     },
     "robots.txt": {
       "bytes": 422,
       "sha256": "9d4251161c24a3a11bb432aeb092067d5347ba244f52b4bedc43ba3a59012cc2"
     },
     "sitemap.xml": {
-      "bytes": 555,
-      "sha256": "912d33e70d843aa0d76ba795554f50bda5efc50146d9c698f9d24b45b3963966"
+      "bytes": 671,
+      "sha256": "e6cd660b9a6f153d69278f1224d627525441ecd4b8c7234742d45e4a7f77a057"
     },
     "sw.js": {
       "bytes": 2701,
       "sha256": "a153cd271354a111650cd76c9aeecf8067798f66b01edec25a4d9f542280aa80"
     },
     "theme.html": {
-      "bytes": 18727,
-      "sha256": "57c9b2505af7496aa3a17cbeb14856be798dfcd163798077e88bdae0fb663dcd"
+      "bytes": 19038,
+      "sha256": "e374e3fc3162a3e38abcc5e824a39df5a9755bf86dc83d90420739e21bae6304"
     },
     "tools/assemble_release.py": {
       "bytes": 7862,
@@ -1427,8 +1435,8 @@
       "sha256": "79bf8021ca09dda4945ceb1f71b91785d179f9cd6bbcd6b7f3c35ed2cd423a57"
     },
     "workbench/index.html": {
-      "bytes": 20757,
-      "sha256": "44f5ec688d2128160cb77e0a91c3b5375dc14316568c07dddb7174561a5d66cb"
+      "bytes": 21176,
+      "sha256": "45de932c9b5bc9f7774c0017619f233fd7cd4916fdf2779e8b39f09652696cd0"
     },
     "workbench/manifest.json": {
       "bytes": 711,
