@@ -1915,24 +1915,68 @@
     var wantDemo = params.get('demo');
     var wantTheme = params.get('theme');
     var wantPipe = params.get('pipeline');
+    var wantModel = params.get('model');
+    var wantPanel = params.get('panel');
     var wantAsset = params.get('asset');
     var wantMv = params.get('mv');
+    function finishDeepLink() {
+      if (wantPanel === 'model') {
+        setActiveTab('models');
+        setTimeout(function () {
+          var el = document.getElementById('wb-models');
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }, 80);
+      }
+    }
     if (wantDemo) {
       var d = ((S.data.demos && S.data.demos.projects) || []).find(function (x) { return x.id === wantDemo || x.theme.theme_id === wantDemo; });
-      if (d) { await openDemo(d.id); return; }
+      if (d) { await openDemo(d.id); finishDeepLink(); return; }
     }
-    if (wantTheme) { await onThemeChange(wantTheme); return; }
+    if (wantTheme) { await onThemeChange(wantTheme); finishDeepLink(); return; }
     if (wantPipe) {
-      if (wantPipe === 'blank') { newBlank(); return; }
+      if (wantPipe === 'blank') { newBlank(); finishDeepLink(); return; }
       var pipe = getPipeline(wantPipe);
-      if (pipe) { await onThemeChange(pipe.theme_id); return; }
+      if (pipe) {
+        await onThemeChange(pipe.theme_id);
+        if (S.project) onPipelineChange(pipe.id);
+        finishDeepLink(); return;
+      }
+      setBanner(t('找不到管线：', 'Pipeline not found: ') + wantPipe + t('；已载入默认项目。', '; loaded the default project instead.'), 'warn');
+    }
+    if (wantModel) {
+      var modelAssets = ((S.data.library && S.data.library.assets) || []).filter(function (x) {
+        return x.release_status === 'open' && x.qa_status === 'pass' && (x.model_slug === wantModel || x.model_id === wantModel);
+      });
+      modelAssets.sort(function (a, b) {
+        return ((b.is_best_pick ? 1 : 0) - (a.is_best_pick ? 1 : 0)) || ((Number(b.total) || 0) - (Number(a.total) || 0));
+      });
+      var ma = modelAssets[0];
+      var modelInfo = ((S.data.licenses && S.data.licenses.models) || []).find(function (x) { return x.slug === wantModel; });
+      if (!ma) {
+        newBlank();
+        setBanner(t('模型 ', 'Model ') + (modelInfo ? modelInfo.name : wantModel) + t(' 在 batch-01 暂无开放下载曲目（ACE Music V1 Flash INT8 的 10 首均为 pending_review，仅可试听）。可到素材库试听，或到部署页按本地部署指导自行生成。', ' has no open downloadable track in batch 01 (all 10 ACE Music V1 Flash INT8 tracks are pending_review, preview only). Audition them in the library or follow the deploy guide to generate locally.'), 'warn', [
+          { label: t('去素材库看试听', 'Audition in library'), onclick: function () { location.href = new URL('library.html?model=' + encodeURIComponent(wantModel), ROOT).href; } },
+          { label: t('去部署指导', 'Deploy guide'), onclick: function () { location.href = new URL('deploy/', ROOT).href; } }
+        ]);
+        finishDeepLink(); return;
+      }
+      var thM = themeById(ma.theme_id);
+      if (!thM) { newBlank(); setBanner(t('找不到模型曲目所属主题：', 'Theme not found for model asset: ') + ma.theme_id, 'bad'); finishDeepLink(); return; }
+      S.project = makeProjectFromTheme(thM, pipelineByIdForTheme(thM));
+      await onThemeChange(ma.theme_id);
+      if (S.project && S.project.theme && S.project.theme.theme_id === ma.theme_id) {
+        S.project.score = scoreFromAsset(ma); S.project.score.preview = ma.preview;
+        afterScoreChange(); saveDraftNow();
+        setBanner(t('已按模型「', 'Loaded for model "') + (modelInfo ? modelInfo.name : wantModel) + t('」载入开放曲目 ', '": open track ') + ma.asset_id + t('（主题 ', ' (topic ') + ma.theme_id + t('）；可在第 04 步替换或继续导出。', '); swap it in step 04 or continue to export.'), 'good');
+      }
+      finishDeepLink(); return;
     }
     if (wantAsset) {
       var a = assetById(wantAsset);
-      if (!a) { newBlank(); setBanner(t('找不到素材：', 'Asset not found: ') + wantAsset, 'bad'); return; }
-      if (a.release_status !== 'open') { newBlank(); setBanner(t('素材 ', 'Asset ') + a.asset_id + t(' 为 pending_review（待人工复核），已锁定，不能加入工作台或导出。', ' is pending_review (awaiting human review) and locked from the workbench/export.'), 'warn'); return; }
+      if (!a) { newBlank(); setBanner(t('找不到素材：', 'Asset not found: ') + wantAsset, 'bad'); finishDeepLink(); return; }
+      if (a.release_status !== 'open') { newBlank(); setBanner(t('素材 ', 'Asset ') + a.asset_id + t(' 为 pending_review（待人工复核），已锁定，不能加入工作台或导出。', ' is pending_review (awaiting human review) and locked from the workbench/export.'), 'warn'); finishDeepLink(); return; }
       var th = themeById(a.theme_id);
-      if (!th) { newBlank(); setBanner(t('找不到素材所属主题：', 'Topic not found for asset: ') + a.theme_id, 'bad'); return; }
+      if (!th) { newBlank(); setBanner(t('找不到素材所属主题：', 'Topic not found for asset: ') + a.theme_id, 'bad'); finishDeepLink(); return; }
       S.project = makeProjectFromTheme(th, pipelineByIdForTheme(th));
       await onThemeChange(a.theme_id);
       if (S.project && S.project.theme && S.project.theme.theme_id === a.theme_id) {
@@ -1940,12 +1984,12 @@
         afterScoreChange(); saveDraftNow();
         setBanner(t('已把素材 ', 'Added asset ') + a.asset_id + t(' 设为配乐；可继续修改模板、画面和字幕。', ' as score; edit template, visual and subtitles as needed.'), 'good');
       }
-      return;
+      finishDeepLink(); return;
     }
     if (wantMv) {
       var m = mvByTheme(wantMv);
-      if (!m) { newBlank(); setBanner(t('找不到 MV：', 'MV not found: ') + wantMv, 'bad'); return; }
-      if (m.release_status !== 'open') { newBlank(); setBanner(t('主题 ', 'Theme ') + wantMv + t(' 的 MV 为 pending_review，已锁定，不能作为画面导出。', ' MV is pending_review and locked from visual export.'), 'warn'); return; }
+      if (!m) { newBlank(); setBanner(t('找不到 MV：', 'MV not found: ') + wantMv, 'bad'); finishDeepLink(); return; }
+      if (m.release_status !== 'open') { newBlank(); setBanner(t('主题 ', 'Theme ') + wantMv + t(' 的 MV 为 pending_review，已锁定，不能作为画面导出。', ' MV is pending_review and locked from visual export.'), 'warn'); finishDeepLink(); return; }
       await onThemeChange(wantMv);
       if (S.project && S.project.theme && S.project.theme.theme_id === wantMv) {
         clearLocalVisualOnly();
@@ -1953,7 +1997,7 @@
         afterVisualChange(); saveDraftNow();
         setBanner(t('已把主题 MV 预告设为画面；配乐为公开首选预览，请按需替换。', 'MV teaser set as visual; score is the public best-pick preview — replace as needed.'), 'good');
       }
-      return;
+      finishDeepLink(); return;
     }
     var draft = loadDraft();
     if (draft) {
@@ -1962,7 +2006,7 @@
       ensureLlmSlot(S.project); syncModelSlots(S.project); S.draftRestored = true;
       renderAll();
       setBanner(t('已恢复上次保存在本浏览器的草稿；新开项目可点“新建空白项目”。', 'Restored the draft saved in this browser; use “New blank project” to start fresh.'), '', [{ label: t('新建空白项目', 'New blank project'), onclick: function () { localStorage.removeItem(LS_DRAFT); newBlank(); } }]);
-      return;
+      finishDeepLink(); return;
     }
     // default: first batch-01 demo if available
     var firstDemo = ((S.data.demos && S.data.demos.projects) || [])[0];
@@ -1972,6 +2016,7 @@
       renderAll();
       setBanner(t('已载入 batch-01 示例工程；可切换主题、模板或新建空白项目。', 'Loaded the first batch-01 demo project; switch topic/template or create a blank project.'), 'good');
     } else { newBlank(); }
+    finishDeepLink();
   }
 
   async function boot() {

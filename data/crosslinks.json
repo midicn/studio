@@ -1,0 +1,1458 @@
+{
+  "version": 1,
+  "generated_by": "music-studio/core/build_crosslinks.py",
+  "source_counts": {
+    "models": 4,
+    "themes_published": 10,
+    "themes_total": 220,
+    "pipelines": 5
+  },
+  "models": {
+    "ace-step-1-5-xl-turbo": {
+      "name": "ACE-Step 1.5 XL Turbo",
+      "article": "https://ai.midicn.com/studio/models/model-ace-step-1-5-xl-turbo/",
+      "library_filter": "https://studio.midicn.com/library.html?model=ace-step-1-5-xl-turbo",
+      "workbench_try": "https://studio.midicn.com/workbench/?model=ace-step-1-5-xl-turbo",
+      "license": "https://studio.midicn.com/license.html#ace-step-1-5-xl-turbo"
+    },
+    "minimax-music-3": {
+      "name": "MiniMax Music 3",
+      "article": "https://ai.midicn.com/studio/models/model-minimax-music-3/",
+      "library_filter": "https://studio.midicn.com/library.html?model=minimax-music-3",
+      "workbench_try": "https://studio.midicn.com/workbench/?model=minimax-music-3",
+      "license": "https://studio.midicn.com/license.html#minimax-music-3"
+    },
+    "ace-music-v1-flash": {
+      "name": "ACE Music V1 Flash INT8",
+      "article": "https://ai.midicn.com/studio/models/model-ace-music-v1-flash/",
+      "library_filter": "https://studio.midicn.com/library.html?model=ace-music-v1-flash",
+      "workbench_try": "https://studio.midicn.com/workbench/?model=ace-music-v1-flash",
+      "license": "https://studio.midicn.com/license.html#ace-music-v1-flash"
+    },
+    "stable-audio-3-medium-base": {
+      "name": "Stable Audio 3 Medium Base",
+      "article": "https://ai.midicn.com/studio/models/model-stable-audio-3-medium-base/",
+      "library_filter": "https://studio.midicn.com/library.html?model=stable-audio-3-medium-base",
+      "workbench_try": "https://studio.midicn.com/workbench/?model=stable-audio-3-medium-base",
+      "license": "https://studio.midicn.com/license.html#stable-audio-3-medium-base"
+    }
+  },
+  "themes": {
+    "1-01": {
+      "published": true,
+      "title": "甜系流行情歌·夏夜告白",
+      "article": "https://ai.midicn.com/studio/theme-1-01/",
+      "studio_url": "https://studio.midicn.com/theme.html?id=1-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-01"
+    },
+    "1-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-02"
+    },
+    "1-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-03"
+    },
+    "1-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-04"
+    },
+    "1-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-05"
+    },
+    "1-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-06"
+    },
+    "1-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-07"
+    },
+    "1-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-08"
+    },
+    "1-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-09"
+    },
+    "1-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=1-10"
+    },
+    "2-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-01"
+    },
+    "2-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-02"
+    },
+    "2-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-03"
+    },
+    "2-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-04"
+    },
+    "2-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-05"
+    },
+    "2-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-06"
+    },
+    "2-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-07"
+    },
+    "2-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-08"
+    },
+    "2-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-09"
+    },
+    "2-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=2-10"
+    },
+    "3-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-01"
+    },
+    "3-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-02"
+    },
+    "3-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-03"
+    },
+    "3-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-04"
+    },
+    "3-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-05"
+    },
+    "3-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-06"
+    },
+    "3-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-07"
+    },
+    "3-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-08"
+    },
+    "3-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-09"
+    },
+    "3-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=3-10"
+    },
+    "4-01": {
+      "published": true,
+      "title": "城市民谣·走过的路",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=4-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-01"
+    },
+    "4-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-02"
+    },
+    "4-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-03"
+    },
+    "4-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-04"
+    },
+    "4-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-05"
+    },
+    "4-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-06"
+    },
+    "4-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-07"
+    },
+    "4-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-08"
+    },
+    "4-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-09"
+    },
+    "4-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=4-10"
+    },
+    "5-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-01"
+    },
+    "5-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-02"
+    },
+    "5-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-03"
+    },
+    "5-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-04"
+    },
+    "5-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-05"
+    },
+    "5-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-06"
+    },
+    "5-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-07"
+    },
+    "5-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-08"
+    },
+    "5-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-09"
+    },
+    "5-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=5-10"
+    },
+    "6-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-01"
+    },
+    "6-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-02"
+    },
+    "6-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-03"
+    },
+    "6-04": {
+      "published": true,
+      "title": "Lo-fi Hip-Hop·深夜书桌",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=6-04",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-04"
+    },
+    "6-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-05"
+    },
+    "6-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-06"
+    },
+    "6-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-07"
+    },
+    "6-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-08"
+    },
+    "6-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-09"
+    },
+    "6-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=6-10"
+    },
+    "7-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-01"
+    },
+    "7-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-02"
+    },
+    "7-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-03"
+    },
+    "7-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-04"
+    },
+    "7-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-05"
+    },
+    "7-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-06"
+    },
+    "7-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-07"
+    },
+    "7-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-08"
+    },
+    "7-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-09"
+    },
+    "7-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=7-10"
+    },
+    "8-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-01"
+    },
+    "8-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-02"
+    },
+    "8-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-03"
+    },
+    "8-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-04"
+    },
+    "8-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-05"
+    },
+    "8-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-06"
+    },
+    "8-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-07"
+    },
+    "8-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-08"
+    },
+    "8-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-09"
+    },
+    "8-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=8-10"
+    },
+    "9-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-01"
+    },
+    "9-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-02"
+    },
+    "9-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-03"
+    },
+    "9-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-04"
+    },
+    "9-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-05"
+    },
+    "9-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-06"
+    },
+    "9-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-07"
+    },
+    "9-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-08"
+    },
+    "9-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-09"
+    },
+    "9-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=9-10"
+    },
+    "10-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-01"
+    },
+    "10-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-02"
+    },
+    "10-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-03"
+    },
+    "10-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-04"
+    },
+    "10-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-05"
+    },
+    "10-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-06"
+    },
+    "10-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-07"
+    },
+    "10-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-08"
+    },
+    "10-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-09"
+    },
+    "10-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=10-10"
+    },
+    "11-01": {
+      "published": true,
+      "title": "House·午夜舞池",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=11-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-01"
+    },
+    "11-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-02"
+    },
+    "11-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-03"
+    },
+    "11-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-04"
+    },
+    "11-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-05"
+    },
+    "11-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-06"
+    },
+    "11-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-07"
+    },
+    "11-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-08"
+    },
+    "11-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-09"
+    },
+    "11-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=11-10"
+    },
+    "12-01": {
+      "published": true,
+      "title": "Synthwave·霓虹公路",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=12-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-01"
+    },
+    "12-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-02"
+    },
+    "12-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-03"
+    },
+    "12-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-04"
+    },
+    "12-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-05"
+    },
+    "12-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-06"
+    },
+    "12-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-07"
+    },
+    "12-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-08"
+    },
+    "12-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-09"
+    },
+    "12-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=12-10"
+    },
+    "13-01": {
+      "published": true,
+      "title": "国风仙侠·御剑凌霄",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=13-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-01"
+    },
+    "13-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-02"
+    },
+    "13-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-03"
+    },
+    "13-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-04"
+    },
+    "13-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-05"
+    },
+    "13-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-06"
+    },
+    "13-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-07"
+    },
+    "13-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-08"
+    },
+    "13-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-09"
+    },
+    "13-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=13-10"
+    },
+    "14-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-01"
+    },
+    "14-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-02"
+    },
+    "14-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-03"
+    },
+    "14-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-04"
+    },
+    "14-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-05"
+    },
+    "14-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-06"
+    },
+    "14-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-07"
+    },
+    "14-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-08"
+    },
+    "14-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-09"
+    },
+    "14-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=14-10"
+    },
+    "15-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-01"
+    },
+    "15-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-02"
+    },
+    "15-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-03"
+    },
+    "15-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-04"
+    },
+    "15-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-05"
+    },
+    "15-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-06"
+    },
+    "15-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-07"
+    },
+    "15-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-08"
+    },
+    "15-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-09"
+    },
+    "15-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=15-10"
+    },
+    "16-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-01"
+    },
+    "16-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-02"
+    },
+    "16-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-03"
+    },
+    "16-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-04"
+    },
+    "16-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-05"
+    },
+    "16-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-06"
+    },
+    "16-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-07"
+    },
+    "16-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-08"
+    },
+    "16-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-09"
+    },
+    "16-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=16-10"
+    },
+    "17-01": {
+      "published": true,
+      "title": "儿歌·云朵找月亮",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=17-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-01"
+    },
+    "17-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-02"
+    },
+    "17-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-03"
+    },
+    "17-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-04"
+    },
+    "17-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-05"
+    },
+    "17-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-06"
+    },
+    "17-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-07"
+    },
+    "17-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-08"
+    },
+    "17-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-09"
+    },
+    "17-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=17-10"
+    },
+    "18-01": {
+      "published": true,
+      "title": "电商广告 Hook·新品上架",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=18-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-01"
+    },
+    "18-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-02"
+    },
+    "18-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-03"
+    },
+    "18-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-04"
+    },
+    "18-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-05"
+    },
+    "18-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-06"
+    },
+    "18-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-07"
+    },
+    "18-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-08"
+    },
+    "18-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-09"
+    },
+    "18-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=18-10"
+    },
+    "19-01": {
+      "published": true,
+      "title": "雨夜书房·Lo-fi 学习",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=19-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-01"
+    },
+    "19-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-02"
+    },
+    "19-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-03"
+    },
+    "19-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-04"
+    },
+    "19-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-05"
+    },
+    "19-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-06"
+    },
+    "19-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-07"
+    },
+    "19-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-08"
+    },
+    "19-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-09"
+    },
+    "19-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=19-10"
+    },
+    "20-01": {
+      "published": true,
+      "title": "像素冒险·启程",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/theme.html?id=20-01",
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-01"
+    },
+    "20-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-02"
+    },
+    "20-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-03"
+    },
+    "20-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-04"
+    },
+    "20-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-05"
+    },
+    "20-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-06"
+    },
+    "20-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-07"
+    },
+    "20-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-08"
+    },
+    "20-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-09"
+    },
+    "20-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=20-10"
+    },
+    "21-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-01"
+    },
+    "21-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-02"
+    },
+    "21-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-03"
+    },
+    "21-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-04"
+    },
+    "21-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-05"
+    },
+    "21-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-06"
+    },
+    "21-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-07"
+    },
+    "21-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-08"
+    },
+    "21-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-09"
+    },
+    "21-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=21-10"
+    },
+    "22-01": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-01"
+    },
+    "22-02": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-02"
+    },
+    "22-03": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-03"
+    },
+    "22-04": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-04"
+    },
+    "22-05": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-05"
+    },
+    "22-06": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-06"
+    },
+    "22-07": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-07"
+    },
+    "22-08": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-08"
+    },
+    "22-09": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-09"
+    },
+    "22-10": {
+      "published": false,
+      "article": null,
+      "studio_url": null,
+      "workbench_url": "https://studio.midicn.com/workbench/?theme=22-10"
+    }
+  },
+  "pipelines": {
+    "vocal-pop-48s": {
+      "title": "人声流行 · 48 秒 12 镜示范",
+      "article": "https://ai.midicn.com/studio/pipelines/vocal-pop-48s/",
+      "studio_url": "https://studio.midicn.com/pipelines/#vocal-pop-48s",
+      "workbench_url": "https://studio.midicn.com/workbench/?pipeline=vocal-pop-48s"
+    },
+    "vocal-folk-48s": {
+      "title": "人声民谣 · 48 秒 12 镜示范",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/pipelines/#vocal-folk-48s",
+      "workbench_url": "https://studio.midicn.com/workbench/?pipeline=vocal-folk-48s"
+    },
+    "kids-animation-48s": {
+      "title": "儿歌动画 · 48 秒 12 镜示范",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/pipelines/#kids-animation-48s",
+      "workbench_url": "https://studio.midicn.com/workbench/?pipeline=kids-animation-48s"
+    },
+    "commercial-hook-28s": {
+      "title": "商业短视频 Hook · 28 秒 7 镜示范",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/pipelines/#commercial-hook-28s",
+      "workbench_url": "https://studio.midicn.com/workbench/?pipeline=commercial-hook-28s"
+    },
+    "instrumental-theme-48s": {
+      "title": "器乐主题 · 48 秒 12 镜示范",
+      "article": null,
+      "studio_url": "https://studio.midicn.com/pipelines/#instrumental-theme-48s",
+      "workbench_url": "https://studio.midicn.com/workbench/?pipeline=instrumental-theme-48s"
+    }
+  },
+  "topics": {
+    "start-here": {
+      "article": "https://ai.midicn.com/studio/learn/00-start-here/",
+      "studio_url": "https://studio.midicn.com/workbench/?demo=demo-1-01"
+    },
+    "models-license": {
+      "article": "https://ai.midicn.com/studio/learn/l01-models-and-license/",
+      "studio_url": "https://studio.midicn.com/library.html"
+    },
+    "first-song": {
+      "article": "https://ai.midicn.com/studio/learn/l02-first-song-workbench/",
+      "studio_url": "https://studio.midicn.com/workbench/?theme=1-01"
+    },
+    "prompt-seed": {
+      "article": "https://ai.midicn.com/studio/learn/l03-prompt-and-seed/",
+      "studio_url": "https://studio.midicn.com/pipelines/"
+    },
+    "local-deploy": {
+      "article": "https://ai.midicn.com/studio/learn/l04-local-deploy/",
+      "studio_url": "https://studio.midicn.com/deploy/"
+    },
+    "api-byok": {
+      "article": "https://ai.midicn.com/studio/learn/l05-api-byok/",
+      "studio_url": "https://studio.midicn.com/workbench/?panel=model"
+    },
+    "compare-master": {
+      "article": "https://ai.midicn.com/studio/learn/l06-compare-and-master/",
+      "studio_url": "https://studio.midicn.com/theme.html?id=1-01"
+    },
+    "make-mv": {
+      "article": "https://ai.midicn.com/studio/learn/l07-make-a-mv/",
+      "studio_url": "https://studio.midicn.com/workbench/?demo=demo-1-01"
+    },
+    "license": {
+      "article": "https://ai.midicn.com/studio/license-and-use/",
+      "studio_url": "https://studio.midicn.com/license.html"
+    },
+    "how-it-works": {
+      "article": "https://ai.midicn.com/studio/how-it-works/",
+      "studio_url": "https://studio.midicn.com/about.html"
+    },
+    "fixes-mv-lyric": {
+      "article": "https://ai.midicn.com/studio/fixes/mv-lyric-sync/",
+      "studio_url": "https://studio.midicn.com/tutorials.html"
+    },
+    "updates": {
+      "article": "https://ai.midicn.com/studio/updates/",
+      "studio_url": "https://studio.midicn.com/about.html"
+    },
+    "pipelines-vocal-pop": {
+      "article": "https://ai.midicn.com/studio/pipelines/vocal-pop-48s/",
+      "studio_url": "https://studio.midicn.com/pipelines/"
+    }
+  }
+}
