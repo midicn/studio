@@ -1,6 +1,6 @@
 {
  "schema": "midicn.studio.pipelines/v1",
- "generated_at": "2026-12-30T15:27:53+08:00",
+ "generated_at": "2026-12-30T16:10:16+08:00",
  "count": 5,
  "scope": "batch-01 示范管线；覆盖 22 个主题分类中的人声/儿歌/商业 Hook/器乐四类代表路线，其余主题沿用同一 S0–S6 流程。",
  "templates": [
@@ -557,7 +557,7 @@
       "preview_s": 25,
       "teaser_s": 15,
       "release_tag": "studio-batch-01",
-      "downloads_status": "packaged_local_pending_upload"
+      "downloads_status": "uploaded_release_verified"
      }
     }
    ],
@@ -572,7 +572,7 @@
     "teaser_s": 15,
     "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
     "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
-    "downloads_status": "packaged_local_pending_upload"
+    "downloads_status": "uploaded_release_verified"
    },
    "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
   },
@@ -1052,7 +1052,7 @@
       "preview_s": 25,
       "teaser_s": 15,
       "release_tag": "studio-batch-01",
-      "downloads_status": "packaged_local_pending_upload"
+      "downloads_status": "uploaded_release_verified"
      }
     }
    ],
@@ -1067,7 +1067,7 @@
     "teaser_s": 15,
     "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
     "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
-    "downloads_status": "packaged_local_pending_upload"
+    "downloads_status": "uploaded_release_verified"
    },
    "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
   },
@@ -1547,7 +1547,7 @@
       "preview_s": 25,
       "teaser_s": 15,
       "release_tag": "studio-batch-01",
-      "downloads_status": "packaged_local_pending_upload"
+      "downloads_status": "uploaded_release_verified"
      }
     }
    ],
@@ -1562,7 +1562,7 @@
     "teaser_s": 15,
     "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
     "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
-    "downloads_status": "packaged_local_pending_upload"
+    "downloads_status": "uploaded_release_verified"
    },
    "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
   },
@@ -2042,7 +2042,7 @@
       "preview_s": 25,
       "teaser_s": 15,
       "release_tag": "studio-batch-01",
-      "downloads_status": "packaged_local_pending_upload"
+      "downloads_status": "uploaded_release_verified"
      }
     }
    ],
@@ -2057,7 +2057,7 @@
     "teaser_s": 15,
     "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
     "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
-    "downloads_status": "packaged_local_pending_upload"
+    "downloads_status": "uploaded_release_verified"
    },
    "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
   },
@@ -2587,7 +2587,7 @@
       "preview_s": 25,
       "teaser_s": 15,
       "release_tag": "studio-batch-01",
-      "downloads_status": "packaged_local_pending_upload"
+      "downloads_status": "uploaded_release_verified"
      }
     }
    ],
@@ -2602,7 +2602,7 @@
     "teaser_s": 15,
     "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
     "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
-    "downloads_status": "packaged_local_pending_upload"
+    "downloads_status": "uploaded_release_verified"
    },
    "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
   }

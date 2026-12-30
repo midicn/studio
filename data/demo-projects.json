@@ -1,6 +1,6 @@
 {
  "schema": "midicn.studio.demo-projects/v1",
- "generated_at": "2026-12-30T15:27:54+08:00",
+ "generated_at": "2026-12-30T16:10:16+08:00",
  "count": 10,
  "note": "由 batch-01 已发布主题的 public_best_pick 生成；15 秒 3 镜示例，示范装配而非原 MV 同步成片。",
  "projects": [
@@ -9,8 +9,8 @@
    "project_version": 1,
    "id": "demo-1-01",
    "name": "甜系流行情歌·夏夜告白 · 工作台示例",
-   "created_at": "2026-12-30T15:27:53+08:00",
-   "updated_at": "2026-12-30T15:27:53+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "vocal-pop-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -175,8 +175,8 @@
    "project_version": 1,
    "id": "demo-11-01",
    "name": "House·午夜舞池 · 工作台示例",
-   "created_at": "2026-12-30T15:27:53+08:00",
-   "updated_at": "2026-12-30T15:27:53+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "instrumental-theme-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -341,8 +341,8 @@
    "project_version": 1,
    "id": "demo-12-01",
    "name": "Synthwave·霓虹公路 · 工作台示例",
-   "created_at": "2026-12-30T15:27:53+08:00",
-   "updated_at": "2026-12-30T15:27:53+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "instrumental-theme-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -507,8 +507,8 @@
    "project_version": 1,
    "id": "demo-13-01",
    "name": "国风仙侠·御剑凌霄 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "instrumental-theme-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -673,8 +673,8 @@
    "project_version": 1,
    "id": "demo-17-01",
    "name": "儿歌·云朵找月亮 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "kids-animation-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -839,8 +839,8 @@
    "project_version": 1,
    "id": "demo-18-01",
    "name": "电商广告 Hook·新品上架 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "commercial-hook-28s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -1005,8 +1005,8 @@
    "project_version": 1,
    "id": "demo-19-01",
    "name": "雨夜书房·Lo-fi 学习 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "instrumental-theme-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -1171,8 +1171,8 @@
    "project_version": 1,
    "id": "demo-20-01",
    "name": "像素冒险·启程 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "instrumental-theme-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -1337,8 +1337,8 @@
    "project_version": 1,
    "id": "demo-4-01",
    "name": "城市民谣·走过的路 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "vocal-folk-48s",
    "pipeline_version": "1.0.0",
    "theme": {
@@ -1503,8 +1503,8 @@
    "project_version": 1,
    "id": "demo-6-04",
    "name": "Lo-fi Hip-Hop·深夜书桌 · 工作台示例",
-   "created_at": "2026-12-30T15:27:54+08:00",
-   "updated_at": "2026-12-30T15:27:54+08:00",
+   "created_at": "2026-12-30T16:10:16+08:00",
+   "updated_at": "2026-12-30T16:10:16+08:00",
    "pipeline_id": "instrumental-theme-48s",
    "pipeline_version": "1.0.0",
    "theme": {

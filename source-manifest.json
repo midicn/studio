@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "studio-20261230d",
+  "build": "studio-20261230e",
   "files": {
     ".github/workflows/deploy.yml": {
       "bytes": 1257,
@@ -372,11 +372,11 @@
     },
     "data/demo-projects.json": {
       "bytes": 48132,
-      "sha256": "ddb38b701af30537170a6556112feff9697b59703ac6a654016a0cd31c14e882"
+      "sha256": "de39142a6bc18b78118eceb27598b85fc0c42e757a5b1597035afdc27fc78790"
     },
     "data/downloads.json": {
-      "bytes": 38347,
-      "sha256": "7c6de02cf4addc67eeabbfb24c929230d5a3277567a1c97c1bcfac4fd0763f1b"
+      "bytes": 38305,
+      "sha256": "73bbe7e772573295a5c986f23a5187b5b6a448b3fa612b78465b5482aa953d8a"
     },
     "data/home.json": {
       "bytes": 26937,
@@ -395,8 +395,8 @@
       "sha256": "667a25ec4ca1b48f2c3b9e8467e4ea59eeaed19e9cd0fd5f756070db8e93b76b"
     },
     "data/pipelines.json": {
-      "bytes": 92690,
-      "sha256": "d0abba475abc7db6a1443d1876de2da4772f6b6bb3df3ae0878c7d8c2d2d8089"
+      "bytes": 92650,
+      "sha256": "ca6df785cee3a8062da41055ddacafb932c2f03738be70f7d4b8eb818f0b495f"
     },
     "data/project-schema.json": {
       "bytes": 8792,
@@ -1304,7 +1304,7 @@
     },
     "file-manifest.json": {
       "bytes": 41293,
-      "sha256": "ac7c9d012e50af3971a408bb336c9c1ff5ddb88b4d619906466cffe7fce147ff"
+      "sha256": "c7dc4ed9f3366d3df5ba8583dba8040c91c2028ac83a0816e1b93f6294c29b41"
     },
     "index.html": {
       "bytes": 26252,
@@ -1340,7 +1340,7 @@
     },
     "release.json": {
       "bytes": 4451,
-      "sha256": "19e89325161c07709a8a871c67b1429d8d4937bbd5bfa3254a39c8d3a417b6d2"
+      "sha256": "9be49109c27fd72f814f9aad854c88b1fdb404c1b8a0e125a51351e306de686e"
     },
     "robots.txt": {
       "bytes": 422,

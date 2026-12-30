@@ -1,12 +1,12 @@
 {
   "schema": "music-studio-downloads/v1",
-  "generated_at": "2026-12-30T13:03:18+08:00",
+  "generated_at": "2026-12-30T16:10:11+08:00",
   "release_repo": "midicn/ai-music-studio",
   "release_tag": "studio-batch-01",
   "base": "https://github.com/midicn/ai-music-studio/releases/download/studio-batch-01/",
-  "uploaded": false,
-  "status": "packaged_local_pending_upload",
-  "note": "资产包已在本地生成并计算 SHA-256；尚未上传 GitHub Release。上传并确认 URL 200 后再把 uploaded 置 true。",
+  "uploaded": true,
+  "status": "uploaded_release_verified",
+  "note": "三个 zip 已上传到 GitHub Release studio-batch-01，下载 URL 与 SHA-256 已校验。",
   "files": {
     "studio-batch-01-open-mp3.zip": {
       "file": "studio-batch-01-open-mp3.zip",
