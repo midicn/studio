@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "20261231b",
+  "build": "20261231c",
   "files": {
     ".gitattributes": {
       "bytes": 8,
@@ -1404,7 +1404,7 @@
     },
     "release.json": {
       "bytes": 4478,
-      "sha256": "435f4bda5982800a1cfb2c85b175f346be07a6321046fdee92ff0156772772d3"
+      "sha256": "837d71671710b92847289a1d5cf2a2193cf193955223693b908b172ad7a86354"
     },
     "robots.txt": {
       "bytes": 422,
