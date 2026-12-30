@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "7-04",
+  "title": "爵士钢琴三重奏·清晨咖啡馆",
+  "title_en": "",
+  "category_slug": "07-jazz-blues",
+  "category_name": "爵士 / 蓝调 / 摇摆",
+  "category_name_en": "Jazz / Blues / Swing",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 100,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "商业空间"
+    ],
+    "style": [
+      "爵士钢琴",
+      "爵士"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "放松",
+      "温暖"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "复古胶片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "商业空间"
+    ],
+    "style": [
+      "爵士钢琴",
+      "爵士"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "放松",
+      "温暖"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "复古胶片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

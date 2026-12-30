@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "11-09",
+  "title": "Hardstyle·能量爆发",
+  "title_en": "",
+  "category_slug": "11-dance-edm",
+  "category_name": "电子舞曲 / 俱乐部 / 节庆电音",
+  "category_name_en": "EDM / Club / Festival",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 128,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": true,
+  "tags": {
+    "purpose": [
+      "运动健身",
+      "舞蹈秀场"
+    ],
+    "style": [
+      "Hardstyle"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "燃",
+      "热血"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "赛博夜景"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 128,
+      "bpm_bin": "120-140",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "运动健身",
+      "舞蹈秀场"
+    ],
+    "style": [
+      "Hardstyle"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "燃",
+      "热血"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "赛博夜景"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 128,
+      "bpm_bin": "120-140",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

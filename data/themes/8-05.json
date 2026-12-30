@@ -1,0 +1,99 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "8-05",
+  "title": "大提琴与钢琴·静夜",
+  "title_en": "",
+  "category_slug": "08-classical-orchestral",
+  "category_name": "古典 / 管弦 / 合唱 / 声乐",
+  "category_name_en": "Classical / Orchestral / Choral / Vocal",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 84,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "影视动画",
+      "纯欣赏"
+    ],
+    "style": [
+      "大提琴",
+      "钢琴",
+      "室内乐"
+    ],
+    "region": [
+      "欧洲"
+    ],
+    "form": [
+      "器乐独奏"
+    ],
+    "mood": [
+      "平静",
+      "空灵",
+      "都市"
+    ],
+    "mv_scene": [
+      "自然纪录",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 84,
+      "bpm_bin": "80-100",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "影视动画",
+      "纯欣赏"
+    ],
+    "style": [
+      "大提琴",
+      "钢琴",
+      "室内乐"
+    ],
+    "region": [
+      "欧洲"
+    ],
+    "form": [
+      "器乐独奏"
+    ],
+    "mood": [
+      "平静",
+      "空灵",
+      "都市"
+    ],
+    "mv_scene": [
+      "自然纪录",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 84,
+      "bpm_bin": "80-100",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

@@ -1,0 +1,1668 @@
+{
+ "schema": "midicn.studio.demo-projects/v1",
+ "generated_at": "2026-12-30T15:27:54+08:00",
+ "count": 10,
+ "note": "由 batch-01 已发布主题的 public_best_pick 生成；15 秒 3 镜示例，示范装配而非原 MV 同步成片。",
+ "projects": [
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-1-01",
+   "name": "甜系流行情歌·夏夜告白 · 工作台示例",
+   "created_at": "2026-12-30T15:27:53+08:00",
+   "updated_at": "2026-12-30T15:27:53+08:00",
+   "pipeline_id": "vocal-pop-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "1-01",
+    "title": "甜系流行情歌·夏夜告白",
+    "title_en": "",
+    "category_slug": "01-mandarin-pop",
+    "category_name": "华语流行人声",
+    "category_name_en": "Mandarin Pop Vocals",
+    "vocal": true,
+    "bpm": 96,
+    "keyscale": "G major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "1-01__minimax-music-3",
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "preview": "assets/studio/previews/1-01/minimax-music-3.mp3",
+    "sha256": "fab5c08183abcd83b9a5407fd960e935fa44ab1067847e16b3ba1f18e3e9b189",
+    "release_status": "open",
+    "license": {
+     "name": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+     "attribution": "界面显著展示 “MiniMax-Music3”",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/1-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "夏日傍晚街角便利店",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "河堤步道与倒影",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "歌手演唱穿插镜头",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "甜系流行情歌·夏夜告白",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · MiniMax Music 3",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "asset_id": "1-01__minimax-music-3",
+     "license": "MiniMax-Music3 Community License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-1-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-11-01",
+   "name": "House·午夜舞池 · 工作台示例",
+   "created_at": "2026-12-30T15:27:53+08:00",
+   "updated_at": "2026-12-30T15:27:53+08:00",
+   "pipeline_id": "instrumental-theme-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "11-01",
+    "title": "House·午夜舞池",
+    "title_en": "",
+    "category_slug": "11-dance-edm",
+    "category_name": "电子舞曲 / 俱乐部 / 节庆电音",
+    "category_name_en": "EDM / Club / Festival",
+    "vocal": false,
+    "bpm": 124,
+    "keyscale": "A minor"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "11-01__ace-step-1-5-xl-turbo",
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "preview": "assets/studio/previews/11-01/ace-step-1-5-xl-turbo.mp3",
+    "sha256": "cd703e4ae62133f8223b068b76c935b40191480de373d8597a336f2d644cc5c1",
+    "release_status": "open",
+    "license": {
+     "name": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "revenue_threshold": null,
+     "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/11-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "霓虹灯球与光束",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "镜面地板反光",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "慢动作旋转独舞",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "House·午夜舞池",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · ACE-Step 1.5 XL Turbo",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "asset_id": "11-01__ace-step-1-5-xl-turbo",
+     "license": "MIT License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-11-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-12-01",
+   "name": "Synthwave·霓虹公路 · 工作台示例",
+   "created_at": "2026-12-30T15:27:53+08:00",
+   "updated_at": "2026-12-30T15:27:53+08:00",
+   "pipeline_id": "instrumental-theme-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "12-01",
+    "title": "Synthwave·霓虹公路",
+    "title_en": "",
+    "category_slug": "12-electronic-ambient",
+    "category_name": "电子氛围 / Synthwave / Chill / 实验",
+    "category_name_en": "Electronic Ambient / Synthwave / Chill / Experimental",
+    "vocal": false,
+    "bpm": 104,
+    "keyscale": "E minor"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "12-01__ace-step-1-5-xl-turbo",
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "preview": "assets/studio/previews/12-01/ace-step-1-5-xl-turbo.mp3",
+    "sha256": "bddb6c25430a641c4a5eceb1b72d3c0a80efb46781046680a456635cdf24d097",
+    "release_status": "open",
+    "license": {
+     "name": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "revenue_threshold": null,
+     "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/12-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "跑车驶向落日地平线",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "车内磁带卡座与仪表盘",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "远景激光公路",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "Synthwave·霓虹公路",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · ACE-Step 1.5 XL Turbo",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "asset_id": "12-01__ace-step-1-5-xl-turbo",
+     "license": "MIT License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-12-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-13-01",
+   "name": "国风仙侠·御剑凌霄 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "instrumental-theme-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "13-01",
+    "title": "国风仙侠·御剑凌霄",
+    "title_en": "",
+    "category_slug": "13-chinese-traditional",
+    "category_name": "国风 / 中华传统 / 戏曲",
+    "category_name_en": "Guofeng / Chinese Traditional / Opera",
+    "vocal": false,
+    "bpm": 92,
+    "keyscale": "D minor"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "13-01__ace-step-1-5-xl-turbo",
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "preview": "assets/studio/previews/13-01/ace-step-1-5-xl-turbo.mp3",
+    "sha256": "2c0963df3801f46c7279af232b0e44a40512e9fcc5385f4ab04346a40292dd75",
+    "release_status": "open",
+    "license": {
+     "name": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "revenue_threshold": null,
+     "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/13-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "云海日出与远山",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "浮空仙岛与虹桥",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "剑光冲霄与落日",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "国风仙侠·御剑凌霄",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · ACE-Step 1.5 XL Turbo",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "asset_id": "13-01__ace-step-1-5-xl-turbo",
+     "license": "MIT License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-13-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-17-01",
+   "name": "儿歌·云朵找月亮 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "kids-animation-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "17-01",
+    "title": "儿歌·云朵找月亮",
+    "title_en": "",
+    "category_slug": "17-kids-family",
+    "category_name": "儿童 / 亲子 / 教育",
+    "category_name_en": "Kids / Family / Education",
+    "vocal": true,
+    "bpm": 96,
+    "keyscale": "C major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "17-01__ace-step-1-5-xl-turbo",
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "preview": "assets/studio/previews/17-01/ace-step-1-5-xl-turbo.mp3",
+    "sha256": "12851f0c83ac01a29f781e75f0427afc4b4d7e1c01935db629c5bf47ea06d00a",
+    "release_status": "open",
+    "license": {
+     "name": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "revenue_threshold": null,
+     "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/17-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "云朵从山那边升起",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "星星池塘和小白兔",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "月光洒满小屋",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "儿歌·云朵找月亮",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · ACE-Step 1.5 XL Turbo",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "asset_id": "17-01__ace-step-1-5-xl-turbo",
+     "license": "MIT License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-17-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-18-01",
+   "name": "电商广告 Hook·新品上架 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "commercial-hook-28s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "18-01",
+    "title": "电商广告 Hook·新品上架",
+    "title_en": "",
+    "category_slug": "18-commercial-brand",
+    "category_name": "商业 / 品牌 / 广告 / 企业",
+    "category_name_en": "Commercial / Brand / Advertising / Corporate",
+    "vocal": true,
+    "bpm": 120,
+    "keyscale": "F major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "18-01__minimax-music-3",
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "preview": "assets/studio/previews/18-01/minimax-music-3.mp3",
+    "sha256": "a9ef9fc4028fbcaa23c282d352726c46d47df9248d726f2cbd2f01beb90ac972",
+    "release_status": "open",
+    "license": {
+     "name": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+     "attribution": "界面显著展示 “MiniMax-Music3”",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/18-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "彩色几何棚拍主视觉",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "彩带与水花",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "结尾 Logo 按钮",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "电商广告 Hook·新品上架",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · MiniMax Music 3",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "asset_id": "18-01__minimax-music-3",
+     "license": "MiniMax-Music3 Community License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-18-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-19-01",
+   "name": "雨夜书房·Lo-fi 学习 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "instrumental-theme-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "19-01",
+    "title": "雨夜书房·Lo-fi 学习",
+    "title_en": "",
+    "category_slug": "19-lifestyle-bgm",
+    "category_name": "生活 / 功能 / 疗愈 BGM",
+    "category_name_en": "Lifestyle / Functional / Healing BGM",
+    "vocal": false,
+    "bpm": 72,
+    "keyscale": "F major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "19-01__minimax-music-3",
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "preview": "assets/studio/previews/19-01/minimax-music-3.mp3",
+    "sha256": "b7733527db721a467a74189a737214e28a25200dd8e6224e33040b1328e691cb",
+    "release_status": "open",
+    "license": {
+     "name": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+     "attribution": "界面显著展示 “MiniMax-Music3”",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "template",
+    "src": null,
+    "muted": true,
+    "loop": false,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "雨夜书房全景",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "窗上雨滴与街灯散景",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "窗外湿漉漉的巷子",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "雨夜书房·Lo-fi 学习",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · MiniMax Music 3",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "asset_id": "19-01__minimax-music-3",
+     "license": "MiniMax-Music3 Community License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "模板背景（无开放 MV 文件）",
+     "asset_id": null,
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。 该主题的 MV 配乐来自 pending_review 曲目，MV 预告未用作示例画面，改用模板背景。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-20-01",
+   "name": "像素冒险·启程 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "instrumental-theme-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "20-01",
+    "title": "像素冒险·启程",
+    "title_en": "",
+    "category_slug": "20-game-interactive",
+    "category_name": "游戏 / 互动音频",
+    "category_name_en": "Game / Interactive Audio",
+    "vocal": false,
+    "bpm": 140,
+    "keyscale": "C major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "20-01__minimax-music-3",
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "preview": "assets/studio/previews/20-01/minimax-music-3.mp3",
+    "sha256": "71de5e306bf00fcea8cf00600ea32efb91018c2a75f08362989ce1abddca56ac",
+    "release_status": "open",
+    "license": {
+     "name": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+     "attribution": "界面显著展示 “MiniMax-Music3”",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/20-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "像素小村庄清晨",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "石桥与溪流",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "像素 HUD 与 START",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "像素冒险·启程",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · MiniMax Music 3",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "asset_id": "20-01__minimax-music-3",
+     "license": "MiniMax-Music3 Community License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-20-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-4-01",
+   "name": "城市民谣·走过的路 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "vocal-folk-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "4-01",
+    "title": "城市民谣·走过的路",
+    "title_en": "",
+    "category_slug": "04-folk-country",
+    "category_name": "民谣 / 乡村 / 唱作",
+    "category_name_en": "Folk / Country / Singer-Songwriter",
+    "vocal": true,
+    "bpm": 84,
+    "keyscale": "D major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "4-01__minimax-music-3",
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "preview": "assets/studio/previews/4-01/minimax-music-3.mp3",
+    "sha256": "ff60cb9ca056926494cfccc4e3ae5e090ec9fc15dccf272e19ad7047dd75762d",
+    "release_status": "open",
+    "license": {
+     "name": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+     "attribution": "界面显著展示 “MiniMax-Music3”",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/4-01/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "老火车站月台",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "黄昏河堤",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "歌手路边弹唱",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "城市民谣·走过的路",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · MiniMax Music 3",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "asset_id": "4-01__minimax-music-3",
+     "license": "MiniMax-Music3 Community License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-4-01",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  },
+  {
+   "schema": "midicn.studio.project/v1",
+   "project_version": 1,
+   "id": "demo-6-04",
+   "name": "Lo-fi Hip-Hop·深夜书桌 · 工作台示例",
+   "created_at": "2026-12-30T15:27:54+08:00",
+   "updated_at": "2026-12-30T15:27:54+08:00",
+   "pipeline_id": "instrumental-theme-48s",
+   "pipeline_version": "1.0.0",
+   "theme": {
+    "theme_id": "6-04",
+    "title": "Lo-fi Hip-Hop·深夜书桌",
+    "title_en": "",
+    "category_slug": "06-hiphop-urban",
+    "category_name": "Hip-Hop / Rap / 都市节拍",
+    "category_name_en": "Hip-Hop / Rap / Urban Beats",
+    "vocal": false,
+    "bpm": 78,
+    "keyscale": "F major"
+   },
+   "template_id": "shots-3x5",
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "score": {
+    "source": "site-library",
+    "asset_id": "6-04__minimax-music-3",
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "preview": "assets/studio/previews/6-04/minimax-music-3.mp3",
+    "sha256": "75a29eb4f37b5719dafcb55342692661c1695035858212526a60224d9f693284",
+    "release_status": "open",
+    "license": {
+     "name": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+     "attribution": "界面显著展示 “MiniMax-Music3”",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+    },
+    "start_s": 0.0,
+    "trim_duration_s": 15.0,
+    "volume": 1.0,
+    "is_preview_excerpt": true
+   },
+   "visual": {
+    "kind": "video",
+    "src": "assets/studio/previews/6-04/mv_teaser_15s.mp4",
+    "muted": true,
+    "loop": true,
+    "fit": "cover",
+    "local_name": null,
+    "sha256": null
+   },
+   "shots": [
+    {
+     "index": 1,
+     "start_s": 0.0,
+     "duration_s": 5.0,
+     "title": "开场",
+     "scene": "雨夜窗边书桌全景",
+     "transition": "cut",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 2,
+     "start_s": 5.0,
+     "duration_s": 5.0,
+     "title": "展开",
+     "scene": "咖啡热气",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    },
+    {
+     "index": 3,
+     "start_s": 10.0,
+     "duration_s": 5.0,
+     "title": "收束",
+     "scene": "雨巷路灯空镜",
+     "transition": "fade",
+     "subtitle_position": "bottom"
+    }
+   ],
+   "subtitles": [
+    {
+     "start_s": 0.3,
+     "end_s": 4.5,
+     "text": "Lo-fi Hip-Hop·深夜书桌",
+     "role": "title",
+     "position": "bottom"
+    },
+    {
+     "start_s": 5.3,
+     "end_s": 9.5,
+     "text": "AI 生成音乐 · MiniMax Music 3",
+     "role": "caption",
+     "position": "bottom"
+    },
+    {
+     "start_s": 10.2,
+     "end_s": 14.5,
+     "text": "示范工程 · 替换素材与字幕后再导出",
+     "role": "caption",
+     "position": "bottom"
+    }
+   ],
+   "subtitle_style": {
+    "font": "Noto Serif SC",
+    "size": 44,
+    "color": "#ffffff",
+    "stroke": "#1b1418",
+    "position": "bottom",
+    "bg": "rgba(20,12,16,0.46)"
+   },
+   "cover": null,
+   "export": {
+    "format": "mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_bitrate": "4 Mbps",
+    "audio_bitrate": "128 kbps",
+    "include_provenance": true
+   },
+   "model_slots": [
+    {
+     "slot": "score",
+     "role": "配乐",
+     "channel": "asset",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "asset_id": "6-04__minimax-music-3",
+     "license": "MiniMax-Music3 Community License"
+    },
+    {
+     "slot": "visual",
+     "role": "画面",
+     "channel": "asset",
+     "name": "MV 预告（15 秒，静音循环）",
+     "asset_id": "mv-preview-6-04",
+     "license": "CC BY 4.0（本站示范工程）"
+    },
+    {
+     "slot": "lyric-asr",
+     "role": "歌词门禁（制作端）",
+     "channel": "builtin",
+     "name": "faster-whisper-small",
+     "model_slug": "faster-whisper-small",
+     "asset_id": null,
+     "license": "MIT"
+    }
+   ],
+   "usage_log": [],
+   "provenance": {
+    "ai_disclosure": "AI 生成：配乐与示范 MV 画面来自 batch-01 本地模型；本示例用于演示工作台装配流程。",
+    "template": "demo:batch-01",
+    "llm": null,
+    "source_batch": "batch-01",
+    "license_card": "license.html"
+   },
+   "notes": "示范工程：配乐为 25 秒站点预览片段（截取前 15 秒用于示例），画面为 15 秒 MV 预告（静音循环）；字幕是本示例的模板文案，不是原 MV 的歌词逐句同步。请替换素材与字幕后导出你的版本。"
+  }
+ ]
+}

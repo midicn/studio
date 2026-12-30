@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "9-08",
+  "title": "西部片·荒野镖客",
+  "title_en": "",
+  "category_slug": "09-film-score",
+  "category_name": "影视配乐 / 预告片 / 戏剧",
+  "category_name_en": "Screen Scoring / Trailers / Drama",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 104,
+  "keyscale": null,
+  "duration_requested_s": 90,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "影视动画",
+      "纯欣赏"
+    ],
+    "style": [
+      "西部片配乐",
+      "影视配乐"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "影视配乐"
+    ],
+    "mood": [
+      "自由",
+      "史诗"
+    ],
+    "mv_scene": [
+      "品牌大片",
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 90,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "影视动画",
+      "纯欣赏"
+    ],
+    "style": [
+      "西部片配乐",
+      "影视配乐"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "影视配乐"
+    ],
+    "mood": [
+      "自由",
+      "史诗"
+    ],
+    "mv_scene": [
+      "品牌大片",
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 90,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

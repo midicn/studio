@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "13-09",
+  "title": "古琴箫·空山新雨",
+  "title_en": "",
+  "category_slug": "13-chinese-traditional",
+  "category_name": "国风 / 中华传统 / 戏曲",
+  "category_name_en": "Guofeng / Chinese Traditional / Opera",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 90,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "文旅非遗"
+    ],
+    "style": [
+      "民乐",
+      "古琴"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "空灵",
+      "平静"
+    ],
+    "mv_scene": [
+      "国风古装",
+      "仙侠奇幻"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 90,
+      "bpm_bin": "80-100",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "文旅非遗"
+    ],
+    "style": [
+      "民乐",
+      "古琴"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "空灵",
+      "平静"
+    ],
+    "mv_scene": [
+      "国风古装",
+      "仙侠奇幻"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 90,
+      "bpm_bin": "80-100",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

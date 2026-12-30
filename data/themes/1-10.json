@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "1-10",
+  "title": "治愈合唱·明天会更好",
+  "title_en": "",
+  "category_slug": "01-mandarin-pop",
+  "category_name": "华语流行人声",
+  "category_name_en": "Mandarin Pop Vocals",
+  "vocal": true,
+  "vocal_type": "合唱",
+  "bpm": 92,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "流行",
+      "合唱"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "合唱"
+    ],
+    "mood": [
+      "希望",
+      "治愈"
+    ],
+    "mv_scene": [
+      "剧情叙事",
+      "歌手演唱"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 92,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "合唱"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "流行",
+      "合唱"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "合唱"
+    ],
+    "mood": [
+      "希望",
+      "治愈"
+    ],
+    "mv_scene": [
+      "剧情叙事",
+      "歌手演唱"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 92,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "合唱"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

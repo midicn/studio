@@ -1,0 +1,598 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": true,
+  "status": "published",
+  "theme_id": "1-01",
+  "title": "甜系流行情歌·夏夜告白",
+  "title_en": "",
+  "category_slug": "01-mandarin-pop",
+  "category_name": "华语流行人声",
+  "category_name_en": "Mandarin Pop Vocals",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 96,
+  "keyscale": "G major",
+  "duration_requested_s": 150.0,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "流行",
+      "抒情"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "甜蜜",
+      "浪漫",
+      "治愈"
+    ],
+    "mv_scene": [
+      "剧情叙事",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 96,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "流行",
+      "抒情"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "甜蜜",
+      "浪漫",
+      "治愈"
+    ],
+    "mv_scene": [
+      "剧情叙事",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 96,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": {
+    "style": "Sweet Mandarin pop love song, bright summery pop with light electro-pop sparkle",
+    "mood": "sweet, romantic, breezy, youthful, shy but excited",
+    "vocal_details": "young female lead vocal, clear sweet light timbre, soft breathy intimacy in verses, lifted airy chorus with light doubled harmonies, natural vibrato, Mandarin Chinese lyrics",
+    "instrumentation": "clean electric guitar arpeggios, warm plucked synth pad, soft round bass, light acoustic-electronic pop drums with crisp claps and shakers, glockenspiel sparkles, subtle Rhodes chords",
+    "arrangement": "short gentle intro with summer-night ambience and guitar arpeggio; Verse 1 intimate with guitar, bass and soft kick; Pre-Chorus adds rising pad and tighter hats; Chorus opens with full pop drums, bass groove, sparkling glockenspiel and a catchy vocal harmony hook; Verse 2 fuller with Rhodes and light percussion; second Chorus adds synth answer phrases; Bridge drops to half-time with warm pad and piano; final Chorus big with layered harmonies and bright countermelody; short sweet Outro on guitar and a whispered vocal tag",
+    "production": "modern glossy Mandarin pop mix, warm low end, crisp airy highs, wide stereo chorus, intimate vocal reverb with light delay, polished radio-ready master",
+    "avoid": "no rap, no heavy distortion, no rock guitars, no EDM drops, no sad or dark tone"
+  },
+  "prompt_master": "Sweet Mandarin pop love song, bright summery pop with light electro-pop sparkle. Mood: sweet, romantic, breezy, youthful, shy but excited. 96 BPM, G major, 4/4 time, target length 150 seconds, language: Mandarin Chinese. Vocal: young female lead vocal, clear sweet light timbre, soft breathy intimacy in verses, lifted airy chorus with light doubled harmonies, natural vibrato, Mandarin Chinese lyrics. Instrumentation: clean electric guitar arpeggios, warm plucked synth pad, soft round bass, light acoustic-electronic pop drums with crisp claps and shakers, glockenspiel sparkles, subtle Rhodes chords. Arrangement: short gentle intro with summer-night ambience and guitar arpeggio; Verse 1 intimate with guitar, bass and soft kick; Pre-Chorus adds rising pad and tighter hats; Chorus opens with full pop drums, bass groove, sparkling glockenspiel and a catchy vocal harmony hook; Verse 2 fuller with Rhodes and light percussion; second Chorus adds synth answer phrases; Bridge drops to half-time with warm pad and piano; final Chorus big with layered harmonies and bright countermelody; short sweet Outro on guitar and a whispered vocal tag. Production: modern glossy Mandarin pop mix, warm low end, crisp airy highs, wide stereo chorus, intimate vocal reverb with light delay, polished radio-ready master. Avoid: no rap, no heavy distortion, no rock guitars, no EDM drops, no sad or dark tone.",
+  "lyrics": "[Intro]\n(蝉鸣与木吉他分解和弦)\n\n[Verse 1]\n晚风把蝉声 吹得很轻\n你走在左边 影子靠得很近\n便利店门口 汽水冒着冰\n我数着路灯 不敢看你的眼睛\n\n[Pre-Chorus]\n你说今晚的星星 像谁的心事\n我攥紧了衣角 练习了千遍的句子\n\n[Chorus]\n趁这夏夜正好 我想对你告白\n把藏了一整个季节的喜欢 都说出来\n你笑起来 像橘子汽水冒泡的节拍\n每一个气泡 都是我心动的公开\n\n[Verse 2]\n操场边的秋千 还荡着余温\n单车后座 绕过慢慢亮起的城\n耳机分你一边 循环着晚风\n你说这条路 今晚好像特别短\n\n[Chorus]\n趁这夏夜正好 我想对你告白\n把藏了一整个季节的喜欢 都说出来\n你笑起来 像橘子汽水冒泡的节拍\n每一个气泡 都是我心动的公开\n\n[Bridge]\n如果明年的夏天 还能并肩走\n我想把这句话 再说一遍给你听\n\n[Chorus]\n趁这夏夜正好 我想对你告白\n把藏了一整个季节的喜欢 都说出来\n你笑起来 像星星落进汽水的节拍\n每一个气泡 都是我心动的公开\n\n[Outro]\n趁这夏夜正好 我喜欢你\n",
+  "mv_direction": {
+    "concept": "夏夜城市告白：女孩下班后穿过便利店与梧桐街灯，在河堤与男孩相遇，夜色渐深，烟花与星光下说出藏了一整个夏天的心事。",
+    "scenes": [
+      "夏日傍晚街角便利店",
+      "梧桐街道与路灯",
+      "天桥远景与城市晚霞",
+      "河堤步道与倒影",
+      "烟花下的告白",
+      "歌手演唱穿插镜头"
+    ],
+    "palette": "粉蓝暮色 + 暖橘霓虹 + 汽水色高光",
+    "style": "明亮清透的青春胶片感，柔和逆光、浅景深、轻微胶片颗粒",
+    "characters": "女主 22 岁清纯甜美（白衬衫/淡黄吊带裙，黑长直）；男主 24 岁干净阳光（白T+浅色衬衫）"
+  },
+  "tracks": [
+    {
+      "asset_id": "1-01__ace-step-1-5-xl-turbo",
+      "theme_id": "1-01",
+      "model_id": "ace-step-1-5-xl-turbo",
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "weight_file": [
+        "diffusion_models\\acestep_v1.5_xl_turbo_bf16.safetensors",
+        "text_encoders\\qwen_4b_ace15.safetensors",
+        "text_encoders\\qwen_0.6b_ace15.safetensors",
+        "vae\\ace_1.5_vae.safetensors"
+      ],
+      "seed": 2026122901,
+      "bpm": 96,
+      "keyscale": "G major",
+      "duration_requested": 150.0,
+      "duration_actual": 150.0,
+      "duration_s": 150.0,
+      "native_sample_rate": 48000,
+      "steps": 8,
+      "cfg": 2.0,
+      "sampler": "euler",
+      "elapsed_s": 27.08,
+      "lufs": -16.0,
+      "true_peak": -4.4,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": {
+        "coverage": 0.92,
+        "lines_matched": 23,
+        "lines_total": 25,
+        "gate_pass": false,
+        "gate_threshold": 1.0,
+        "missing_lines": [
+          2,
+          3
+        ],
+        "token_coverage": 0.8756
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.6,
+      "review_notes": [
+        "歌词完整度门禁未通过：23/25 行被唱到，缺失行 [2, 3]（阈值 100%）"
+      ],
+      "files": {
+        "master": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "flac": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/raw.flac",
+        "recipe": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/recipe.json",
+        "workflow": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/workflow.json",
+        "master_wav": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "raw_flac": "themes/01-mandarin-pop/1-01/models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "asset_card": "themes/01-mandarin-pop/1-01/asset/ace-step-1-5-xl-turbo.md",
+      "tutorial": "themes/01-mandarin-pop/1-01/tutorial/README.md",
+      "export_mp3": "exports/music/1-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "preview": "assets/studio/previews/1-01/ace-step-1-5-xl-turbo.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/1-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "bytes": 6001964
+      },
+      "license": {
+        "name": "MIT License",
+        "short": "MIT",
+        "commercial_use": "allowed_unconditional",
+        "revenue_threshold": null,
+        "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+        "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T12:40:00+08:00"
+    },
+    {
+      "asset_id": "1-01__minimax-music-3",
+      "theme_id": "1-01",
+      "model_id": "minimax-music-3",
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "weight_file": [
+        "diffusion_models\\minimax_music3_dit_int8_convrot.safetensors",
+        "text_encoders\\minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "vae\\minimax_music3_dav.safetensors"
+      ],
+      "seed": 2026122901,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 150.0,
+      "duration_actual": 149.989,
+      "duration_s": 149.989,
+      "native_sample_rate": 44100,
+      "steps": 30,
+      "cfg": 1.7,
+      "sampler": "euler",
+      "elapsed_s": 177.68,
+      "lufs": -16.0,
+      "true_peak": -1.1,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": true,
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 25,
+        "lines_total": 25,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.98
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.6,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.0,
+      "review_notes": [],
+      "files": {
+        "master": "themes/01-mandarin-pop/1-01/models/minimax-music-3/master.wav",
+        "mp3": "themes/01-mandarin-pop/1-01/models/minimax-music-3/music_320k.mp3",
+        "flac": "themes/01-mandarin-pop/1-01/models/minimax-music-3/raw.flac",
+        "recipe": "themes/01-mandarin-pop/1-01/models/minimax-music-3/recipe.json",
+        "workflow": "themes/01-mandarin-pop/1-01/models/minimax-music-3/workflow.json",
+        "master_wav": "themes/01-mandarin-pop/1-01/models/minimax-music-3/master.wav",
+        "raw_flac": "themes/01-mandarin-pop/1-01/models/minimax-music-3/raw.flac"
+      },
+      "asset_card": "themes/01-mandarin-pop/1-01/asset/minimax-music-3.md",
+      "tutorial": "themes/01-mandarin-pop/1-01/tutorial/README.md",
+      "export_mp3": "exports/music/1-01/minimax-music-3/music_320k.mp3",
+      "preview": "assets/studio/previews/1-01/minimax-music-3.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/1-01/minimax-music-3/music_320k.mp3",
+        "bytes": 6001964
+      },
+      "license": {
+        "name": "MiniMax-Music3 Community License",
+        "short": "MiniMax-Music3 Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+        "attribution": "界面显著展示 “MiniMax-Music3”",
+        "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T12:43:07+08:00"
+    },
+    {
+      "asset_id": "1-01__ace-music-v1-flash",
+      "theme_id": "1-01",
+      "model_id": "ace-music-v1-flash",
+      "model_slug": "ace-music-v1-flash",
+      "model_name": "ACE Music V1 Flash INT8",
+      "weight_file": [
+        "checkpoints\\ace_music_v1_flash_int8_convrot.safetensors"
+      ],
+      "seed": 2026122901,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 150.0,
+      "duration_actual": 149.88,
+      "duration_s": 149.88,
+      "native_sample_rate": 48000,
+      "steps": 15,
+      "cfg": "n/a",
+      "sampler": "ab3",
+      "elapsed_s": 42.18,
+      "lufs": -16.0,
+      "true_peak": -2.7,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "pending_review",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 25,
+        "lines_total": 25,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9664
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.1,
+        "flaw_control": 9.5
+      },
+      "total": 45.0,
+      "review_notes": [],
+      "files": {
+        "master": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/master.wav",
+        "mp3": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/music_320k.mp3",
+        "flac": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/raw.flac",
+        "recipe": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/recipe.json",
+        "workflow": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/workflow.json",
+        "master_wav": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/master.wav",
+        "raw_flac": "themes/01-mandarin-pop/1-01/models/ace-music-v1-flash/raw.flac"
+      },
+      "asset_card": "themes/01-mandarin-pop/1-01/asset/ace-music-v1-flash.md",
+      "tutorial": "themes/01-mandarin-pop/1-01/tutorial/README.md",
+      "export_mp3": null,
+      "preview": "assets/studio/previews/1-01/ace-music-v1-flash.mp3",
+      "download": null,
+      "license": {
+        "name": "ACE Music v1 Flash Community License Agreement",
+        "short": "ACE Music v1 Flash Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 500,000 年收入（超出须通知并在 90 天后取得书面授权）",
+        "attribution": "展示 “ACE Music” 并链接 https://acemusic.ai；NOTICE: “ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.”",
+        "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T12:43:58+08:00"
+    }
+  ],
+  "review": {
+    "method": "automated five-dimension proxy review (no human listening) + local ASR lyric completeness gate",
+    "dimension_names": {
+      "fit": "风格/场景贴合度",
+      "arrangement": "编曲层次",
+      "vocal_or_melody": "人声/旋律质量",
+      "dynamics": "动态与情绪推进",
+      "flaw_control": "瑕疵控制"
+    },
+    "ranking": [
+      "minimax-music-3",
+      "ace-music-v1-flash",
+      "ace-step-1-5-xl-turbo"
+    ],
+    "rejected_models": [],
+    "best": {
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "total": 45.0,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.6,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 25,
+        "lines_total": 25,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.98
+      },
+      "audio": {
+        "master_wav": "models/minimax-music-3/master.wav",
+        "mp3": "models/minimax-music-3/music_320k.mp3",
+        "raw_flac": "models/minimax-music-3/raw.flac"
+      }
+    },
+    "public_best": {
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "total": 45.0,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.6,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 25,
+        "lines_total": 25,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.98
+      },
+      "audio": {
+        "master_wav": "models/minimax-music-3/master.wav",
+        "mp3": "models/minimax-music-3/music_320k.mp3",
+        "raw_flac": "models/minimax-music-3/raw.flac"
+      }
+    },
+    "scores": {
+      "ace-step-1-5-xl-turbo": {
+        "total": 45.6,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false,
+        "lyric": {
+          "coverage": 0.92,
+          "lines_matched": 23,
+          "lines_total": 25,
+          "gate_pass": false,
+          "gate_threshold": 1.0,
+          "missing_lines": [
+            2,
+            3
+          ],
+          "token_coverage": 0.8756
+        }
+      },
+      "minimax-music-3": {
+        "total": 45.0,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 8.6,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false,
+        "lyric": {
+          "coverage": 1.0,
+          "lines_matched": 25,
+          "lines_total": 25,
+          "gate_pass": true,
+          "gate_threshold": 1.0,
+          "missing_lines": [],
+          "token_coverage": 0.98
+        }
+      },
+      "ace-music-v1-flash": {
+        "total": 45.0,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.1,
+          "flaw_control": 9.5
+        },
+        "release_status": "pending_review",
+        "rejected": false,
+        "lyric": {
+          "coverage": 1.0,
+          "lines_matched": 25,
+          "lines_total": 25,
+          "gate_pass": true,
+          "gate_threshold": 1.0,
+          "missing_lines": [],
+          "token_coverage": 0.9664
+        }
+      }
+    },
+    "compare_md": "themes/01-mandarin-pop/1-01/review/compare.md"
+  },
+  "best_pick": {
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "total": 45.0,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 8.6,
+      "vocal_or_melody": 8.9,
+      "dynamics": 9.7,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "lyric": {
+      "coverage": 1.0,
+      "lines_matched": 25,
+      "lines_total": 25,
+      "gate_pass": true,
+      "gate_threshold": 1.0,
+      "missing_lines": [],
+      "token_coverage": 0.98
+    },
+    "audio": {
+      "master_wav": "models/minimax-music-3/master.wav",
+      "mp3": "models/minimax-music-3/music_320k.mp3",
+      "raw_flac": "models/minimax-music-3/raw.flac"
+    }
+  },
+  "public_best_pick": {
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "total": 45.0,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 8.6,
+      "vocal_or_melody": 8.9,
+      "dynamics": 9.7,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "lyric": {
+      "coverage": 1.0,
+      "lines_matched": 25,
+      "lines_total": 25,
+      "gate_pass": true,
+      "gate_threshold": 1.0,
+      "missing_lines": [],
+      "token_coverage": 0.98
+    },
+    "audio": {
+      "master_wav": "models/minimax-music-3/master.wav",
+      "mp3": "models/minimax-music-3/music_320k.mp3",
+      "raw_flac": "models/minimax-music-3/raw.flac"
+    }
+  },
+  "best_pick_slug": "minimax-music-3",
+  "public_best_pick_slug": "minimax-music-3",
+  "mv": {
+    "theme_id": "1-01",
+    "title": "甜系流行情歌·夏夜告白",
+    "status": "pass",
+    "duration_s": 48.0,
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "audio_model": "minimax-music-3",
+    "audio_model_slug": "minimax-music-3",
+    "audio_model_name": "MiniMax Music 3",
+    "release_status": "open",
+    "preview": "assets/studio/previews/1-01/mv_teaser_15s.mp4",
+    "download": {
+      "release": "studio-batch-01",
+      "bundle": "studio-batch-01-mv.zip",
+      "path_in_bundle": "mv/1-01/1-01_mv.mp4"
+    },
+    "files": {
+      "mp4": "themes/01-mandarin-pop/1-01/mv/final/1-01_mv.mp4",
+      "cover": "themes/01-mandarin-pop/1-01/mv/final/cover.jpg",
+      "storyboard_md": "themes/01-mandarin-pop/1-01/mv/storyboard.md",
+      "storyboard_jpg": "themes/01-mandarin-pop/1-01/mv/final/storyboard.jpg",
+      "license_card": "themes/01-mandarin-pop/1-01/mv/license-card.md",
+      "qa": "themes/01-mandarin-pop/1-01/mv/qa.json",
+      "subs": "themes/01-mandarin-pop/1-01/mv/subs.ass"
+    },
+    "shot_count": 12,
+    "qa_checks": {
+      "final_exists": true,
+      "decode_ok": true,
+      "resolution_1280x704": true,
+      "fps_24": true,
+      "has_audio_aac_48k": true,
+      "duration_within_0.6s": true,
+      "audio_loudness_ok": true,
+      "cover_exists": true,
+      "storyboard_exists": true,
+      "license_card_exists": true,
+      "all_keyframes": true,
+      "all_shots": true,
+      "subs_ass": true
+    }
+  },
+  "links": {
+    "theme_json": "themes/01-mandarin-pop/1-01/theme.json",
+    "compare_md": "themes/01-mandarin-pop/1-01/review/compare.md",
+    "compare_json": "themes/01-mandarin-pop/1-01/review/compare.json",
+    "best_pick": "themes/01-mandarin-pop/1-01/review/best-pick.json",
+    "license_card": "themes/01-mandarin-pop/1-01/asset/license-card.md",
+    "tutorial": "themes/01-mandarin-pop/1-01/tutorial/README.md"
+  }
+}

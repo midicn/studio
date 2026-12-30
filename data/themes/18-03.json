@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "18-03",
+  "title": "品牌大片·向山而行",
+  "title_en": "",
+  "category_slug": "18-commercial-brand",
+  "category_name": "商业 / 品牌 / 广告 / 企业",
+  "category_name_en": "Commercial / Brand / Advertising / Corporate",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 30,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "广告营销",
+      "品牌企业"
+    ],
+    "style": [
+      "品牌配乐"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "史诗",
+      "自由"
+    ],
+    "mv_scene": [
+      "产品广告",
+      "品牌大片"
+    ],
+    "spec": {
+      "duration_s": 30,
+      "duration_bin": "15-30s",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "广告营销",
+      "品牌企业"
+    ],
+    "style": [
+      "品牌配乐"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "史诗",
+      "自由"
+    ],
+    "mv_scene": [
+      "产品广告",
+      "品牌大片"
+    ],
+    "spec": {
+      "duration_s": 30,
+      "duration_bin": "15-30s",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

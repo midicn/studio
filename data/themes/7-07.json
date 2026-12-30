@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "7-07",
+  "title": "蓝调·密西西比河",
+  "title_en": "",
+  "category_slug": "07-jazz-blues",
+  "category_name": "爵士 / 蓝调 / 摇摆",
+  "category_name_en": "Jazz / Blues / Swing",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 100,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "商业空间",
+      "纯欣赏"
+    ],
+    "style": [
+      "蓝调"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "放松",
+      "复古"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "复古胶片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "商业空间",
+      "纯欣赏"
+    ],
+    "style": [
+      "蓝调"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "放松",
+      "复古"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "复古胶片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

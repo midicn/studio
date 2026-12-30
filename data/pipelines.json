@@ -1,0 +1,2610 @@
+{
+ "schema": "midicn.studio.pipelines/v1",
+ "generated_at": "2026-12-30T15:27:53+08:00",
+ "count": 5,
+ "scope": "batch-01 示范管线；覆盖 22 个主题分类中的人声/儿歌/商业 Hook/器乐四类代表路线，其余主题沿用同一 S0–S6 流程。",
+ "templates": [
+  {
+   "id": "shots-3x5",
+   "title": "3 镜 × 5 秒 · 15 秒示例",
+   "title_en": "3 shots × 5 s · 15 s demo",
+   "shot_count": 3,
+   "shot_s": 5.0,
+   "duration_s": 15.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "use": "demo"
+  },
+  {
+   "id": "shots-7x4",
+   "title": "7 镜 × 4 秒 · 28 秒商业 Hook",
+   "title_en": "7 shots × 4 s · 28 s commercial hook",
+   "shot_count": 7,
+   "shot_s": 4.0,
+   "duration_s": 28.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "use": "hook"
+  },
+  {
+   "id": "shots-12x4",
+   "title": "12 镜 × 4 秒 · 48 秒示范 MV",
+   "title_en": "12 shots × 4 s · 48 s showcase MV",
+   "shot_count": 12,
+   "shot_s": 4.0,
+   "duration_s": 48.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "use": "mv"
+  },
+  {
+   "id": "shots-8x6",
+   "title": "8 镜 × 6 秒 · 48 秒叙事版",
+   "title_en": "8 shots × 6 s · 48 s narrative",
+   "shot_count": 8,
+   "shot_s": 6.0,
+   "duration_s": 48.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 720
+   },
+   "fps": 24,
+   "use": "mv"
+  },
+  {
+   "id": "hook-vertical-15s",
+   "title": "3 镜 × 5 秒 · 15 秒竖屏 Hook",
+   "title_en": "3 shots × 5 s · 15 s vertical hook",
+   "shot_count": 3,
+   "shot_s": 5.0,
+   "duration_s": 15.0,
+   "aspect": "9:16",
+   "resolution": {
+    "width": 720,
+    "height": 1280
+   },
+   "fps": 24,
+   "use": "vertical"
+  }
+ ],
+ "pipelines": [
+  {
+   "id": "vocal-pop-48s",
+   "version": "1.0.0",
+   "title": "人声流行 · 48 秒 12 镜示范",
+   "title_en": "Vocal pop · 48 s / 12 shots",
+   "kind": "vocal",
+   "summary": "华语流行人声：3 个本地音乐模型同题对比 → 自动评审与歌词完整度门禁 → 最佳配选角 → 12 镜、48 秒示范 MV → 许可卡与教程。",
+   "summary_en": "Mandarin pop vocal: 3 local music models on the same brief, automated review and full-lyric gate, best-pick MV with 12 shots / 48 s, then licence cards and tutorial.",
+   "theme_id": "1-01",
+   "theme_title": "甜系流行情歌·夏夜告白",
+   "theme_title_en": "甜系流行情歌·夏夜告白",
+   "category_slug": "01-mandarin-pop",
+   "category_name": "华语流行人声",
+   "category_name_en": "Mandarin Pop Vocals",
+   "template_id": "shots-12x4",
+   "duration_s": 48.0,
+   "shot_count": 12,
+   "shot_s": 4.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 704
+   },
+   "fps": 24,
+   "music_models": [
+    "ace-step-1-5-xl-turbo",
+    "minimax-music-3",
+    "ace-music-v1-flash"
+   ],
+   "model_slots": [
+    {
+     "slot": "music-ace-step-1-5-xl-turbo",
+     "kind": "music",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+     "license": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 12.05,
+      "max": 30.04,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-minimax-music-3",
+     "kind": "music",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+     "license": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 42.17,
+      "max": 201.88,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-ace-music-v1-flash",
+     "kind": "music",
+     "name": "ACE Music V1 Flash INT8",
+     "model_slug": "ace-music-v1-flash",
+     "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+     "license": "ACE Music v1 Flash Community License Agreement",
+     "short": "ACE Music v1 Flash Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "pending_review",
+     "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+     "required": false,
+     "note": "输出默认 pending_review，人工复核前不公开下载",
+     "observed_elapsed_s": {
+      "min": 18.09,
+      "max": 45.21,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "keyframe",
+     "name": "Z-Image Turbo",
+     "version": "z_image_turbo_nvfp4 · 8 steps",
+     "role": "每镜起始关键帧",
+     "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "video",
+     "name": "LTX-2.5 22B distilled NVFP4",
+     "version": "two-stage i2v · 1280×704",
+     "role": "图生视频（每镜连续运动）",
+     "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "lyric-asr",
+     "name": "faster-whisper-small",
+     "version": "faster-whisper 1.2.1 · small",
+     "role": "人声歌词完整度门禁与字幕时间轴",
+     "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    },
+    {
+     "slot": "mux-subtitles",
+     "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+     "version": "ffmpeg 9.0.2 · libass",
+     "role": "母带、字幕烧录与成片合成",
+     "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    }
+   ],
+   "steps": [
+    {
+     "id": "topic-card",
+     "number": 0,
+     "title": "主题卡",
+     "title_en": "Topic card",
+     "role": "input",
+     "description": "从七维标签（用途、风格、地域、形式、情绪、MV 场景、规格）确定主题卡与歌词/曲式；本步不调用在线 LLM。",
+     "description_en": "Lock the topic card and lyric/form from seven tag dimensions; no online LLM is called in this step.",
+     "inputs": [
+      "七维标签",
+      "歌词草稿或器乐情绪方向"
+     ],
+     "outputs": [
+      "theme.json",
+      "lyrics/lyrics.txt",
+      "prompts/master.md"
+     ],
+     "models": [],
+     "params": {
+      "duration_s": 150.0,
+      "bpm": 96,
+      "keyscale": "G major",
+      "vocal": true
+     }
+    },
+    {
+     "id": "compile-prompts",
+     "number": 1,
+     "title": "编译模型提示词",
+     "title_en": "Compile model prompts",
+     "role": "prepare",
+     "description": "用同一份 master brief 编译每个模型入口提示词，保持语义、seed、时长、BPM 与调性一致，确保对比公平。",
+     "description_en": "Compile one entry prompt per model from the same master brief, keeping semantics, seed, duration, BPM and key aligned for a fair comparison.",
+     "inputs": [
+      "prompts/master.md",
+      "model-registry"
+     ],
+     "outputs": [
+      "prompts/<model-slug>.txt ×3"
+     ],
+     "models": [],
+     "params": {
+      "shared_seed": true
+     }
+    },
+    {
+     "id": "generate-music",
+     "number": 2,
+     "title": "同题多模型生成",
+     "title_en": "Multi-model generation",
+     "role": "generate",
+     "description": "逐个本地模型生成同一主题：统一时长/调性/seed，记录模型权重、参数、耗时与原始输出。",
+     "description_en": "Generate the same topic with each local model, recording weights, parameters, elapsed time and raw output.",
+     "inputs": [
+      "主题提示词",
+      "歌词",
+      "seed / BPM / keyscale"
+     ],
+     "outputs": [
+      "raw.flac",
+      "recipe.json",
+      "workflow.json"
+     ],
+     "models": [
+      {
+       "slot": "music-ace-step-1-5-xl-turbo",
+       "kind": "music",
+       "name": "ACE-Step 1.5 XL Turbo",
+       "model_slug": "ace-step-1-5-xl-turbo",
+       "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+       "license": "MIT License",
+       "short": "MIT",
+       "commercial_use": "allowed_unconditional",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 12.05,
+        "max": 30.04,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-minimax-music-3",
+       "kind": "music",
+       "name": "MiniMax Music 3",
+       "model_slug": "minimax-music-3",
+       "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+       "license": "MiniMax-Music3 Community License",
+       "short": "MiniMax-Music3 Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 42.17,
+        "max": 201.88,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-ace-music-v1-flash",
+       "kind": "music",
+       "name": "ACE Music V1 Flash INT8",
+       "model_slug": "ace-music-v1-flash",
+       "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+       "license": "ACE Music v1 Flash Community License Agreement",
+       "short": "ACE Music v1 Flash Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "pending_review",
+       "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+       "required": false,
+       "note": "输出默认 pending_review，人工复核前不公开下载",
+       "observed_elapsed_s": {
+        "min": 18.09,
+        "max": 45.21,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      }
+     ],
+     "params": {
+      "defaults": {
+       "ace-step-1-5-xl-turbo": {
+        "shift": 3.0,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 2.0,
+        "temperature": 0.85,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "generate_audio_codes": true,
+        "timesignature": "4"
+       },
+       "minimax-music-3": {
+        "steps": 30,
+        "cfg": 1.7,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 1.7,
+        "top_k": 50,
+        "tile_size": 1536,
+        "overlap": 64
+       },
+       "ace-music-v1-flash": {
+        "sampler": "ab3",
+        "steps": 15,
+        "use_abc": false,
+        "plan_mode": "use supplied plan / generate",
+        "encode_defaults": {
+         "music_temperature": 1.0,
+         "music_top_k": 100,
+         "music_top_p": 0.95,
+         "music_repetition_penalty": 1.2
+        }
+       }
+      },
+      "model_order": [
+       "ace-step-1-5-xl-turbo",
+       "minimax-music-3",
+       "ace-music-v1-flash"
+      ]
+     }
+    },
+    {
+     "id": "master-qa",
+     "number": 3,
+     "title": "母带与客观 QA",
+     "title_en": "Mastering & objective QA",
+     "role": "review",
+     "description": "统一母带到 48 kHz 立体声、-16 LUFS 附近与真峰值 ≤ -1 dBTP；跑客观 QA 硬门禁；人声主题用本地 ASR 检查歌词 100% 行覆盖。",
+     "description_en": "Master to 48 kHz stereo near -16 LUFS and ≤ -1 dBTP true peak; run objective QA gates; for vocals use local ASR to require every lyric line to be sung.",
+     "inputs": [
+      "raw.flac",
+      "lyrics/lyrics.txt"
+     ],
+     "outputs": [
+      "master.wav",
+      "music_320k.mp3",
+      "qa.json",
+      "review/lyric-check.json"
+     ],
+     "models": [
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "target_lufs": -16.0,
+      "true_peak_dbtp": -1.0,
+      "sample_rate": 48000,
+      "lyric_gate": "100% 行被唱到"
+     }
+    },
+    {
+     "id": "compare-best-pick",
+     "number": 4,
+     "title": "自动评审与首选",
+     "title_en": "Review & best pick",
+     "role": "review",
+     "description": "按贴合度、编曲层次、人声/旋律、动态情绪、瑕疵控制五维打分并排序；同时给出自动首选 best_pick 与只在 open + QA + 歌词门禁曲目中排序的 public_best_pick。",
+     "description_en": "Score five dimensions (fit, arrangement, vocal/melody, dynamics, flaw control); publish best_pick and public_best_pick (open + QA + lyric gate only).",
+     "inputs": [
+      "每模型 master.wav / QA / lyric-check"
+     ],
+     "outputs": [
+      "review/compare.json",
+      "review/compare.md",
+      "review/best-pick.json"
+     ],
+     "models": [],
+     "params": {
+      "dimensions": [
+       "贴合度",
+       "编曲层次",
+       "人声/旋律",
+       "动态情绪",
+       "瑕疵控制"
+      ],
+      "method": "自动声学代理评审（非人工试听）"
+     }
+    },
+    {
+     "id": "mv-production",
+     "number": 5,
+     "title": "关键帧 → 视频 → 字幕",
+     "title_en": "Keyframes → video → subtitles",
+     "role": "generate",
+     "description": "仅最佳配进入画面：每镜生成起始关键帧，再用两阶段图生视频；人声字幕取本地 ASR 对齐时间轴，器乐使用每镜氛围字幕；最后烧录合成并 QA。",
+     "description_en": "Only the best pick enters visuals: one keyframe per shot, two-stage image-to-video, ASR-aligned lyric subtitles for vocals or mood captions for instrumentals, burn-in and QA.",
+     "inputs": [
+      "最佳配 master.wav",
+      "分镜表",
+      "歌词时间轴"
+     ],
+     "outputs": [
+      "mv/final/<tid>_mv.mp4",
+      "cover.jpg",
+      "storyboard.md",
+      "mv/qa.json",
+      "subs.ass"
+     ],
+     "models": [
+      {
+       "slot": "keyframe",
+       "name": "Z-Image Turbo",
+       "version": "z_image_turbo_nvfp4 · 8 steps",
+       "role": "每镜起始关键帧",
+       "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "video",
+       "name": "LTX-2.5 22B distilled NVFP4",
+       "version": "two-stage i2v · 1280×704",
+       "role": "图生视频（每镜连续运动）",
+       "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "width": 1280,
+      "height": 704,
+      "fps": 24,
+      "shot_count": 12,
+      "shot_s": 4.0,
+      "total_s": 48.0
+     }
+    },
+    {
+     "id": "package-publish",
+     "number": 6,
+     "title": "素材打包与发布门禁",
+     "title_en": "Package & publishing gate",
+     "role": "export",
+     "description": "生成素材卡、许可卡、教程、25 秒预览与 15 秒 MV 预告；完整下载包走 GitHub Releases；pending_review 项不公开下载、不可加入导出。",
+     "description_en": "Write asset cards, licence cards, tutorial, 25 s preview and 15 s MV teaser; full bundles via GitHub Releases; pending_review stays locked from downloads and export.",
+     "inputs": [
+      "asset cards",
+      "tutorial",
+      "preview",
+      "Release bundles"
+     ],
+     "outputs": [
+      "site-data/*.json",
+      "downloads.json",
+      "previews/*.mp3",
+      "previews/*_teaser_15s.mp4"
+     ],
+     "models": [],
+     "params": {
+      "preview_s": 25,
+      "teaser_s": 15,
+      "release_tag": "studio-batch-01",
+      "downloads_status": "packaged_local_pending_upload"
+     }
+    }
+   ],
+   "hardware": {
+    "reference": "单卡 24GB 显存级笔记本（batch-01 本地实测环境）",
+    "comfyui": "0.50.0",
+    "reference_vram_gb": 24,
+    "note": "8–12GB 预算优先第三方 API BYOK 或按 /deploy/ 分档说明；16GB 可尝试较小量化模型；24GB 级才能较稳地跑本批次四模型池。"
+   },
+   "release": {
+    "preview_s": 25,
+    "teaser_s": 15,
+    "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
+    "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
+    "downloads_status": "packaged_local_pending_upload"
+   },
+   "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
+  },
+  {
+   "id": "vocal-folk-48s",
+   "version": "1.0.0",
+   "title": "人声民谣 · 48 秒 12 镜示范",
+   "title_en": "Vocal folk · 48 s / 12 shots",
+   "kind": "vocal",
+   "summary": "城市民谣叙事：保留完整歌词与演唱，用同一套本地多模型对比找出歌词不漏唱的首选，再进入 12 镜城市影像。",
+   "summary_en": "Urban folk narrative: keep the full lyric and vocal, use the same local multi-model comparison to find a take that sings every line, then build the 12-shot city MV.",
+   "theme_id": "4-01",
+   "theme_title": "城市民谣·走过的路",
+   "theme_title_en": "城市民谣·走过的路",
+   "category_slug": "04-folk-country",
+   "category_name": "民谣 / 乡村 / 唱作",
+   "category_name_en": "Folk / Country / Singer-Songwriter",
+   "template_id": "shots-12x4",
+   "duration_s": 48.0,
+   "shot_count": 12,
+   "shot_s": 4.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 704
+   },
+   "fps": 24,
+   "music_models": [
+    "ace-step-1-5-xl-turbo",
+    "minimax-music-3",
+    "ace-music-v1-flash"
+   ],
+   "model_slots": [
+    {
+     "slot": "music-ace-step-1-5-xl-turbo",
+     "kind": "music",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+     "license": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 12.05,
+      "max": 30.04,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-minimax-music-3",
+     "kind": "music",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+     "license": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 42.17,
+      "max": 201.88,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-ace-music-v1-flash",
+     "kind": "music",
+     "name": "ACE Music V1 Flash INT8",
+     "model_slug": "ace-music-v1-flash",
+     "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+     "license": "ACE Music v1 Flash Community License Agreement",
+     "short": "ACE Music v1 Flash Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "pending_review",
+     "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+     "required": false,
+     "note": "输出默认 pending_review，人工复核前不公开下载",
+     "observed_elapsed_s": {
+      "min": 18.09,
+      "max": 45.21,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "keyframe",
+     "name": "Z-Image Turbo",
+     "version": "z_image_turbo_nvfp4 · 8 steps",
+     "role": "每镜起始关键帧",
+     "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "video",
+     "name": "LTX-2.5 22B distilled NVFP4",
+     "version": "two-stage i2v · 1280×704",
+     "role": "图生视频（每镜连续运动）",
+     "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "lyric-asr",
+     "name": "faster-whisper-small",
+     "version": "faster-whisper 1.2.1 · small",
+     "role": "人声歌词完整度门禁与字幕时间轴",
+     "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    },
+    {
+     "slot": "mux-subtitles",
+     "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+     "version": "ffmpeg 9.0.2 · libass",
+     "role": "母带、字幕烧录与成片合成",
+     "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    }
+   ],
+   "steps": [
+    {
+     "id": "topic-card",
+     "number": 0,
+     "title": "主题卡",
+     "title_en": "Topic card",
+     "role": "input",
+     "description": "从七维标签（用途、风格、地域、形式、情绪、MV 场景、规格）确定主题卡与歌词/曲式；本步不调用在线 LLM。",
+     "description_en": "Lock the topic card and lyric/form from seven tag dimensions; no online LLM is called in this step.",
+     "inputs": [
+      "七维标签",
+      "歌词草稿或器乐情绪方向"
+     ],
+     "outputs": [
+      "theme.json",
+      "lyrics/lyrics.txt",
+      "prompts/master.md"
+     ],
+     "models": [],
+     "params": {
+      "duration_s": 165.0,
+      "bpm": 84,
+      "keyscale": "D major",
+      "vocal": true
+     }
+    },
+    {
+     "id": "compile-prompts",
+     "number": 1,
+     "title": "编译模型提示词",
+     "title_en": "Compile model prompts",
+     "role": "prepare",
+     "description": "用同一份 master brief 编译每个模型入口提示词，保持语义、seed、时长、BPM 与调性一致，确保对比公平。",
+     "description_en": "Compile one entry prompt per model from the same master brief, keeping semantics, seed, duration, BPM and key aligned for a fair comparison.",
+     "inputs": [
+      "prompts/master.md",
+      "model-registry"
+     ],
+     "outputs": [
+      "prompts/<model-slug>.txt ×3"
+     ],
+     "models": [],
+     "params": {
+      "shared_seed": true
+     }
+    },
+    {
+     "id": "generate-music",
+     "number": 2,
+     "title": "同题多模型生成",
+     "title_en": "Multi-model generation",
+     "role": "generate",
+     "description": "逐个本地模型生成同一主题：统一时长/调性/seed，记录模型权重、参数、耗时与原始输出。",
+     "description_en": "Generate the same topic with each local model, recording weights, parameters, elapsed time and raw output.",
+     "inputs": [
+      "主题提示词",
+      "歌词",
+      "seed / BPM / keyscale"
+     ],
+     "outputs": [
+      "raw.flac",
+      "recipe.json",
+      "workflow.json"
+     ],
+     "models": [
+      {
+       "slot": "music-ace-step-1-5-xl-turbo",
+       "kind": "music",
+       "name": "ACE-Step 1.5 XL Turbo",
+       "model_slug": "ace-step-1-5-xl-turbo",
+       "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+       "license": "MIT License",
+       "short": "MIT",
+       "commercial_use": "allowed_unconditional",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 12.05,
+        "max": 30.04,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-minimax-music-3",
+       "kind": "music",
+       "name": "MiniMax Music 3",
+       "model_slug": "minimax-music-3",
+       "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+       "license": "MiniMax-Music3 Community License",
+       "short": "MiniMax-Music3 Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 42.17,
+        "max": 201.88,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-ace-music-v1-flash",
+       "kind": "music",
+       "name": "ACE Music V1 Flash INT8",
+       "model_slug": "ace-music-v1-flash",
+       "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+       "license": "ACE Music v1 Flash Community License Agreement",
+       "short": "ACE Music v1 Flash Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "pending_review",
+       "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+       "required": false,
+       "note": "输出默认 pending_review，人工复核前不公开下载",
+       "observed_elapsed_s": {
+        "min": 18.09,
+        "max": 45.21,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      }
+     ],
+     "params": {
+      "defaults": {
+       "ace-step-1-5-xl-turbo": {
+        "shift": 3.0,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 2.0,
+        "temperature": 0.85,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "generate_audio_codes": true,
+        "timesignature": "4"
+       },
+       "minimax-music-3": {
+        "steps": 30,
+        "cfg": 1.7,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 1.7,
+        "top_k": 50,
+        "tile_size": 1536,
+        "overlap": 64
+       },
+       "ace-music-v1-flash": {
+        "sampler": "ab3",
+        "steps": 15,
+        "use_abc": false,
+        "plan_mode": "use supplied plan / generate",
+        "encode_defaults": {
+         "music_temperature": 1.0,
+         "music_top_k": 100,
+         "music_top_p": 0.95,
+         "music_repetition_penalty": 1.2
+        }
+       }
+      },
+      "model_order": [
+       "ace-step-1-5-xl-turbo",
+       "minimax-music-3",
+       "ace-music-v1-flash"
+      ]
+     }
+    },
+    {
+     "id": "master-qa",
+     "number": 3,
+     "title": "母带与客观 QA",
+     "title_en": "Mastering & objective QA",
+     "role": "review",
+     "description": "统一母带到 48 kHz 立体声、-16 LUFS 附近与真峰值 ≤ -1 dBTP；跑客观 QA 硬门禁；人声主题用本地 ASR 检查歌词 100% 行覆盖。",
+     "description_en": "Master to 48 kHz stereo near -16 LUFS and ≤ -1 dBTP true peak; run objective QA gates; for vocals use local ASR to require every lyric line to be sung.",
+     "inputs": [
+      "raw.flac",
+      "lyrics/lyrics.txt"
+     ],
+     "outputs": [
+      "master.wav",
+      "music_320k.mp3",
+      "qa.json",
+      "review/lyric-check.json"
+     ],
+     "models": [
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "target_lufs": -16.0,
+      "true_peak_dbtp": -1.0,
+      "sample_rate": 48000,
+      "lyric_gate": "100% 行被唱到"
+     }
+    },
+    {
+     "id": "compare-best-pick",
+     "number": 4,
+     "title": "自动评审与首选",
+     "title_en": "Review & best pick",
+     "role": "review",
+     "description": "按贴合度、编曲层次、人声/旋律、动态情绪、瑕疵控制五维打分并排序；同时给出自动首选 best_pick 与只在 open + QA + 歌词门禁曲目中排序的 public_best_pick。",
+     "description_en": "Score five dimensions (fit, arrangement, vocal/melody, dynamics, flaw control); publish best_pick and public_best_pick (open + QA + lyric gate only).",
+     "inputs": [
+      "每模型 master.wav / QA / lyric-check"
+     ],
+     "outputs": [
+      "review/compare.json",
+      "review/compare.md",
+      "review/best-pick.json"
+     ],
+     "models": [],
+     "params": {
+      "dimensions": [
+       "贴合度",
+       "编曲层次",
+       "人声/旋律",
+       "动态情绪",
+       "瑕疵控制"
+      ],
+      "method": "自动声学代理评审（非人工试听）"
+     }
+    },
+    {
+     "id": "mv-production",
+     "number": 5,
+     "title": "关键帧 → 视频 → 字幕",
+     "title_en": "Keyframes → video → subtitles",
+     "role": "generate",
+     "description": "仅最佳配进入画面：每镜生成起始关键帧，再用两阶段图生视频；人声字幕取本地 ASR 对齐时间轴，器乐使用每镜氛围字幕；最后烧录合成并 QA。",
+     "description_en": "Only the best pick enters visuals: one keyframe per shot, two-stage image-to-video, ASR-aligned lyric subtitles for vocals or mood captions for instrumentals, burn-in and QA.",
+     "inputs": [
+      "最佳配 master.wav",
+      "分镜表",
+      "歌词时间轴"
+     ],
+     "outputs": [
+      "mv/final/<tid>_mv.mp4",
+      "cover.jpg",
+      "storyboard.md",
+      "mv/qa.json",
+      "subs.ass"
+     ],
+     "models": [
+      {
+       "slot": "keyframe",
+       "name": "Z-Image Turbo",
+       "version": "z_image_turbo_nvfp4 · 8 steps",
+       "role": "每镜起始关键帧",
+       "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "video",
+       "name": "LTX-2.5 22B distilled NVFP4",
+       "version": "two-stage i2v · 1280×704",
+       "role": "图生视频（每镜连续运动）",
+       "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "width": 1280,
+      "height": 704,
+      "fps": 24,
+      "shot_count": 12,
+      "shot_s": 4.0,
+      "total_s": 48.0
+     }
+    },
+    {
+     "id": "package-publish",
+     "number": 6,
+     "title": "素材打包与发布门禁",
+     "title_en": "Package & publishing gate",
+     "role": "export",
+     "description": "生成素材卡、许可卡、教程、25 秒预览与 15 秒 MV 预告；完整下载包走 GitHub Releases；pending_review 项不公开下载、不可加入导出。",
+     "description_en": "Write asset cards, licence cards, tutorial, 25 s preview and 15 s MV teaser; full bundles via GitHub Releases; pending_review stays locked from downloads and export.",
+     "inputs": [
+      "asset cards",
+      "tutorial",
+      "preview",
+      "Release bundles"
+     ],
+     "outputs": [
+      "site-data/*.json",
+      "downloads.json",
+      "previews/*.mp3",
+      "previews/*_teaser_15s.mp4"
+     ],
+     "models": [],
+     "params": {
+      "preview_s": 25,
+      "teaser_s": 15,
+      "release_tag": "studio-batch-01",
+      "downloads_status": "packaged_local_pending_upload"
+     }
+    }
+   ],
+   "hardware": {
+    "reference": "单卡 24GB 显存级笔记本（batch-01 本地实测环境）",
+    "comfyui": "0.50.0",
+    "reference_vram_gb": 24,
+    "note": "8–12GB 预算优先第三方 API BYOK 或按 /deploy/ 分档说明；16GB 可尝试较小量化模型；24GB 级才能较稳地跑本批次四模型池。"
+   },
+   "release": {
+    "preview_s": 25,
+    "teaser_s": 15,
+    "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
+    "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
+    "downloads_status": "packaged_local_pending_upload"
+   },
+   "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
+  },
+  {
+   "id": "kids-animation-48s",
+   "version": "1.0.0",
+   "title": "儿歌动画 · 48 秒 12 镜示范",
+   "title_en": "Kids animation · 48 s / 12 shots",
+   "kind": "vocal",
+   "summary": "低龄儿歌：短句、重复副歌、明亮情绪；同样走 3 模型对比与歌词 100% 门禁，画面采用童话感 12 镜。",
+   "summary_en": "Children's song: short lines, repeated chorus and bright mood; same 3-model comparison and 100% lyric gate with a storybook 12-shot sequence.",
+   "theme_id": "17-01",
+   "theme_title": "儿歌·云朵找月亮",
+   "theme_title_en": "儿歌·云朵找月亮",
+   "category_slug": "17-kids-family",
+   "category_name": "儿童 / 亲子 / 教育",
+   "category_name_en": "Kids / Family / Education",
+   "template_id": "shots-12x4",
+   "duration_s": 48.0,
+   "shot_count": 12,
+   "shot_s": 4.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 704
+   },
+   "fps": 24,
+   "music_models": [
+    "ace-step-1-5-xl-turbo",
+    "minimax-music-3",
+    "ace-music-v1-flash"
+   ],
+   "model_slots": [
+    {
+     "slot": "music-ace-step-1-5-xl-turbo",
+     "kind": "music",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+     "license": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 12.05,
+      "max": 30.04,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-minimax-music-3",
+     "kind": "music",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+     "license": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 42.17,
+      "max": 201.88,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-ace-music-v1-flash",
+     "kind": "music",
+     "name": "ACE Music V1 Flash INT8",
+     "model_slug": "ace-music-v1-flash",
+     "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+     "license": "ACE Music v1 Flash Community License Agreement",
+     "short": "ACE Music v1 Flash Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "pending_review",
+     "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+     "required": false,
+     "note": "输出默认 pending_review，人工复核前不公开下载",
+     "observed_elapsed_s": {
+      "min": 18.09,
+      "max": 45.21,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "keyframe",
+     "name": "Z-Image Turbo",
+     "version": "z_image_turbo_nvfp4 · 8 steps",
+     "role": "每镜起始关键帧",
+     "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "video",
+     "name": "LTX-2.5 22B distilled NVFP4",
+     "version": "two-stage i2v · 1280×704",
+     "role": "图生视频（每镜连续运动）",
+     "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "lyric-asr",
+     "name": "faster-whisper-small",
+     "version": "faster-whisper 1.2.1 · small",
+     "role": "人声歌词完整度门禁与字幕时间轴",
+     "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    },
+    {
+     "slot": "mux-subtitles",
+     "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+     "version": "ffmpeg 9.0.2 · libass",
+     "role": "母带、字幕烧录与成片合成",
+     "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    }
+   ],
+   "steps": [
+    {
+     "id": "topic-card",
+     "number": 0,
+     "title": "主题卡",
+     "title_en": "Topic card",
+     "role": "input",
+     "description": "从七维标签（用途、风格、地域、形式、情绪、MV 场景、规格）确定主题卡与歌词/曲式；本步不调用在线 LLM。",
+     "description_en": "Lock the topic card and lyric/form from seven tag dimensions; no online LLM is called in this step.",
+     "inputs": [
+      "七维标签",
+      "歌词草稿或器乐情绪方向"
+     ],
+     "outputs": [
+      "theme.json",
+      "lyrics/lyrics.txt",
+      "prompts/master.md"
+     ],
+     "models": [],
+     "params": {
+      "duration_s": 75.0,
+      "bpm": 96,
+      "keyscale": "C major",
+      "vocal": true
+     }
+    },
+    {
+     "id": "compile-prompts",
+     "number": 1,
+     "title": "编译模型提示词",
+     "title_en": "Compile model prompts",
+     "role": "prepare",
+     "description": "用同一份 master brief 编译每个模型入口提示词，保持语义、seed、时长、BPM 与调性一致，确保对比公平。",
+     "description_en": "Compile one entry prompt per model from the same master brief, keeping semantics, seed, duration, BPM and key aligned for a fair comparison.",
+     "inputs": [
+      "prompts/master.md",
+      "model-registry"
+     ],
+     "outputs": [
+      "prompts/<model-slug>.txt ×3"
+     ],
+     "models": [],
+     "params": {
+      "shared_seed": true
+     }
+    },
+    {
+     "id": "generate-music",
+     "number": 2,
+     "title": "同题多模型生成",
+     "title_en": "Multi-model generation",
+     "role": "generate",
+     "description": "逐个本地模型生成同一主题：统一时长/调性/seed，记录模型权重、参数、耗时与原始输出。",
+     "description_en": "Generate the same topic with each local model, recording weights, parameters, elapsed time and raw output.",
+     "inputs": [
+      "主题提示词",
+      "歌词",
+      "seed / BPM / keyscale"
+     ],
+     "outputs": [
+      "raw.flac",
+      "recipe.json",
+      "workflow.json"
+     ],
+     "models": [
+      {
+       "slot": "music-ace-step-1-5-xl-turbo",
+       "kind": "music",
+       "name": "ACE-Step 1.5 XL Turbo",
+       "model_slug": "ace-step-1-5-xl-turbo",
+       "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+       "license": "MIT License",
+       "short": "MIT",
+       "commercial_use": "allowed_unconditional",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 12.05,
+        "max": 30.04,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-minimax-music-3",
+       "kind": "music",
+       "name": "MiniMax Music 3",
+       "model_slug": "minimax-music-3",
+       "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+       "license": "MiniMax-Music3 Community License",
+       "short": "MiniMax-Music3 Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 42.17,
+        "max": 201.88,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-ace-music-v1-flash",
+       "kind": "music",
+       "name": "ACE Music V1 Flash INT8",
+       "model_slug": "ace-music-v1-flash",
+       "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+       "license": "ACE Music v1 Flash Community License Agreement",
+       "short": "ACE Music v1 Flash Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "pending_review",
+       "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+       "required": false,
+       "note": "输出默认 pending_review，人工复核前不公开下载",
+       "observed_elapsed_s": {
+        "min": 18.09,
+        "max": 45.21,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      }
+     ],
+     "params": {
+      "defaults": {
+       "ace-step-1-5-xl-turbo": {
+        "shift": 3.0,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 2.0,
+        "temperature": 0.85,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "generate_audio_codes": true,
+        "timesignature": "4"
+       },
+       "minimax-music-3": {
+        "steps": 30,
+        "cfg": 1.7,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 1.7,
+        "top_k": 50,
+        "tile_size": 1536,
+        "overlap": 64
+       },
+       "ace-music-v1-flash": {
+        "sampler": "ab3",
+        "steps": 15,
+        "use_abc": false,
+        "plan_mode": "use supplied plan / generate",
+        "encode_defaults": {
+         "music_temperature": 1.0,
+         "music_top_k": 100,
+         "music_top_p": 0.95,
+         "music_repetition_penalty": 1.2
+        }
+       }
+      },
+      "model_order": [
+       "ace-step-1-5-xl-turbo",
+       "minimax-music-3",
+       "ace-music-v1-flash"
+      ]
+     }
+    },
+    {
+     "id": "master-qa",
+     "number": 3,
+     "title": "母带与客观 QA",
+     "title_en": "Mastering & objective QA",
+     "role": "review",
+     "description": "统一母带到 48 kHz 立体声、-16 LUFS 附近与真峰值 ≤ -1 dBTP；跑客观 QA 硬门禁；人声主题用本地 ASR 检查歌词 100% 行覆盖。",
+     "description_en": "Master to 48 kHz stereo near -16 LUFS and ≤ -1 dBTP true peak; run objective QA gates; for vocals use local ASR to require every lyric line to be sung.",
+     "inputs": [
+      "raw.flac",
+      "lyrics/lyrics.txt"
+     ],
+     "outputs": [
+      "master.wav",
+      "music_320k.mp3",
+      "qa.json",
+      "review/lyric-check.json"
+     ],
+     "models": [
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "target_lufs": -16.0,
+      "true_peak_dbtp": -1.0,
+      "sample_rate": 48000,
+      "lyric_gate": "100% 行被唱到"
+     }
+    },
+    {
+     "id": "compare-best-pick",
+     "number": 4,
+     "title": "自动评审与首选",
+     "title_en": "Review & best pick",
+     "role": "review",
+     "description": "按贴合度、编曲层次、人声/旋律、动态情绪、瑕疵控制五维打分并排序；同时给出自动首选 best_pick 与只在 open + QA + 歌词门禁曲目中排序的 public_best_pick。",
+     "description_en": "Score five dimensions (fit, arrangement, vocal/melody, dynamics, flaw control); publish best_pick and public_best_pick (open + QA + lyric gate only).",
+     "inputs": [
+      "每模型 master.wav / QA / lyric-check"
+     ],
+     "outputs": [
+      "review/compare.json",
+      "review/compare.md",
+      "review/best-pick.json"
+     ],
+     "models": [],
+     "params": {
+      "dimensions": [
+       "贴合度",
+       "编曲层次",
+       "人声/旋律",
+       "动态情绪",
+       "瑕疵控制"
+      ],
+      "method": "自动声学代理评审（非人工试听）"
+     }
+    },
+    {
+     "id": "mv-production",
+     "number": 5,
+     "title": "关键帧 → 视频 → 字幕",
+     "title_en": "Keyframes → video → subtitles",
+     "role": "generate",
+     "description": "仅最佳配进入画面：每镜生成起始关键帧，再用两阶段图生视频；人声字幕取本地 ASR 对齐时间轴，器乐使用每镜氛围字幕；最后烧录合成并 QA。",
+     "description_en": "Only the best pick enters visuals: one keyframe per shot, two-stage image-to-video, ASR-aligned lyric subtitles for vocals or mood captions for instrumentals, burn-in and QA.",
+     "inputs": [
+      "最佳配 master.wav",
+      "分镜表",
+      "歌词时间轴"
+     ],
+     "outputs": [
+      "mv/final/<tid>_mv.mp4",
+      "cover.jpg",
+      "storyboard.md",
+      "mv/qa.json",
+      "subs.ass"
+     ],
+     "models": [
+      {
+       "slot": "keyframe",
+       "name": "Z-Image Turbo",
+       "version": "z_image_turbo_nvfp4 · 8 steps",
+       "role": "每镜起始关键帧",
+       "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "video",
+       "name": "LTX-2.5 22B distilled NVFP4",
+       "version": "two-stage i2v · 1280×704",
+       "role": "图生视频（每镜连续运动）",
+       "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "width": 1280,
+      "height": 704,
+      "fps": 24,
+      "shot_count": 12,
+      "shot_s": 4.0,
+      "total_s": 48.0
+     }
+    },
+    {
+     "id": "package-publish",
+     "number": 6,
+     "title": "素材打包与发布门禁",
+     "title_en": "Package & publishing gate",
+     "role": "export",
+     "description": "生成素材卡、许可卡、教程、25 秒预览与 15 秒 MV 预告；完整下载包走 GitHub Releases；pending_review 项不公开下载、不可加入导出。",
+     "description_en": "Write asset cards, licence cards, tutorial, 25 s preview and 15 s MV teaser; full bundles via GitHub Releases; pending_review stays locked from downloads and export.",
+     "inputs": [
+      "asset cards",
+      "tutorial",
+      "preview",
+      "Release bundles"
+     ],
+     "outputs": [
+      "site-data/*.json",
+      "downloads.json",
+      "previews/*.mp3",
+      "previews/*_teaser_15s.mp4"
+     ],
+     "models": [],
+     "params": {
+      "preview_s": 25,
+      "teaser_s": 15,
+      "release_tag": "studio-batch-01",
+      "downloads_status": "packaged_local_pending_upload"
+     }
+    }
+   ],
+   "hardware": {
+    "reference": "单卡 24GB 显存级笔记本（batch-01 本地实测环境）",
+    "comfyui": "0.50.0",
+    "reference_vram_gb": 24,
+    "note": "8–12GB 预算优先第三方 API BYOK 或按 /deploy/ 分档说明；16GB 可尝试较小量化模型；24GB 级才能较稳地跑本批次四模型池。"
+   },
+   "release": {
+    "preview_s": 25,
+    "teaser_s": 15,
+    "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
+    "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
+    "downloads_status": "packaged_local_pending_upload"
+   },
+   "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
+  },
+  {
+   "id": "commercial-hook-28s",
+   "version": "1.0.0",
+   "title": "商业短视频 Hook · 28 秒 7 镜示范",
+   "title_en": "Commercial hook · 28 s / 7 shots",
+   "kind": "vocal",
+   "summary": "品牌短视频 Hook：约 30 秒全长，切片为 7 镜 × 4 秒 = 28 秒，突出首句记忆点、商品信息与可授权检查。",
+   "summary_en": "Brand short-video hook: a roughly 30 s track excerpted as 7 shots × 4 s = 28 s, foregrounding the opening hook, product message and licence checks.",
+   "theme_id": "18-01",
+   "theme_title": "电商广告 Hook·新品上架",
+   "theme_title_en": "电商广告 Hook·新品上架",
+   "category_slug": "18-commercial-brand",
+   "category_name": "商业 / 品牌 / 广告 / 企业",
+   "category_name_en": "Commercial / Brand / Advertising / Corporate",
+   "template_id": "shots-7x4",
+   "duration_s": 28.0,
+   "shot_count": 7,
+   "shot_s": 4.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 704
+   },
+   "fps": 24,
+   "music_models": [
+    "ace-step-1-5-xl-turbo",
+    "minimax-music-3",
+    "ace-music-v1-flash"
+   ],
+   "model_slots": [
+    {
+     "slot": "music-ace-step-1-5-xl-turbo",
+     "kind": "music",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+     "license": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 12.05,
+      "max": 30.04,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-minimax-music-3",
+     "kind": "music",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+     "license": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 42.17,
+      "max": 201.88,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-ace-music-v1-flash",
+     "kind": "music",
+     "name": "ACE Music V1 Flash INT8",
+     "model_slug": "ace-music-v1-flash",
+     "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+     "license": "ACE Music v1 Flash Community License Agreement",
+     "short": "ACE Music v1 Flash Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "pending_review",
+     "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+     "required": false,
+     "note": "输出默认 pending_review，人工复核前不公开下载",
+     "observed_elapsed_s": {
+      "min": 18.09,
+      "max": 45.21,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "keyframe",
+     "name": "Z-Image Turbo",
+     "version": "z_image_turbo_nvfp4 · 8 steps",
+     "role": "每镜起始关键帧",
+     "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "video",
+     "name": "LTX-2.5 22B distilled NVFP4",
+     "version": "two-stage i2v · 1280×704",
+     "role": "图生视频（每镜连续运动）",
+     "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "lyric-asr",
+     "name": "faster-whisper-small",
+     "version": "faster-whisper 1.2.1 · small",
+     "role": "人声歌词完整度门禁与字幕时间轴",
+     "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    },
+    {
+     "slot": "mux-subtitles",
+     "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+     "version": "ffmpeg 9.0.2 · libass",
+     "role": "母带、字幕烧录与成片合成",
+     "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    }
+   ],
+   "steps": [
+    {
+     "id": "topic-card",
+     "number": 0,
+     "title": "主题卡",
+     "title_en": "Topic card",
+     "role": "input",
+     "description": "从七维标签（用途、风格、地域、形式、情绪、MV 场景、规格）确定主题卡与歌词/曲式；本步不调用在线 LLM。",
+     "description_en": "Lock the topic card and lyric/form from seven tag dimensions; no online LLM is called in this step.",
+     "inputs": [
+      "七维标签",
+      "歌词草稿或器乐情绪方向"
+     ],
+     "outputs": [
+      "theme.json",
+      "lyrics/lyrics.txt",
+      "prompts/master.md"
+     ],
+     "models": [],
+     "params": {
+      "duration_s": 30.0,
+      "bpm": 120,
+      "keyscale": "F major",
+      "vocal": true
+     }
+    },
+    {
+     "id": "compile-prompts",
+     "number": 1,
+     "title": "编译模型提示词",
+     "title_en": "Compile model prompts",
+     "role": "prepare",
+     "description": "用同一份 master brief 编译每个模型入口提示词，保持语义、seed、时长、BPM 与调性一致，确保对比公平。",
+     "description_en": "Compile one entry prompt per model from the same master brief, keeping semantics, seed, duration, BPM and key aligned for a fair comparison.",
+     "inputs": [
+      "prompts/master.md",
+      "model-registry"
+     ],
+     "outputs": [
+      "prompts/<model-slug>.txt ×3"
+     ],
+     "models": [],
+     "params": {
+      "shared_seed": true
+     }
+    },
+    {
+     "id": "generate-music",
+     "number": 2,
+     "title": "同题多模型生成",
+     "title_en": "Multi-model generation",
+     "role": "generate",
+     "description": "逐个本地模型生成同一主题：统一时长/调性/seed，记录模型权重、参数、耗时与原始输出。",
+     "description_en": "Generate the same topic with each local model, recording weights, parameters, elapsed time and raw output.",
+     "inputs": [
+      "主题提示词",
+      "歌词",
+      "seed / BPM / keyscale"
+     ],
+     "outputs": [
+      "raw.flac",
+      "recipe.json",
+      "workflow.json"
+     ],
+     "models": [
+      {
+       "slot": "music-ace-step-1-5-xl-turbo",
+       "kind": "music",
+       "name": "ACE-Step 1.5 XL Turbo",
+       "model_slug": "ace-step-1-5-xl-turbo",
+       "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+       "license": "MIT License",
+       "short": "MIT",
+       "commercial_use": "allowed_unconditional",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 12.05,
+        "max": 30.04,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-minimax-music-3",
+       "kind": "music",
+       "name": "MiniMax Music 3",
+       "model_slug": "minimax-music-3",
+       "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+       "license": "MiniMax-Music3 Community License",
+       "short": "MiniMax-Music3 Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 42.17,
+        "max": 201.88,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-ace-music-v1-flash",
+       "kind": "music",
+       "name": "ACE Music V1 Flash INT8",
+       "model_slug": "ace-music-v1-flash",
+       "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+       "license": "ACE Music v1 Flash Community License Agreement",
+       "short": "ACE Music v1 Flash Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "pending_review",
+       "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+       "required": false,
+       "note": "输出默认 pending_review，人工复核前不公开下载",
+       "observed_elapsed_s": {
+        "min": 18.09,
+        "max": 45.21,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      }
+     ],
+     "params": {
+      "defaults": {
+       "ace-step-1-5-xl-turbo": {
+        "shift": 3.0,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 2.0,
+        "temperature": 0.85,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "generate_audio_codes": true,
+        "timesignature": "4"
+       },
+       "minimax-music-3": {
+        "steps": 30,
+        "cfg": 1.7,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 1.7,
+        "top_k": 50,
+        "tile_size": 1536,
+        "overlap": 64
+       },
+       "ace-music-v1-flash": {
+        "sampler": "ab3",
+        "steps": 15,
+        "use_abc": false,
+        "plan_mode": "use supplied plan / generate",
+        "encode_defaults": {
+         "music_temperature": 1.0,
+         "music_top_k": 100,
+         "music_top_p": 0.95,
+         "music_repetition_penalty": 1.2
+        }
+       }
+      },
+      "model_order": [
+       "ace-step-1-5-xl-turbo",
+       "minimax-music-3",
+       "ace-music-v1-flash"
+      ]
+     }
+    },
+    {
+     "id": "master-qa",
+     "number": 3,
+     "title": "母带与客观 QA",
+     "title_en": "Mastering & objective QA",
+     "role": "review",
+     "description": "统一母带到 48 kHz 立体声、-16 LUFS 附近与真峰值 ≤ -1 dBTP；跑客观 QA 硬门禁；人声主题用本地 ASR 检查歌词 100% 行覆盖。",
+     "description_en": "Master to 48 kHz stereo near -16 LUFS and ≤ -1 dBTP true peak; run objective QA gates; for vocals use local ASR to require every lyric line to be sung.",
+     "inputs": [
+      "raw.flac",
+      "lyrics/lyrics.txt"
+     ],
+     "outputs": [
+      "master.wav",
+      "music_320k.mp3",
+      "qa.json",
+      "review/lyric-check.json"
+     ],
+     "models": [
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "target_lufs": -16.0,
+      "true_peak_dbtp": -1.0,
+      "sample_rate": 48000,
+      "lyric_gate": "100% 行被唱到"
+     }
+    },
+    {
+     "id": "compare-best-pick",
+     "number": 4,
+     "title": "自动评审与首选",
+     "title_en": "Review & best pick",
+     "role": "review",
+     "description": "按贴合度、编曲层次、人声/旋律、动态情绪、瑕疵控制五维打分并排序；同时给出自动首选 best_pick 与只在 open + QA + 歌词门禁曲目中排序的 public_best_pick。",
+     "description_en": "Score five dimensions (fit, arrangement, vocal/melody, dynamics, flaw control); publish best_pick and public_best_pick (open + QA + lyric gate only).",
+     "inputs": [
+      "每模型 master.wav / QA / lyric-check"
+     ],
+     "outputs": [
+      "review/compare.json",
+      "review/compare.md",
+      "review/best-pick.json"
+     ],
+     "models": [],
+     "params": {
+      "dimensions": [
+       "贴合度",
+       "编曲层次",
+       "人声/旋律",
+       "动态情绪",
+       "瑕疵控制"
+      ],
+      "method": "自动声学代理评审（非人工试听）"
+     }
+    },
+    {
+     "id": "mv-production",
+     "number": 5,
+     "title": "关键帧 → 视频 → 字幕",
+     "title_en": "Keyframes → video → subtitles",
+     "role": "generate",
+     "description": "仅最佳配进入画面：每镜生成起始关键帧，再用两阶段图生视频；人声字幕取本地 ASR 对齐时间轴，器乐使用每镜氛围字幕；最后烧录合成并 QA。",
+     "description_en": "Only the best pick enters visuals: one keyframe per shot, two-stage image-to-video, ASR-aligned lyric subtitles for vocals or mood captions for instrumentals, burn-in and QA.",
+     "inputs": [
+      "最佳配 master.wav",
+      "分镜表",
+      "歌词时间轴"
+     ],
+     "outputs": [
+      "mv/final/<tid>_mv.mp4",
+      "cover.jpg",
+      "storyboard.md",
+      "mv/qa.json",
+      "subs.ass"
+     ],
+     "models": [
+      {
+       "slot": "keyframe",
+       "name": "Z-Image Turbo",
+       "version": "z_image_turbo_nvfp4 · 8 steps",
+       "role": "每镜起始关键帧",
+       "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "video",
+       "name": "LTX-2.5 22B distilled NVFP4",
+       "version": "two-stage i2v · 1280×704",
+       "role": "图生视频（每镜连续运动）",
+       "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "width": 1280,
+      "height": 704,
+      "fps": 24,
+      "shot_count": 7,
+      "shot_s": 4.0,
+      "total_s": 28.0
+     }
+    },
+    {
+     "id": "package-publish",
+     "number": 6,
+     "title": "素材打包与发布门禁",
+     "title_en": "Package & publishing gate",
+     "role": "export",
+     "description": "生成素材卡、许可卡、教程、25 秒预览与 15 秒 MV 预告；完整下载包走 GitHub Releases；pending_review 项不公开下载、不可加入导出。",
+     "description_en": "Write asset cards, licence cards, tutorial, 25 s preview and 15 s MV teaser; full bundles via GitHub Releases; pending_review stays locked from downloads and export.",
+     "inputs": [
+      "asset cards",
+      "tutorial",
+      "preview",
+      "Release bundles"
+     ],
+     "outputs": [
+      "site-data/*.json",
+      "downloads.json",
+      "previews/*.mp3",
+      "previews/*_teaser_15s.mp4"
+     ],
+     "models": [],
+     "params": {
+      "preview_s": 25,
+      "teaser_s": 15,
+      "release_tag": "studio-batch-01",
+      "downloads_status": "packaged_local_pending_upload"
+     }
+    }
+   ],
+   "hardware": {
+    "reference": "单卡 24GB 显存级笔记本（batch-01 本地实测环境）",
+    "comfyui": "0.50.0",
+    "reference_vram_gb": 24,
+    "note": "8–12GB 预算优先第三方 API BYOK 或按 /deploy/ 分档说明；16GB 可尝试较小量化模型；24GB 级才能较稳地跑本批次四模型池。"
+   },
+   "release": {
+    "preview_s": 25,
+    "teaser_s": 15,
+    "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
+    "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
+    "downloads_status": "packaged_local_pending_upload"
+   },
+   "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
+  },
+  {
+   "id": "instrumental-theme-48s",
+   "version": "1.0.0",
+   "title": "器乐主题 · 48 秒 12 镜示范",
+   "title_en": "Instrumental theme · 48 s / 12 shots",
+   "kind": "instrumental",
+   "summary": "纯器乐与情绪配乐：4 个本地音乐模型同题对比（含纯器乐的 Stable Audio 3 Medium Base），无歌词，以每镜氛围字幕组接。",
+   "summary_en": "Instrumental and mood scoring: 4 local music models compared on one brief (including instrumental-only Stable Audio 3 Medium Base), with per-shot mood captions.",
+   "theme_id": "11-01",
+   "theme_title": "House·午夜舞池",
+   "theme_title_en": "House·午夜舞池",
+   "category_slug": "11-dance-edm",
+   "category_name": "电子舞曲 / 俱乐部 / 节庆电音",
+   "category_name_en": "EDM / Club / Festival",
+   "template_id": "shots-12x4",
+   "duration_s": 48.0,
+   "shot_count": 12,
+   "shot_s": 4.0,
+   "aspect": "16:9",
+   "resolution": {
+    "width": 1280,
+    "height": 704
+   },
+   "fps": 24,
+   "music_models": [
+    "ace-step-1-5-xl-turbo",
+    "minimax-music-3",
+    "ace-music-v1-flash",
+    "stable-audio-3-medium-base"
+   ],
+   "model_slots": [
+    {
+     "slot": "music-ace-step-1-5-xl-turbo",
+     "kind": "music",
+     "name": "ACE-Step 1.5 XL Turbo",
+     "model_slug": "ace-step-1-5-xl-turbo",
+     "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+     "license": "MIT License",
+     "short": "MIT",
+     "commercial_use": "allowed_unconditional",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 12.05,
+      "max": 30.04,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-minimax-music-3",
+     "kind": "music",
+     "name": "MiniMax Music 3",
+     "model_slug": "minimax-music-3",
+     "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+     "license": "MiniMax-Music3 Community License",
+     "short": "MiniMax-Music3 Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+     "required": true,
+     "note": "",
+     "observed_elapsed_s": {
+      "min": 42.17,
+      "max": 201.88,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-ace-music-v1-flash",
+     "kind": "music",
+     "name": "ACE Music V1 Flash INT8",
+     "model_slug": "ace-music-v1-flash",
+     "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+     "license": "ACE Music v1 Flash Community License Agreement",
+     "short": "ACE Music v1 Flash Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "pending_review",
+     "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+     "required": false,
+     "note": "输出默认 pending_review，人工复核前不公开下载",
+     "observed_elapsed_s": {
+      "min": 18.09,
+      "max": 45.21,
+      "n": 10,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "music-stable-audio-3-medium-base",
+     "kind": "music",
+     "name": "Stable Audio 3 Medium Base",
+     "model_slug": "stable-audio-3-medium-base",
+     "role": "纯器乐/氛围/音效；不支持人声/歌词；仅器乐主题参与对比",
+     "license": "Stability AI Community License Agreement",
+     "short": "Stability AI Community",
+     "commercial_use": "allowed_with_conditions",
+     "release_default": "open",
+     "source_url": "https://huggingface.co/stabilityai/stable-audio-3-medium-base",
+     "required": true,
+     "note": "仅器乐主题参与对比，不支持人声/歌词",
+     "observed_elapsed_s": {
+      "min": 12.05,
+      "max": 21.06,
+      "n": 6,
+      "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+     }
+    },
+    {
+     "slot": "keyframe",
+     "name": "Z-Image Turbo",
+     "version": "z_image_turbo_nvfp4 · 8 steps",
+     "role": "每镜起始关键帧",
+     "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "video",
+     "name": "LTX-2.5 22B distilled NVFP4",
+     "version": "two-stage i2v · 1280×704",
+     "role": "图生视频（每镜连续运动）",
+     "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+     "source_url": "",
+     "required": true,
+     "kind": "visual"
+    },
+    {
+     "slot": "lyric-asr",
+     "name": "faster-whisper-small",
+     "version": "faster-whisper 1.2.1 · small",
+     "role": "人声歌词完整度门禁与字幕时间轴",
+     "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    },
+    {
+     "slot": "mux-subtitles",
+     "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+     "version": "ffmpeg 9.0.2 · libass",
+     "role": "母带、字幕烧录与成片合成",
+     "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+     "source_url": "",
+     "required": true,
+     "kind": "support"
+    }
+   ],
+   "steps": [
+    {
+     "id": "topic-card",
+     "number": 0,
+     "title": "主题卡",
+     "title_en": "Topic card",
+     "role": "input",
+     "description": "从七维标签（用途、风格、地域、形式、情绪、MV 场景、规格）确定主题卡与歌词/曲式；本步不调用在线 LLM。",
+     "description_en": "Lock the topic card and lyric/form from seven tag dimensions; no online LLM is called in this step.",
+     "inputs": [
+      "七维标签",
+      "歌词草稿或器乐情绪方向"
+     ],
+     "outputs": [
+      "theme.json",
+      "lyrics/lyrics.txt",
+      "prompts/master.md"
+     ],
+     "models": [],
+     "params": {
+      "duration_s": 120.0,
+      "bpm": 124,
+      "keyscale": "A minor",
+      "vocal": false
+     }
+    },
+    {
+     "id": "compile-prompts",
+     "number": 1,
+     "title": "编译模型提示词",
+     "title_en": "Compile model prompts",
+     "role": "prepare",
+     "description": "用同一份 master brief 编译每个模型入口提示词，保持语义、seed、时长、BPM 与调性一致，确保对比公平。",
+     "description_en": "Compile one entry prompt per model from the same master brief, keeping semantics, seed, duration, BPM and key aligned for a fair comparison.",
+     "inputs": [
+      "prompts/master.md",
+      "model-registry"
+     ],
+     "outputs": [
+      "prompts/<model-slug>.txt ×4"
+     ],
+     "models": [],
+     "params": {
+      "shared_seed": true
+     }
+    },
+    {
+     "id": "generate-music",
+     "number": 2,
+     "title": "同题多模型生成",
+     "title_en": "Multi-model generation",
+     "role": "generate",
+     "description": "逐个本地模型生成同一主题：统一时长/调性/seed，记录模型权重、参数、耗时与原始输出。",
+     "description_en": "Generate the same topic with each local model, recording weights, parameters, elapsed time and raw output.",
+     "inputs": [
+      "主题提示词",
+      "歌词",
+      "seed / BPM / keyscale"
+     ],
+     "outputs": [
+      "raw.flac",
+      "recipe.json",
+      "workflow.json"
+     ],
+     "models": [
+      {
+       "slot": "music-ace-step-1-5-xl-turbo",
+       "kind": "music",
+       "name": "ACE-Step 1.5 XL Turbo",
+       "model_slug": "ace-step-1-5-xl-turbo",
+       "role": "基准模型：人声 + 器乐，48 kHz；参与全部主题",
+       "license": "MIT License",
+       "short": "MIT",
+       "commercial_use": "allowed_unconditional",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 12.05,
+        "max": 30.04,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-minimax-music-3",
+       "kind": "music",
+       "name": "MiniMax Music 3",
+       "model_slug": "minimax-music-3",
+       "role": "人声 + 器乐，原生 44.1 kHz（实测 44100 Hz），最长约 5 分钟；参与全部主题",
+       "license": "MiniMax-Music3 Community License",
+       "short": "MiniMax-Music3 Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+       "required": true,
+       "note": "",
+       "observed_elapsed_s": {
+        "min": 42.17,
+        "max": 201.88,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-ace-music-v1-flash",
+       "kind": "music",
+       "name": "ACE Music V1 Flash INT8",
+       "model_slug": "ace-music-v1-flash",
+       "role": "人声 + 器乐，48 kHz，最长 600 s；公开下载暂 pending_review",
+       "license": "ACE Music v1 Flash Community License Agreement",
+       "short": "ACE Music v1 Flash Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "pending_review",
+       "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+       "required": false,
+       "note": "输出默认 pending_review，人工复核前不公开下载",
+       "observed_elapsed_s": {
+        "min": 18.09,
+        "max": 45.21,
+        "n": 10,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      },
+      {
+       "slot": "music-stable-audio-3-medium-base",
+       "kind": "music",
+       "name": "Stable Audio 3 Medium Base",
+       "model_slug": "stable-audio-3-medium-base",
+       "role": "纯器乐/氛围/音效；不支持人声/歌词；仅器乐主题参与对比",
+       "license": "Stability AI Community License Agreement",
+       "short": "Stability AI Community",
+       "commercial_use": "allowed_with_conditions",
+       "release_default": "open",
+       "source_url": "https://huggingface.co/stabilityai/stable-audio-3-medium-base",
+       "required": true,
+       "note": "仅器乐主题参与对比，不支持人声/歌词",
+       "observed_elapsed_s": {
+        "min": 12.05,
+        "max": 21.06,
+        "n": 6,
+        "scope": "batch-01 单曲实测耗时（含模型加载/推理/保存，硬件与主题而异）"
+       }
+      }
+     ],
+     "params": {
+      "defaults": {
+       "ace-step-1-5-xl-turbo": {
+        "shift": 3.0,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 2.0,
+        "temperature": 0.85,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "generate_audio_codes": true,
+        "timesignature": "4"
+       },
+       "minimax-music-3": {
+        "steps": 30,
+        "cfg": 1.7,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "encode_cfg_scale": 1.7,
+        "top_k": 50,
+        "tile_size": 1536,
+        "overlap": 64
+       },
+       "ace-music-v1-flash": {
+        "sampler": "ab3",
+        "steps": 15,
+        "use_abc": false,
+        "plan_mode": "use supplied plan / generate",
+        "encode_defaults": {
+         "music_temperature": 1.0,
+         "music_top_k": 100,
+         "music_top_p": 0.95,
+         "music_repetition_penalty": 1.2
+        }
+       },
+       "stable-audio-3-medium-base": {
+        "steps": 50,
+        "cfg": 7.0,
+        "sampler_name": "lcm",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "note": "取自官方模板 audio_stable_audio_3_medium_base.json 的 Base 子图默认值；蒸馏版参数（8 步/cfg 1）不适用于 Base"
+       }
+      },
+      "model_order": [
+       "ace-step-1-5-xl-turbo",
+       "minimax-music-3",
+       "ace-music-v1-flash",
+       "stable-audio-3-medium-base"
+      ]
+     }
+    },
+    {
+     "id": "master-qa",
+     "number": 3,
+     "title": "母带与客观 QA",
+     "title_en": "Mastering & objective QA",
+     "role": "review",
+     "description": "统一母带到 48 kHz 立体声、-16 LUFS 附近与真峰值 ≤ -1 dBTP；跑客观 QA 硬门禁；人声主题用本地 ASR 检查歌词 100% 行覆盖。",
+     "description_en": "Master to 48 kHz stereo near -16 LUFS and ≤ -1 dBTP true peak; run objective QA gates; for vocals use local ASR to require every lyric line to be sung.",
+     "inputs": [
+      "raw.flac",
+      "lyrics/lyrics.txt"
+     ],
+     "outputs": [
+      "master.wav",
+      "music_320k.mp3",
+      "qa.json",
+      "review/lyric-check.json"
+     ],
+     "models": [
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "target_lufs": -16.0,
+      "true_peak_dbtp": -1.0,
+      "sample_rate": 48000,
+      "lyric_gate": "100% 行被唱到"
+     }
+    },
+    {
+     "id": "compare-best-pick",
+     "number": 4,
+     "title": "自动评审与首选",
+     "title_en": "Review & best pick",
+     "role": "review",
+     "description": "按贴合度、编曲层次、人声/旋律、动态情绪、瑕疵控制五维打分并排序；同时给出自动首选 best_pick 与只在 open + QA + 歌词门禁曲目中排序的 public_best_pick。",
+     "description_en": "Score five dimensions (fit, arrangement, vocal/melody, dynamics, flaw control); publish best_pick and public_best_pick (open + QA + lyric gate only).",
+     "inputs": [
+      "每模型 master.wav / QA / lyric-check"
+     ],
+     "outputs": [
+      "review/compare.json",
+      "review/compare.md",
+      "review/best-pick.json"
+     ],
+     "models": [],
+     "params": {
+      "dimensions": [
+       "贴合度",
+       "编曲层次",
+       "人声/旋律",
+       "动态情绪",
+       "瑕疵控制"
+      ],
+      "method": "自动声学代理评审（非人工试听）"
+     }
+    },
+    {
+     "id": "mv-production",
+     "number": 5,
+     "title": "关键帧 → 视频 → 字幕",
+     "title_en": "Keyframes → video → subtitles",
+     "role": "generate",
+     "description": "仅最佳配进入画面：每镜生成起始关键帧，再用两阶段图生视频；人声字幕取本地 ASR 对齐时间轴，器乐使用每镜氛围字幕；最后烧录合成并 QA。",
+     "description_en": "Only the best pick enters visuals: one keyframe per shot, two-stage image-to-video, ASR-aligned lyric subtitles for vocals or mood captions for instrumentals, burn-in and QA.",
+     "inputs": [
+      "最佳配 master.wav",
+      "分镜表",
+      "歌词时间轴"
+     ],
+     "outputs": [
+      "mv/final/<tid>_mv.mp4",
+      "cover.jpg",
+      "storyboard.md",
+      "mv/qa.json",
+      "subs.ass"
+     ],
+     "models": [
+      {
+       "slot": "keyframe",
+       "name": "Z-Image Turbo",
+       "version": "z_image_turbo_nvfp4 · 8 steps",
+       "role": "每镜起始关键帧",
+       "license": "Apache-2.0 / Tongyi-MAI 条款（以模型卡为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "video",
+       "name": "LTX-2.5 22B distilled NVFP4",
+       "version": "two-stage i2v · 1280×704",
+       "role": "图生视频（每镜连续运动）",
+       "license": "LTX-2.5 社区许可（商用附条件，以官方许可原文为准）",
+       "source_url": "",
+       "required": true,
+       "kind": "visual"
+      },
+      {
+       "slot": "lyric-asr",
+       "name": "faster-whisper-small",
+       "version": "faster-whisper 1.2.1 · small",
+       "role": "人声歌词完整度门禁与字幕时间轴",
+       "license": "MIT（faster-whisper）；Whisper small 权重遵循上游 MIT",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      },
+      {
+       "slot": "mux-subtitles",
+       "name": "FFmpeg + Noto Serif SC / Noto Sans SC",
+       "version": "ffmpeg 9.0.2 · libass",
+       "role": "母带、字幕烧录与成片合成",
+       "license": "FFmpeg LGPL/GPL（按其构建条款）；Noto CJK 字体 SIL OFL 1.1",
+       "source_url": "",
+       "required": true,
+       "kind": "support"
+      }
+     ],
+     "params": {
+      "width": 1280,
+      "height": 704,
+      "fps": 24,
+      "shot_count": 12,
+      "shot_s": 4.0,
+      "total_s": 48.0
+     }
+    },
+    {
+     "id": "package-publish",
+     "number": 6,
+     "title": "素材打包与发布门禁",
+     "title_en": "Package & publishing gate",
+     "role": "export",
+     "description": "生成素材卡、许可卡、教程、25 秒预览与 15 秒 MV 预告；完整下载包走 GitHub Releases；pending_review 项不公开下载、不可加入导出。",
+     "description_en": "Write asset cards, licence cards, tutorial, 25 s preview and 15 s MV teaser; full bundles via GitHub Releases; pending_review stays locked from downloads and export.",
+     "inputs": [
+      "asset cards",
+      "tutorial",
+      "preview",
+      "Release bundles"
+     ],
+     "outputs": [
+      "site-data/*.json",
+      "downloads.json",
+      "previews/*.mp3",
+      "previews/*_teaser_15s.mp4"
+     ],
+     "models": [],
+     "params": {
+      "preview_s": 25,
+      "teaser_s": 15,
+      "release_tag": "studio-batch-01",
+      "downloads_status": "packaged_local_pending_upload"
+     }
+    }
+   ],
+   "hardware": {
+    "reference": "单卡 24GB 显存级笔记本（batch-01 本地实测环境）",
+    "comfyui": "0.50.0",
+    "reference_vram_gb": 24,
+    "note": "8–12GB 预算优先第三方 API BYOK 或按 /deploy/ 分档说明；16GB 可尝试较小量化模型；24GB 级才能较稳地跑本批次四模型池。"
+   },
+   "release": {
+    "preview_s": 25,
+    "teaser_s": 15,
+    "open_policy": "QA 通过 + 歌词门禁 + 模型许可允许且非 pending_review",
+    "pending_policy": "ace-music-v1-flash 输出默认 pending_review：可试听，锁定下载与导出，等待人工复核",
+    "downloads_status": "packaged_local_pending_upload"
+   },
+   "license_notice": "全部音乐模型许可允许免费商用（附条件）；商用前按各模型许可原文核对署名、营收门槛与服务化条款；不保证独占版权，建议标注 AI 生成。"
+  }
+ ]
+}

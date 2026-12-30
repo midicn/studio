@@ -1,0 +1,91 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "17-03",
+  "title": "亲子律动·拍拍手",
+  "title_en": "",
+  "category_slug": "17-kids-family",
+  "category_name": "儿童 / 亲子 / 教育",
+  "category_name_en": "Kids / Family / Education",
+  "vocal": true,
+  "vocal_type": "童声",
+  "bpm": 104,
+  "keyscale": null,
+  "duration_requested_s": 60,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "儿童教育"
+    ],
+    "style": [
+      "儿歌"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "儿歌/童谣"
+    ],
+    "mood": [
+      "童趣",
+      "俏皮"
+    ],
+    "mv_scene": [
+      "动画绘本",
+      "节庆活动"
+    ],
+    "spec": {
+      "duration_s": 60,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "zh",
+      "vocal_type": "童声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "儿童教育"
+    ],
+    "style": [
+      "儿歌"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "儿歌/童谣"
+    ],
+    "mood": [
+      "童趣",
+      "俏皮"
+    ],
+    "mv_scene": [
+      "动画绘本",
+      "节庆活动"
+    ],
+    "spec": {
+      "duration_s": 60,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "zh",
+      "vocal_type": "童声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

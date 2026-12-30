@@ -1,0 +1,601 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": true,
+  "status": "published",
+  "theme_id": "17-01",
+  "title": "儿歌·云朵找月亮",
+  "title_en": "",
+  "category_slug": "17-kids-family",
+  "category_name": "儿童 / 亲子 / 教育",
+  "category_name_en": "Kids / Family / Education",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 96,
+  "keyscale": "C major",
+  "duration_requested_s": 75.0,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "儿童教育"
+    ],
+    "style": [
+      "儿歌"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "儿歌/童谣"
+    ],
+    "mood": [
+      "童趣",
+      "空灵",
+      "甜蜜"
+    ],
+    "mv_scene": [
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 75,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 96,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "儿童教育"
+    ],
+    "style": [
+      "儿歌"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "儿歌/童谣"
+    ],
+    "mood": [
+      "童趣",
+      "空灵",
+      "甜蜜"
+    ],
+    "mv_scene": [
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 75,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 96,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": {
+    "style": "Chinese children's nursery-rhyme pop song, bright and playful",
+    "mood": "childlike, whimsical, sweet, curious, warm",
+    "vocal_details": "clear sweet young female lead vocal with a gentle childlike tone, joined by a small group of children singing along on the chorus, cheerful simple articulation, Mandarin Chinese lyrics",
+    "instrumentation": "music box and glockenspiel melody, ukulele and light acoustic guitar, bouncy pizzicato strings, soft round bass, light shakers and woodblock percussion, cute synth bells, xylophone",
+    "arrangement": "music-box intro with soft woodblock groove; Verse 1 in a simple bouncy lullaby rhythm with ukulele, glockenspiel and soft bass; Chorus adds children's call-and-response group vocals, shakers and pizzicato strings; short xylophone interlude; Verse 2 with light synth bells; final Chorus with full cute instrumentation and children's chorus; short music-box Outro",
+    "production": "clean bright children's music production, warm friendly mix, clear vocal, gentle dynamics, no harsh sounds",
+    "avoid": "no rap, no rock, no scary low bass, no electronic club beat, no adult romance"
+  },
+  "prompt_master": "Chinese children's nursery-rhyme pop song, bright and playful. Mood: childlike, whimsical, sweet, curious, warm. 96 BPM, C major, 4/4 time, target length 75 seconds, language: Mandarin Chinese. Vocal: clear sweet young female lead vocal with a gentle childlike tone, joined by a small group of children singing along on the chorus, cheerful simple articulation, Mandarin Chinese lyrics. Instrumentation: music box and glockenspiel melody, ukulele and light acoustic guitar, bouncy pizzicato strings, soft round bass, light shakers and woodblock percussion, cute synth bells, xylophone. Arrangement: music-box intro with soft woodblock groove; Verse 1 in a simple bouncy lullaby rhythm with ukulele, glockenspiel and soft bass; Chorus adds children's call-and-response group vocals, shakers and pizzicato strings; short xylophone interlude; Verse 2 with light synth bells; final Chorus with full cute instrumentation and children's chorus; short music-box Outro. Production: clean bright children's music production, warm friendly mix, clear vocal, gentle dynamics, no harsh sounds. Avoid: no rap, no rock, no scary low bass, no electronic club beat, no adult romance.",
+  "lyrics": "[Intro]\n(音乐盒叮咚)\n\n[Verse 1]\n小小一朵云 住在山那边\n听见月亮说 今晚有点饿\n它把星星 一颗一颗数着\n踮起脚尖 飘过小河\n\n[Chorus]\n云朵找月亮 穿过彩虹桥\n飘过钟楼 飘过睡着的小镇\n云朵找月亮 月亮笑眯眯\n伸出手来说 我一直在这里\n\n[Verse 2]\n它又变成一只小白兔\n跳进池塘 洗了洗脚丫\n月亮轻轻 落在云朵身旁\n把银色的光 洒满小屋\n\n[Chorus]\n云朵找月亮 穿过彩虹桥\n飘过钟楼 飘过睡着的小镇\n云朵找月亮 月亮笑眯眯\n伸出手来说 我一直在这里\n\n[Outro]\n晚安 云朵 晚安 月亮\n",
+  "mv_direction": {
+    "concept": "绘本动画：一朵软软的小白云在夜空飘着找月亮，经过彩虹桥、钟楼、睡着的小镇和星星池塘，最后月亮弯下腰来和它牵手，把银光照进小屋。",
+    "scenes": [
+      "云朵从山那边升起",
+      "彩虹桥",
+      "钟楼与睡着的小镇",
+      "星星池塘和小白兔",
+      "月亮牵起云朵",
+      "月光洒满小屋"
+    ],
+    "palette": "粉彩奶粉、雾蓝、淡紫与暖黄月光",
+    "style": "圆润可爱的儿童绘本插画风，水彩/蜡笔质感、柔和边缘、温暖发光"
+  },
+  "tracks": [
+    {
+      "asset_id": "17-01__ace-step-1-5-xl-turbo",
+      "theme_id": "17-01",
+      "model_id": "ace-step-1-5-xl-turbo",
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "weight_file": [
+        "diffusion_models\\acestep_v1.5_xl_turbo_bf16.safetensors",
+        "text_encoders\\qwen_4b_ace15.safetensors",
+        "text_encoders\\qwen_0.6b_ace15.safetensors",
+        "vae\\ace_1.5_vae.safetensors"
+      ],
+      "seed": 2026122905,
+      "bpm": 96,
+      "keyscale": "C major",
+      "duration_requested": 75.0,
+      "duration_actual": 75.0,
+      "duration_s": 75.0,
+      "native_sample_rate": 48000,
+      "steps": 8,
+      "cfg": 2.0,
+      "sampler": "euler",
+      "elapsed_s": 18.04,
+      "lufs": -16.0,
+      "true_peak": -4.1,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": true,
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 17,
+        "lines_total": 17,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9365
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.6,
+      "review_notes": [],
+      "files": {
+        "master": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "flac": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/raw.flac",
+        "recipe": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/recipe.json",
+        "workflow": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/workflow.json",
+        "master_wav": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "raw_flac": "themes/17-kids-family/17-01/models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "asset_card": "themes/17-kids-family/17-01/asset/ace-step-1-5-xl-turbo.md",
+      "tutorial": "themes/17-kids-family/17-01/tutorial/README.md",
+      "export_mp3": "exports/music/17-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "preview": "assets/studio/previews/17-01/ace-step-1-5-xl-turbo.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/17-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "bytes": 3001964
+      },
+      "license": {
+        "name": "MIT License",
+        "short": "MIT",
+        "commercial_use": "allowed_unconditional",
+        "revenue_threshold": null,
+        "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+        "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T12:49:51+08:00"
+    },
+    {
+      "asset_id": "17-01__minimax-music-3",
+      "theme_id": "17-01",
+      "model_id": "minimax-music-3",
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "weight_file": [
+        "diffusion_models\\minimax_music3_dit_int8_convrot.safetensors",
+        "text_encoders\\minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "vae\\minimax_music3_dav.safetensors"
+      ],
+      "seed": 2026122905,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 75.0,
+      "duration_actual": 74.989,
+      "duration_s": 74.989,
+      "native_sample_rate": 44100,
+      "steps": 30,
+      "cfg": 1.7,
+      "sampler": "euler",
+      "elapsed_s": 93.52,
+      "lufs": -16.1,
+      "true_peak": -1.1,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": {
+        "coverage": 0.5882,
+        "lines_matched": 10,
+        "lines_total": 17,
+        "gate_pass": false,
+        "gate_threshold": 1.0,
+        "missing_lines": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "token_coverage": 0.5624
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.6,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.0,
+      "review_notes": [
+        "歌词完整度门禁未通过：10/17 行被唱到，缺失行 [11, 12, 13, 14, 15, 16, 17]（阈值 100%）"
+      ],
+      "files": {
+        "master": "themes/17-kids-family/17-01/models/minimax-music-3/master.wav",
+        "mp3": "themes/17-kids-family/17-01/models/minimax-music-3/music_320k.mp3",
+        "flac": "themes/17-kids-family/17-01/models/minimax-music-3/raw.flac",
+        "recipe": "themes/17-kids-family/17-01/models/minimax-music-3/recipe.json",
+        "workflow": "themes/17-kids-family/17-01/models/minimax-music-3/workflow.json",
+        "master_wav": "themes/17-kids-family/17-01/models/minimax-music-3/master.wav",
+        "raw_flac": "themes/17-kids-family/17-01/models/minimax-music-3/raw.flac"
+      },
+      "asset_card": "themes/17-kids-family/17-01/asset/minimax-music-3.md",
+      "tutorial": "themes/17-kids-family/17-01/tutorial/README.md",
+      "export_mp3": "exports/music/17-01/minimax-music-3/music_320k.mp3",
+      "preview": "assets/studio/previews/17-01/minimax-music-3.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/17-01/minimax-music-3/music_320k.mp3",
+        "bytes": 3001964
+      },
+      "license": {
+        "name": "MiniMax-Music3 Community License",
+        "short": "MiniMax-Music3 Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+        "attribution": "界面显著展示 “MiniMax-Music3”",
+        "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T12:51:32+08:00"
+    },
+    {
+      "asset_id": "17-01__ace-music-v1-flash",
+      "theme_id": "17-01",
+      "model_id": "ace-music-v1-flash",
+      "model_slug": "ace-music-v1-flash",
+      "model_name": "ACE Music V1 Flash INT8",
+      "weight_file": [
+        "checkpoints\\ace_music_v1_flash_int8_convrot.safetensors"
+      ],
+      "seed": 2026122905,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 75.0,
+      "duration_actual": 74.88,
+      "duration_s": 74.88,
+      "native_sample_rate": 48000,
+      "steps": 15,
+      "cfg": "n/a",
+      "sampler": "ab3",
+      "elapsed_s": 27.11,
+      "lufs": -16.0,
+      "true_peak": -3.3,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "pending_review",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 17,
+        "lines_total": 17,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9282
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.6,
+      "review_notes": [],
+      "files": {
+        "master": "themes/17-kids-family/17-01/models/ace-music-v1-flash/master.wav",
+        "mp3": "themes/17-kids-family/17-01/models/ace-music-v1-flash/music_320k.mp3",
+        "flac": "themes/17-kids-family/17-01/models/ace-music-v1-flash/raw.flac",
+        "recipe": "themes/17-kids-family/17-01/models/ace-music-v1-flash/recipe.json",
+        "workflow": "themes/17-kids-family/17-01/models/ace-music-v1-flash/workflow.json",
+        "master_wav": "themes/17-kids-family/17-01/models/ace-music-v1-flash/master.wav",
+        "raw_flac": "themes/17-kids-family/17-01/models/ace-music-v1-flash/raw.flac"
+      },
+      "asset_card": "themes/17-kids-family/17-01/asset/ace-music-v1-flash.md",
+      "tutorial": "themes/17-kids-family/17-01/tutorial/README.md",
+      "export_mp3": null,
+      "preview": "assets/studio/previews/17-01/ace-music-v1-flash.mp3",
+      "download": null,
+      "license": {
+        "name": "ACE Music v1 Flash Community License Agreement",
+        "short": "ACE Music v1 Flash Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 500,000 年收入（超出须通知并在 90 天后取得书面授权）",
+        "attribution": "展示 “ACE Music” 并链接 https://acemusic.ai；NOTICE: “ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.”",
+        "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T12:52:06+08:00"
+    }
+  ],
+  "review": {
+    "method": "automated five-dimension proxy review (no human listening) + local ASR lyric completeness gate",
+    "dimension_names": {
+      "fit": "风格/场景贴合度",
+      "arrangement": "编曲层次",
+      "vocal_or_melody": "人声/旋律质量",
+      "dynamics": "动态与情绪推进",
+      "flaw_control": "瑕疵控制"
+    },
+    "ranking": [
+      "ace-music-v1-flash",
+      "ace-step-1-5-xl-turbo",
+      "minimax-music-3"
+    ],
+    "rejected_models": [],
+    "best": {
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "total": 45.6,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 17,
+        "lines_total": 17,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9365
+      },
+      "audio": {
+        "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+      }
+    },
+    "public_best": {
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "total": 45.6,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 17,
+        "lines_total": 17,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9365
+      },
+      "audio": {
+        "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+      }
+    },
+    "scores": {
+      "ace-step-1-5-xl-turbo": {
+        "total": 45.6,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false,
+        "lyric": {
+          "coverage": 1.0,
+          "lines_matched": 17,
+          "lines_total": 17,
+          "gate_pass": true,
+          "gate_threshold": 1.0,
+          "missing_lines": [],
+          "token_coverage": 0.9365
+        }
+      },
+      "minimax-music-3": {
+        "total": 45.0,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 8.6,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false,
+        "lyric": {
+          "coverage": 0.5882,
+          "lines_matched": 10,
+          "lines_total": 17,
+          "gate_pass": false,
+          "gate_threshold": 1.0,
+          "missing_lines": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "token_coverage": 0.5624
+        }
+      },
+      "ace-music-v1-flash": {
+        "total": 45.6,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "pending_review",
+        "rejected": false,
+        "lyric": {
+          "coverage": 1.0,
+          "lines_matched": 17,
+          "lines_total": 17,
+          "gate_pass": true,
+          "gate_threshold": 1.0,
+          "missing_lines": [],
+          "token_coverage": 0.9282
+        }
+      }
+    },
+    "compare_md": "themes/17-kids-family/17-01/review/compare.md"
+  },
+  "best_pick": {
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "total": 45.6,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 8.9,
+      "dynamics": 9.7,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "lyric": {
+      "coverage": 1.0,
+      "lines_matched": 17,
+      "lines_total": 17,
+      "gate_pass": true,
+      "gate_threshold": 1.0,
+      "missing_lines": [],
+      "token_coverage": 0.9365
+    },
+    "audio": {
+      "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+      "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+    }
+  },
+  "public_best_pick": {
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "total": 45.6,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 8.9,
+      "dynamics": 9.7,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "lyric": {
+      "coverage": 1.0,
+      "lines_matched": 17,
+      "lines_total": 17,
+      "gate_pass": true,
+      "gate_threshold": 1.0,
+      "missing_lines": [],
+      "token_coverage": 0.9365
+    },
+    "audio": {
+      "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+      "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+    }
+  },
+  "best_pick_slug": "ace-step-1-5-xl-turbo",
+  "public_best_pick_slug": "ace-step-1-5-xl-turbo",
+  "mv": {
+    "theme_id": "17-01",
+    "title": "儿歌·云朵找月亮",
+    "status": "pass",
+    "duration_s": 48.0,
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "audio_model": "ace-step-1-5-xl-turbo",
+    "audio_model_slug": "ace-step-1-5-xl-turbo",
+    "audio_model_name": "ACE-Step 1.5 XL Turbo",
+    "release_status": "open",
+    "preview": "assets/studio/previews/17-01/mv_teaser_15s.mp4",
+    "download": {
+      "release": "studio-batch-01",
+      "bundle": "studio-batch-01-mv.zip",
+      "path_in_bundle": "mv/17-01/17-01_mv.mp4"
+    },
+    "files": {
+      "mp4": "themes/17-kids-family/17-01/mv/final/17-01_mv.mp4",
+      "cover": "themes/17-kids-family/17-01/mv/final/cover.jpg",
+      "storyboard_md": "themes/17-kids-family/17-01/mv/storyboard.md",
+      "storyboard_jpg": "themes/17-kids-family/17-01/mv/final/storyboard.jpg",
+      "license_card": "themes/17-kids-family/17-01/mv/license-card.md",
+      "qa": "themes/17-kids-family/17-01/mv/qa.json",
+      "subs": "themes/17-kids-family/17-01/mv/subs.ass"
+    },
+    "shot_count": 12,
+    "qa_checks": {
+      "final_exists": true,
+      "decode_ok": true,
+      "resolution_1280x704": true,
+      "fps_24": true,
+      "has_audio_aac_48k": true,
+      "duration_within_0.6s": true,
+      "audio_loudness_ok": true,
+      "cover_exists": true,
+      "storyboard_exists": true,
+      "license_card_exists": true,
+      "all_keyframes": true,
+      "all_shots": true,
+      "subs_ass": true
+    }
+  },
+  "links": {
+    "theme_json": "themes/17-kids-family/17-01/theme.json",
+    "compare_md": "themes/17-kids-family/17-01/review/compare.md",
+    "compare_json": "themes/17-kids-family/17-01/review/compare.json",
+    "best_pick": "themes/17-kids-family/17-01/review/best-pick.json",
+    "license_card": "themes/17-kids-family/17-01/asset/license-card.md",
+    "tutorial": "themes/17-kids-family/17-01/tutorial/README.md"
+  }
+}

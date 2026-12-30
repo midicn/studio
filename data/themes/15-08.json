@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "15-08",
+  "title": "希腊地中海·蓝顶教堂",
+  "title_en": "",
+  "category_slug": "15-european-ethnic",
+  "category_name": "欧洲地域与民族",
+  "category_name_en": "European Regional & Folk",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "纯欣赏",
+      "文旅非遗"
+    ],
+    "style": [
+      "地中海"
+    ],
+    "region": [
+      "希腊"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "平静",
+      "空灵"
+    ],
+    "mv_scene": [
+      "旅行风光",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "纯欣赏",
+      "文旅非遗"
+    ],
+    "style": [
+      "地中海"
+    ],
+    "region": [
+      "希腊"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "平静",
+      "空灵"
+    ],
+    "mv_scene": [
+      "旅行风光",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

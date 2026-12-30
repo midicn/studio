@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "10-03",
+  "title": "歌舞厅开场·红磨坊",
+  "title_en": "",
+  "category_slug": "10-musical-stage",
+  "category_name": "音乐剧 / 舞台 / 秀场 / 舞蹈",
+  "category_name_en": "Musical Theatre / Stage / Fashion / Dance",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 120,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "舞蹈秀场"
+    ],
+    "style": [
+      "歌舞厅",
+      "爵士"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "复古",
+      "燃"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "品牌大片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 120,
+      "bpm_bin": "120-140",
+      "language": "en",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "舞蹈秀场"
+    ],
+    "style": [
+      "歌舞厅",
+      "爵士"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "复古",
+      "燃"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "品牌大片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 120,
+      "bpm_bin": "120-140",
+      "language": "en",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

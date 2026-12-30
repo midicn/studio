@@ -1,0 +1,91 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "2-01",
+  "title": "美式流行·夏日公路",
+  "title_en": "",
+  "category_slug": "02-global-pop",
+  "category_name": "欧美及全球流行人声",
+  "category_name_en": "Western & Global Pop Vocals",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "车载"
+    ],
+    "style": [
+      "流行"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "自由",
+      "温暖"
+    ],
+    "mv_scene": [
+      "歌手演唱",
+      "旅行风光"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "车载"
+    ],
+    "style": [
+      "流行"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "自由",
+      "温暖"
+    ],
+    "mv_scene": [
+      "歌手演唱",
+      "旅行风光"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

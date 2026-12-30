@@ -1,0 +1,147 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "generated_at": "2026-12-30T12:56:08+08:00",
+  "disclaimer": "模型许可允许免费商用（附条件）+ 建议标注 AI 生成 + 不保证独占版权；不要写“绝对无版权风险”。",
+  "models": [
+    {
+      "slug": "ace-step-1-5-xl-turbo",
+      "name": "ACE-Step 1.5 XL Turbo",
+      "license": "MIT License",
+      "short": "MIT",
+      "commercial_use": "allowed_unconditional",
+      "revenue_threshold": null,
+      "service_clause": "无服务化限制（MIT）",
+      "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+      "conditions": [
+        "保留 MIT 版权与许可声明（分发权重/衍生品时）",
+        "建议标注 AI 生成；不保证独占版权"
+      ],
+      "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo",
+      "snapshots": [
+        {
+          "file": "licenses/ace-step-1-5-xl-turbo_ACE-Step-1.5-xl-turbo_README.md",
+          "bytes": 4106,
+          "sha256": "9cd512227aa80bc7572d09c318d5e3acc584bad1a7b5230ea03fa07220dbb6db"
+        },
+        {
+          "file": "licenses/ace-step-1-5-xl-turbo_ACE-Step-1.5_README.md",
+          "bytes": 5496,
+          "sha256": "69d69b89e313706b93b420b13aa6232259b207a1cd19b0b70358d166e8e451a0"
+        }
+      ],
+      "release_status_default": "open",
+      "native_sample_rate": 48000
+    },
+    {
+      "slug": "minimax-music-3",
+      "name": "MiniMax Music 3",
+      "license": "MiniMax-Music3 Community License",
+      "short": "MiniMax-Music3 Community",
+      "commercial_use": "allowed_with_conditions",
+      "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+      "service_clause": "允许托管/服务化，但须满足 §4 安全保障；年收入 > 2000 万美元另行授权",
+      "attribution": "界面显著展示 “MiniMax-Music3”",
+      "conditions": [
+        "商用须在产品/服务界面显著展示 “MiniMax-Music3”（LICENSE §3.1）",
+        "你及关联方年度总收入超过 2000 万美元须事先取得 MiniMax 书面授权（api@minimax.io，§3.2）",
+        "向第三方提供可生成输出的产品或托管服务，须部署并维护防止违规使用的技术与管理保障措施（§4）",
+        "保留版权与许可声明；遵守 Exhibit A 可接受使用政策；不得侵犯第三方知识产权",
+        "建议标注 AI 生成；不保证独占版权"
+      ],
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+      "snapshots": [
+        {
+          "file": "licenses/minimax-music-3_MiniMax-Music3_LICENSE.txt",
+          "bytes": 7373,
+          "sha256": "b21d12df2adae59dad3fcf80c1d81492654c662342f497d9a9770198c9317e58"
+        },
+        {
+          "file": "licenses/minimax-music-3_MiniMax-Music3_README.md",
+          "bytes": 11697,
+          "sha256": "dc5ff8e4b5b2bc61192fa40ae38a5256ae80090685037c7de860fa36dc6a3046"
+        }
+      ],
+      "release_status_default": "open",
+      "native_sample_rate": 44100
+    },
+    {
+      "slug": "ace-music-v1-flash",
+      "name": "ACE Music V1 Flash INT8",
+      "license": "ACE Music v1 Flash Community License Agreement",
+      "short": "ACE Music v1 Flash Community",
+      "commercial_use": "allowed_with_conditions",
+      "revenue_threshold": "USD 500,000 年收入（超出须通知并在 90 天后取得书面授权）",
+      "service_clause": "音乐生成服务化需另行书面授权（whatever your revenue）；游戏/视频编辑器/助手等嵌入式用途、纯人工制作交付、免费研究演示除外",
+      "attribution": "展示 “ACE Music” 并链接 https://acemusic.ai；NOTICE: “ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.”",
+      "conditions": [
+        "商用允许，但年收入首次超过 500,000 美元须在 30 天内书面通知 support@acemusic.ai，可继续运行 90 天，之后需另行书面授权（§4.2）",
+        "以「按提示词/歌词生成音乐或音频」为主要目的对外提供服务（API/SDK/推理托管/音乐生成网站或应用）无论收入多少均需另行书面授权；例外：产品主要目的非音乐生成（游戏/视频编辑器/助手）、纯人工按单交付成品且无自助访问的制作服务、免费非营利研究演示（§4.3）",
+        "署名词：任何对他人可用的产品/服务须展示 “ACE Music” 并链接 https://acemusic.ai（GUI 界面/README/帮助信息或版本输出）；分发权重时附 NOTICE 文本（§3）",
+        "不得用输出训练/蒸馏其他 AI 模型；不得模仿真实歌手声音（Exhibit A）",
+        "建议标注 AI 生成；不保证独占版权；单个音频输出无需加署名链接（§3）"
+      ],
+      "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "snapshots": [
+        {
+          "file": "licenses/ace-music-v1-flash_ACE-Music-V1-Flash_LICENSE.txt",
+          "bytes": 14145,
+          "sha256": "a1a67b8bb86ac2b13a203a5029acf119c79b72f6e7c8715d848d5fe1316a4f16"
+        },
+        {
+          "file": "licenses/ace-music-v1-flash_ACE-Music-V1-Flash_LICENSE-APACHE-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "file": "licenses/ace-music-v1-flash_ACE-Music-V1-Flash_README.md",
+          "bytes": 12464,
+          "sha256": "412cf5000017ae1e731eee94428d598c454703f3c3a7c5fd73aede232f69877e"
+        }
+      ],
+      "release_status_default": "pending_review",
+      "native_sample_rate": 48000
+    },
+    {
+      "slug": "stable-audio-3-medium-base",
+      "name": "Stable Audio 3 Medium Base",
+      "license": "Stability AI Community License Agreement",
+      "short": "Stability AI Community",
+      "commercial_use": "allowed_with_conditions",
+      "revenue_threshold": "USD 1,000,000 年收入（超出许可终止，需企业授权）",
+      "service_clause": "允许商用（含托管的服务/API），须注册并在超 100 万美元年收入时取得企业授权",
+      "attribution": "“Powered by Stability AI”；NOTICE: “This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved”",
+      "conditions": [
+        "研究/非商用免费；个人年/关联方合计年收入低于 100 万美元可免费商用；超过 100 万美元许可终止，须向 stability.ai/enterprise 申请企业授权（§III）",
+        "商用用途须在 https://stability.ai/community-license 注册（§III）",
+        "分发材料/衍生品/基于其的产品服务：附许可副本、NOTICE 文本、并在网站/界面/博客/文档显著展示 “Powered by Stability AI”（§III.a）",
+        "不得用模型或其输出创建/改进基础生成式 AI 模型（§III.b）",
+        "输出归你所有（在适用法律允许范围内）；须遵守 Stability AUP 与法律；建议标注 AI 生成；不保证独占版权"
+      ],
+      "source_url": "https://huggingface.co/stabilityai/stable-audio-3-medium-base",
+      "snapshots": [
+        {
+          "file": "licenses/stable-audio-3-medium-base_Stable-Audio-3-medium-base_LICENSE.md",
+          "bytes": 11852,
+          "sha256": "d6f6b1a4dce5c852bd6d7d9482d002baf0ccdb71e662250b73be9eec8764ee8d"
+        },
+        {
+          "file": "licenses/stable-audio-3-medium-base_Stable-Audio-3-medium-base_NOTICE",
+          "bytes": 97,
+          "sha256": "66f856d7da72797f528fca46b7c80634ab481f917bfe020960e123d84b19f75f"
+        },
+        {
+          "file": "licenses/stable-audio-3-medium-base_Stable-Audio-3-medium-base_LICENSE_GEMMA.md",
+          "bytes": 10541,
+          "sha256": "e77acc0d3163bb7534675045c584b4d04b387b529239fc4b3647da0a01ba4745"
+        },
+        {
+          "file": "licenses/stable-audio-3-medium-base_Stable-Audio-3-medium-base_README.md",
+          "bytes": 5243,
+          "sha256": "18e424bf3eadb0375c64121c3dc7c6ff38de0ce7fd053b68c753ea356428bac7"
+        }
+      ],
+      "release_status_default": "open",
+      "native_sample_rate": 44100
+    }
+  ]
+}

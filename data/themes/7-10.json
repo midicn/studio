@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "7-10",
+  "title": "吉普赛爵士·巴黎小巷",
+  "title_en": "",
+  "category_slug": "07-jazz-blues",
+  "category_name": "爵士 / 蓝调 / 摇摆",
+  "category_name_en": "Jazz / Blues / Swing",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 100,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "商业空间",
+      "纯欣赏"
+    ],
+    "style": [
+      "吉普赛爵士",
+      "爵士"
+    ],
+    "region": [
+      "法国"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "浪漫",
+      "怀旧"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "复古胶片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "商业空间",
+      "纯欣赏"
+    ],
+    "style": [
+      "吉普赛爵士",
+      "爵士"
+    ],
+    "region": [
+      "法国"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "浪漫",
+      "怀旧"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "复古胶片"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

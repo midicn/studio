@@ -1,0 +1,596 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": true,
+  "status": "published",
+  "theme_id": "4-01",
+  "title": "城市民谣·走过的路",
+  "title_en": "",
+  "category_slug": "04-folk-country",
+  "category_name": "民谣 / 乡村 / 唱作",
+  "category_name_en": "Folk / Country / Singer-Songwriter",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 84,
+  "keyscale": "D major",
+  "duration_requested_s": 165.0,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "Vlog"
+    ],
+    "style": [
+      "民谣"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "温暖",
+      "思念"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "旅行风光"
+    ],
+    "spec": {
+      "duration_s": 165,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 84,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "Vlog"
+    ],
+    "style": [
+      "民谣"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "温暖",
+      "思念"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "旅行风光"
+    ],
+    "spec": {
+      "duration_s": 165,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 84,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": {
+    "style": "Chinese city folk singer-songwriter ballad, gentle acoustic folk",
+    "mood": "nostalgic, warm, reflective, slightly wistful, ultimately hopeful",
+    "vocal_details": "warm young adult male lead vocal, slightly husky folksy timbre, natural storytelling delivery, subtle breathiness, Mandarin Chinese lyrics",
+    "instrumentation": "fingerpicked steel-string acoustic guitar lead, second acoustic guitar strumming, upright bass, soft brushed snare and shaker, harmonica answers in intro and bridge, warm organ pad, light tambourine in choruses",
+    "arrangement": "solo acoustic guitar intro with a short harmonica melody; Verse 1 voice and fingerpicked guitar; Chorus opens with strummed guitar, upright bass, brushed drums and light tambourine; Verse 2 adds warm organ pad; Chorus 2 fuller; Bridge features acoustic guitar solo with harmonica; final Chorus with double-tracked vocal and warm string pad; gentle Outro on fingerpicked guitar",
+    "production": "intimate acoustic folk mix, natural room reverb, warm analog tone, vocal forward, realistic organic instruments, uncluttered arrangement",
+    "avoid": "no drum machine, no autotune, no rap, no electronic synths, no heavy compression, no rock distortion"
+  },
+  "prompt_master": "Chinese city folk singer-songwriter ballad, gentle acoustic folk. Mood: nostalgic, warm, reflective, slightly wistful, ultimately hopeful. 84 BPM, D major, 4/4 time, target length 165 seconds, language: Mandarin Chinese. Vocal: warm young adult male lead vocal, slightly husky folksy timbre, natural storytelling delivery, subtle breathiness, Mandarin Chinese lyrics. Instrumentation: fingerpicked steel-string acoustic guitar lead, second acoustic guitar strumming, upright bass, soft brushed snare and shaker, harmonica answers in intro and bridge, warm organ pad, light tambourine in choruses. Arrangement: solo acoustic guitar intro with a short harmonica melody; Verse 1 voice and fingerpicked guitar; Chorus opens with strummed guitar, upright bass, brushed drums and light tambourine; Verse 2 adds warm organ pad; Chorus 2 fuller; Bridge features acoustic guitar solo with harmonica; final Chorus with double-tracked vocal and warm string pad; gentle Outro on fingerpicked guitar. Production: intimate acoustic folk mix, natural room reverb, warm analog tone, vocal forward, realistic organic instruments, uncluttered arrangement. Avoid: no drum machine, no autotune, no rap, no electronic synths, no heavy compression, no rock distortion.",
+  "lyrics": "[Verse 1]\n十六岁的车站 背着旧行囊\n绿皮火车的窗 装着一整个远方\n父亲沉默的背影 站在月台边上\n那一年我以为 远方就是成长\n\n[Chorus]\n走过的路 有风有雨有阳光\n每一步都算数 每道疤都是奖赏\n那些说再见的人 教会我坚强\n那些回不去的路 都开满了花香\n\n[Verse 2]\n二十岁的城市 霓虹亮到天亮\n出租屋的窗外 月亮瘦成一行\n我把故乡的月 折进旧皮箱\n才懂牵挂是 一碗热汤的重量\n\n[Chorus]\n走过的路 有风有雨有阳光\n每一步都算数 每道疤都是奖赏\n那些说再见的人 教会我坚强\n那些回不去的路 都开满了花香\n\n[Bridge]\n如果青春回头望 我想对它讲\n别怕慢一点 别急着变成大人模样\n你看那条老街 梧桐还在路旁\n\n[Chorus]\n走过的路 有风有雨有阳光\n每一步都算数 每道疤都是奖赏\n那些爱过我的人 让我学会原谅\n那些正在走的路 依然值得歌唱\n\n[Outro]\n慢慢走 别回头 前面还有光\n",
+  "mv_direction": {
+    "concept": "城市民谣回忆之旅：男主角背着旧木吉他，走过老车站、梧桐老街、天桥、河堤与老校门，一路回望自己走过的路，穿插演唱镜头。",
+    "scenes": [
+      "老火车站月台",
+      "梧桐老街与修鞋摊",
+      "城市天桥与车流",
+      "黄昏河堤",
+      "老校门与旧照片",
+      "歌手路边弹唱"
+    ],
+    "palette": "暖棕、麦色、黄昏金与旧胶片绿",
+    "style": "复古 35mm 胶片质感，柔和逆光、轻微颗粒、街头纪实",
+    "characters": "男主 26 岁温和沉静（旧牛仔外套、白T、帆布包，背木吉他）"
+  },
+  "tracks": [
+    {
+      "asset_id": "4-01__ace-step-1-5-xl-turbo",
+      "theme_id": "4-01",
+      "model_id": "ace-step-1-5-xl-turbo",
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "weight_file": [
+        "diffusion_models\\acestep_v1.5_xl_turbo_bf16.safetensors",
+        "text_encoders\\qwen_4b_ace15.safetensors",
+        "text_encoders\\qwen_0.6b_ace15.safetensors",
+        "vae\\ace_1.5_vae.safetensors"
+      ],
+      "seed": 2026122902,
+      "bpm": 84,
+      "keyscale": "D major",
+      "duration_requested": 165.0,
+      "duration_actual": 165.0,
+      "duration_s": 165.0,
+      "native_sample_rate": 48000,
+      "steps": 8,
+      "cfg": 2.0,
+      "sampler": "euler",
+      "elapsed_s": 30.04,
+      "lufs": -16.0,
+      "true_peak": -3.8,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": {
+        "coverage": 0.9167,
+        "lines_matched": 22,
+        "lines_total": 24,
+        "gate_pass": false,
+        "gate_threshold": 1.0,
+        "missing_lines": [
+          1,
+          2
+        ],
+        "token_coverage": 0.8917
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.6,
+      "review_notes": [
+        "歌词完整度门禁未通过：22/24 行被唱到，缺失行 [1, 2]（阈值 100%）"
+      ],
+      "files": {
+        "master": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "flac": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/raw.flac",
+        "recipe": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/recipe.json",
+        "workflow": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/workflow.json",
+        "master_wav": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "raw_flac": "themes/04-folk-country/4-01/models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "asset_card": "themes/04-folk-country/4-01/asset/ace-step-1-5-xl-turbo.md",
+      "tutorial": "themes/04-folk-country/4-01/tutorial/README.md",
+      "export_mp3": "exports/music/4-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "preview": "assets/studio/previews/4-01/ace-step-1-5-xl-turbo.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/4-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "bytes": 6601964
+      },
+      "license": {
+        "name": "MIT License",
+        "short": "MIT",
+        "commercial_use": "allowed_unconditional",
+        "revenue_threshold": null,
+        "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+        "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T11:55:02+08:00"
+    },
+    {
+      "asset_id": "4-01__minimax-music-3",
+      "theme_id": "4-01",
+      "model_id": "minimax-music-3",
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "weight_file": [
+        "diffusion_models\\minimax_music3_dit_int8_convrot.safetensors",
+        "text_encoders\\minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "vae\\minimax_music3_dav.safetensors"
+      ],
+      "seed": 2026122902,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 165.0,
+      "duration_actual": 164.989,
+      "duration_s": 164.989,
+      "native_sample_rate": 44100,
+      "steps": 30,
+      "cfg": 1.7,
+      "sampler": "euler",
+      "elapsed_s": 201.88,
+      "lufs": -16.0,
+      "true_peak": -2.5,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": true,
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 24,
+        "lines_total": 24,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9667
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.1,
+        "flaw_control": 9.5
+      },
+      "total": 45.0,
+      "review_notes": [],
+      "files": {
+        "master": "themes/04-folk-country/4-01/models/minimax-music-3/master.wav",
+        "mp3": "themes/04-folk-country/4-01/models/minimax-music-3/music_320k.mp3",
+        "flac": "themes/04-folk-country/4-01/models/minimax-music-3/raw.flac",
+        "recipe": "themes/04-folk-country/4-01/models/minimax-music-3/recipe.json",
+        "workflow": "themes/04-folk-country/4-01/models/minimax-music-3/workflow.json",
+        "master_wav": "themes/04-folk-country/4-01/models/minimax-music-3/master.wav",
+        "raw_flac": "themes/04-folk-country/4-01/models/minimax-music-3/raw.flac"
+      },
+      "asset_card": "themes/04-folk-country/4-01/asset/minimax-music-3.md",
+      "tutorial": "themes/04-folk-country/4-01/tutorial/README.md",
+      "export_mp3": "exports/music/4-01/minimax-music-3/music_320k.mp3",
+      "preview": "assets/studio/previews/4-01/minimax-music-3.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/4-01/minimax-music-3/music_320k.mp3",
+        "bytes": 6601964
+      },
+      "license": {
+        "name": "MiniMax-Music3 Community License",
+        "short": "MiniMax-Music3 Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+        "attribution": "界面显著展示 “MiniMax-Music3”",
+        "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T11:53:57+08:00"
+    },
+    {
+      "asset_id": "4-01__ace-music-v1-flash",
+      "theme_id": "4-01",
+      "model_id": "ace-music-v1-flash",
+      "model_slug": "ace-music-v1-flash",
+      "model_name": "ACE Music V1 Flash INT8",
+      "weight_file": [
+        "checkpoints\\ace_music_v1_flash_int8_convrot.safetensors"
+      ],
+      "seed": 2026122902,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 165.0,
+      "duration_actual": 164.6,
+      "duration_s": 164.6,
+      "native_sample_rate": 48000,
+      "steps": 15,
+      "cfg": "n/a",
+      "sampler": "ab3",
+      "elapsed_s": 45.21,
+      "lufs": -16.1,
+      "true_peak": -1.1,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "pending_review",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 24,
+        "lines_total": 24,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9587
+      },
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.7,
+        "flaw_control": 9.5
+      },
+      "total": 45.6,
+      "review_notes": [],
+      "files": {
+        "master": "themes/04-folk-country/4-01/models/ace-music-v1-flash/master.wav",
+        "mp3": "themes/04-folk-country/4-01/models/ace-music-v1-flash/music_320k.mp3",
+        "flac": "themes/04-folk-country/4-01/models/ace-music-v1-flash/raw.flac",
+        "recipe": "themes/04-folk-country/4-01/models/ace-music-v1-flash/recipe.json",
+        "workflow": "themes/04-folk-country/4-01/models/ace-music-v1-flash/workflow.json",
+        "master_wav": "themes/04-folk-country/4-01/models/ace-music-v1-flash/master.wav",
+        "raw_flac": "themes/04-folk-country/4-01/models/ace-music-v1-flash/raw.flac"
+      },
+      "asset_card": "themes/04-folk-country/4-01/asset/ace-music-v1-flash.md",
+      "tutorial": "themes/04-folk-country/4-01/tutorial/README.md",
+      "export_mp3": null,
+      "preview": "assets/studio/previews/4-01/ace-music-v1-flash.mp3",
+      "download": null,
+      "license": {
+        "name": "ACE Music v1 Flash Community License Agreement",
+        "short": "ACE Music v1 Flash Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 500,000 年收入（超出须通知并在 90 天后取得书面授权）",
+        "attribution": "展示 “ACE Music” 并链接 https://acemusic.ai；NOTICE: “ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.”",
+        "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+      },
+      "ai_generated": true,
+      "created": "2026-12-30T11:55:57+08:00"
+    }
+  ],
+  "review": {
+    "method": "automated five-dimension proxy review (no human listening) + local ASR lyric completeness gate",
+    "dimension_names": {
+      "fit": "风格/场景贴合度",
+      "arrangement": "编曲层次",
+      "vocal_or_melody": "人声/旋律质量",
+      "dynamics": "动态与情绪推进",
+      "flaw_control": "瑕疵控制"
+    },
+    "ranking": [
+      "ace-music-v1-flash",
+      "minimax-music-3",
+      "ace-step-1-5-xl-turbo"
+    ],
+    "rejected_models": [],
+    "best": {
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "total": 45.0,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.1,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 24,
+        "lines_total": 24,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9667
+      },
+      "audio": {
+        "master_wav": "models/minimax-music-3/master.wav",
+        "mp3": "models/minimax-music-3/music_320k.mp3",
+        "raw_flac": "models/minimax-music-3/raw.flac"
+      }
+    },
+    "public_best": {
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "total": 45.0,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 8.9,
+        "dynamics": 9.1,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "lyric": {
+        "coverage": 1.0,
+        "lines_matched": 24,
+        "lines_total": 24,
+        "gate_pass": true,
+        "gate_threshold": 1.0,
+        "missing_lines": [],
+        "token_coverage": 0.9667
+      },
+      "audio": {
+        "master_wav": "models/minimax-music-3/master.wav",
+        "mp3": "models/minimax-music-3/music_320k.mp3",
+        "raw_flac": "models/minimax-music-3/raw.flac"
+      }
+    },
+    "scores": {
+      "ace-step-1-5-xl-turbo": {
+        "total": 45.6,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false,
+        "lyric": {
+          "coverage": 0.9167,
+          "lines_matched": 22,
+          "lines_total": 24,
+          "gate_pass": false,
+          "gate_threshold": 1.0,
+          "missing_lines": [
+            1,
+            2
+          ],
+          "token_coverage": 0.8917
+        }
+      },
+      "minimax-music-3": {
+        "total": 45.0,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.1,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false,
+        "lyric": {
+          "coverage": 1.0,
+          "lines_matched": 24,
+          "lines_total": 24,
+          "gate_pass": true,
+          "gate_threshold": 1.0,
+          "missing_lines": [],
+          "token_coverage": 0.9667
+        }
+      },
+      "ace-music-v1-flash": {
+        "total": 45.6,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 8.9,
+          "dynamics": 9.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "pending_review",
+        "rejected": false,
+        "lyric": {
+          "coverage": 1.0,
+          "lines_matched": 24,
+          "lines_total": 24,
+          "gate_pass": true,
+          "gate_threshold": 1.0,
+          "missing_lines": [],
+          "token_coverage": 0.9587
+        }
+      }
+    },
+    "compare_md": "themes/04-folk-country/4-01/review/compare.md"
+  },
+  "best_pick": {
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "total": 45.0,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 8.9,
+      "dynamics": 9.1,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "lyric": {
+      "coverage": 1.0,
+      "lines_matched": 24,
+      "lines_total": 24,
+      "gate_pass": true,
+      "gate_threshold": 1.0,
+      "missing_lines": [],
+      "token_coverage": 0.9667
+    },
+    "audio": {
+      "master_wav": "models/minimax-music-3/master.wav",
+      "mp3": "models/minimax-music-3/music_320k.mp3",
+      "raw_flac": "models/minimax-music-3/raw.flac"
+    }
+  },
+  "public_best_pick": {
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "total": 45.0,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 8.9,
+      "dynamics": 9.1,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "lyric": {
+      "coverage": 1.0,
+      "lines_matched": 24,
+      "lines_total": 24,
+      "gate_pass": true,
+      "gate_threshold": 1.0,
+      "missing_lines": [],
+      "token_coverage": 0.9667
+    },
+    "audio": {
+      "master_wav": "models/minimax-music-3/master.wav",
+      "mp3": "models/minimax-music-3/music_320k.mp3",
+      "raw_flac": "models/minimax-music-3/raw.flac"
+    }
+  },
+  "best_pick_slug": "minimax-music-3",
+  "public_best_pick_slug": "minimax-music-3",
+  "mv": {
+    "theme_id": "4-01",
+    "title": "城市民谣·走过的路",
+    "status": "pass",
+    "duration_s": 48.0,
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "audio_model": "minimax-music-3",
+    "audio_model_slug": "minimax-music-3",
+    "audio_model_name": "MiniMax Music 3",
+    "release_status": "open",
+    "preview": "assets/studio/previews/4-01/mv_teaser_15s.mp4",
+    "download": {
+      "release": "studio-batch-01",
+      "bundle": "studio-batch-01-mv.zip",
+      "path_in_bundle": "mv/4-01/4-01_mv.mp4"
+    },
+    "files": {
+      "mp4": "themes/04-folk-country/4-01/mv/final/4-01_mv.mp4",
+      "cover": "themes/04-folk-country/4-01/mv/final/cover.jpg",
+      "storyboard_md": "themes/04-folk-country/4-01/mv/storyboard.md",
+      "storyboard_jpg": "themes/04-folk-country/4-01/mv/final/storyboard.jpg",
+      "license_card": "themes/04-folk-country/4-01/mv/license-card.md",
+      "qa": "themes/04-folk-country/4-01/mv/qa.json",
+      "subs": "themes/04-folk-country/4-01/mv/subs.ass"
+    },
+    "shot_count": 12,
+    "qa_checks": {
+      "final_exists": true,
+      "decode_ok": true,
+      "resolution_1280x704": true,
+      "fps_24": true,
+      "has_audio_aac_48k": true,
+      "duration_within_0.6s": true,
+      "audio_loudness_ok": true,
+      "cover_exists": true,
+      "storyboard_exists": true,
+      "license_card_exists": true,
+      "all_keyframes": true,
+      "all_shots": true,
+      "subs_ass": true
+    }
+  },
+  "links": {
+    "theme_json": "themes/04-folk-country/4-01/theme.json",
+    "compare_md": "themes/04-folk-country/4-01/review/compare.md",
+    "compare_json": "themes/04-folk-country/4-01/review/compare.json",
+    "best_pick": "themes/04-folk-country/4-01/review/best-pick.json",
+    "license_card": "themes/04-folk-country/4-01/asset/license-card.md",
+    "tutorial": "themes/04-folk-country/4-01/tutorial/README.md"
+  }
+}

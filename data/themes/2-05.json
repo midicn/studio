@@ -1,0 +1,97 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "2-05",
+  "title": "青春偶像·心跳信号",
+  "title_en": "",
+  "category_slug": "02-global-pop",
+  "category_name": "欧美及全球流行人声",
+  "category_name_en": "Western & Global Pop Vocals",
+  "vocal": true,
+  "vocal_type": "团体",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "流行",
+      "偶像"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "希望",
+      "甜蜜"
+    ],
+    "mv_scene": [
+      "歌手演唱",
+      "旅行风光"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "团体"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "流行",
+      "偶像"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "希望",
+      "甜蜜"
+    ],
+    "mv_scene": [
+      "歌手演唱",
+      "旅行风光"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "团体"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

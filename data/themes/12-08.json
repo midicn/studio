@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "12-08",
+  "title": "Glitch/IDM·数据碎片",
+  "title_en": "",
+  "category_slug": "12-electronic-ambient",
+  "category_name": "电子氛围 / Synthwave / Chill / 实验",
+  "category_name_en": "Electronic Ambient / Synthwave / Chill / Experimental",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 100,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "纯欣赏",
+      "短视频"
+    ],
+    "style": [
+      "Glitch",
+      "IDM"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "未来",
+      "紧张"
+    ],
+    "mv_scene": [
+      "赛博夜景",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "纯欣赏",
+      "短视频"
+    ],
+    "style": [
+      "Glitch",
+      "IDM"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "未来",
+      "紧张"
+    ],
+    "mv_scene": [
+      "赛博夜景",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 100,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

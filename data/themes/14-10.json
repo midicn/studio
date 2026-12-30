@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "14-10",
+  "title": "印尼/马来民谣·海岛晚风",
+  "title_en": "",
+  "category_slug": "14-east-sea-asia",
+  "category_name": "东亚 / 东南亚流行与地域",
+  "category_name_en": "East & Southeast Asian Pop",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 122,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "民谣"
+    ],
+    "region": [
+      "印尼/马来"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "放松",
+      "浪漫",
+      "温暖"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 122,
+      "bpm_bin": "120-140",
+      "language": "id",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "民谣"
+    ],
+    "region": [
+      "印尼/马来"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "放松",
+      "浪漫",
+      "温暖"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 122,
+      "bpm_bin": "120-140",
+      "language": "id",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

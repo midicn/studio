@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "16-10",
+  "title": "宝莱坞/南亚·色彩节",
+  "title_en": "",
+  "category_slug": "16-world-afro-latin",
+  "category_name": "非洲 / 拉丁 / 中东 / 南亚与世界",
+  "category_name_en": "African / Latin / Middle East / South Asia & World",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "舞蹈秀场",
+      "节庆仪式"
+    ],
+    "style": [
+      "Bollywood"
+    ],
+    "region": [
+      "印度/南亚"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "喜庆",
+      "俏皮"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "节庆活动"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "hi",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "舞蹈秀场",
+      "节庆仪式"
+    ],
+    "style": [
+      "Bollywood"
+    ],
+    "region": [
+      "印度/南亚"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "喜庆",
+      "俏皮"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "节庆活动"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "hi",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

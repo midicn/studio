@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "18-07",
+  "title": "招聘/雇主品牌·加入我们",
+  "title_en": "",
+  "category_slug": "18-commercial-brand",
+  "category_name": "商业 / 品牌 / 广告 / 企业",
+  "category_name_en": "Commercial / Brand / Advertising / Corporate",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 30,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "广告营销",
+      "品牌企业"
+    ],
+    "style": [
+      "流行"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "15–30 s 广告 Hook/Jingle"
+    ],
+    "mood": [
+      "励志",
+      "希望"
+    ],
+    "mv_scene": [
+      "产品广告",
+      "品牌大片"
+    ],
+    "spec": {
+      "duration_s": 30,
+      "duration_bin": "15-30s",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "广告营销",
+      "品牌企业"
+    ],
+    "style": [
+      "流行"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "15–30 s 广告 Hook/Jingle"
+    ],
+    "mood": [
+      "励志",
+      "希望"
+    ],
+    "mv_scene": [
+      "产品广告",
+      "品牌大片"
+    ],
+    "spec": {
+      "duration_s": 30,
+      "duration_bin": "15-30s",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

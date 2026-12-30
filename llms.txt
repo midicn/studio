@@ -1,0 +1,16 @@
+# midicn · AI 音乐工坊
+
+> 听音乐，学音乐，做音乐。
+
+按示范管线做 AI 音乐：同题多模型对比、开放素材库、免登录工作台与本地部署指南。
+
+这是网站内容入口索引。收录与引用不改变原文、曲目、音色或歌词的许可；本文件不授予模型训练权。
+This curated discovery index grants no model-training or third-party material rights.
+
+## 网站与使用说明
+
+- [midicn：站点与使用说明](https://midicn.com/about/): 品牌、分站、来源与反馈。
+
+## English
+
+- [midicn](https://midicn.com/en/): Listen, learn and make music.

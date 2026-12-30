@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "4-05",
+  "title": "美式乡村·木屋篝火",
+  "title_en": "",
+  "category_slug": "04-folk-country",
+  "category_name": "民谣 / 乡村 / 唱作",
+  "category_name_en": "Folk / Country / Singer-Songwriter",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 88,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "Vlog"
+    ],
+    "style": [
+      "乡村"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "温暖",
+      "自由"
+    ],
+    "mv_scene": [
+      "旅行风光",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 88,
+      "bpm_bin": "80-100",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "Vlog"
+    ],
+    "style": [
+      "乡村"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "温暖",
+      "自由"
+    ],
+    "mv_scene": [
+      "旅行风光",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 88,
+      "bpm_bin": "80-100",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

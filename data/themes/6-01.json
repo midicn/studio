@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "6-01",
+  "title": "Boom Bap·老街节拍",
+  "title_en": "",
+  "category_slug": "06-hiphop-urban",
+  "category_name": "Hip-Hop / Rap / 都市节拍",
+  "category_name_en": "Hip-Hop / Rap / Urban Beats",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 90,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "Hip-Hop",
+      "Boom Bap"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "温暖"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "赛博夜景"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 90,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "Hip-Hop",
+      "Boom Bap"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "温暖"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "赛博夜景"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 90,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

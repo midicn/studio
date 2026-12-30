@@ -1,0 +1,279 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "generated_at": "2026-12-30T12:56:08+08:00",
+  "count": 10,
+  "tutorials": [
+    {
+      "theme_id": "1-01",
+      "title": "甜系流行情歌·夏夜告白",
+      "title_en": "",
+      "category_slug": "01-mandarin-pop",
+      "vocal": true,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash"
+      ],
+      "best_pick": "minimax-music-3",
+      "public_best_pick": "minimax-music-3",
+      "readme": "themes/01-mandarin-pop/1-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/01-mandarin-pop/1-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/01-mandarin-pop/1-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/01-mandarin-pop/1-01/tutorial/workflow_ace-music-v1-flash.json"
+      },
+      "bpm": 96,
+      "keyscale": "G major",
+      "duration_requested_s": 150.0,
+      "loop": false,
+      "prompt_master": "Sweet Mandarin pop love song, bright summery pop with light electro-pop sparkle. Mood: sweet, romantic, breezy, youthful, shy but excited. 96 BPM, G major, 4/4 time, target length 150 seconds, language: Mandarin Chinese. Vocal: young female lead vocal, clear sweet light timbre, soft breathy intimacy in verses, lifted airy chorus with light doubled harmonies, natural vibrato, Mandarin Chinese lyrics. Instrumentation: clean electric guitar arpeggios, warm plucked synth pad, soft round bass, light acoustic-electronic pop drums with crisp claps and shakers, glockenspiel sparkles, subtle Rhodes chords. Arrangement: short gentle intro with summer-night ambience and guitar arpeggio; Verse 1 intimate with guitar, bass and soft kick; Pre-Chorus adds rising pad and tighter hats; Chorus opens with full pop drums, bass groove, sparkling glockenspiel and a catchy vocal harmony hook; Verse 2 fuller with Rhodes and light percussion; second Chorus adds synth answer phrases; Bridge drops to half-time with warm pad and piano; final Chorus big with layered harmonies and bright countermelody; short sweet Outro on guitar and a whispered vocal tag. Production: modern glossy Mandarin pop mix, warm low end, crisp airy highs, wide stereo chorus, intimate vocal reverb with light delay, polished radio-ready master. Avoid: no rap, no heavy distortion, no rock guitars, no EDM drops, no sad or dark tone.",
+      "seed": 2026122901
+    },
+    {
+      "theme_id": "4-01",
+      "title": "城市民谣·走过的路",
+      "title_en": "",
+      "category_slug": "04-folk-country",
+      "vocal": true,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash"
+      ],
+      "best_pick": "minimax-music-3",
+      "public_best_pick": "minimax-music-3",
+      "readme": "themes/04-folk-country/4-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/04-folk-country/4-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/04-folk-country/4-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/04-folk-country/4-01/tutorial/workflow_ace-music-v1-flash.json"
+      },
+      "bpm": 84,
+      "keyscale": "D major",
+      "duration_requested_s": 165.0,
+      "loop": false,
+      "prompt_master": "Chinese city folk singer-songwriter ballad, gentle acoustic folk. Mood: nostalgic, warm, reflective, slightly wistful, ultimately hopeful. 84 BPM, D major, 4/4 time, target length 165 seconds, language: Mandarin Chinese. Vocal: warm young adult male lead vocal, slightly husky folksy timbre, natural storytelling delivery, subtle breathiness, Mandarin Chinese lyrics. Instrumentation: fingerpicked steel-string acoustic guitar lead, second acoustic guitar strumming, upright bass, soft brushed snare and shaker, harmonica answers in intro and bridge, warm organ pad, light tambourine in choruses. Arrangement: solo acoustic guitar intro with a short harmonica melody; Verse 1 voice and fingerpicked guitar; Chorus opens with strummed guitar, upright bass, brushed drums and light tambourine; Verse 2 adds warm organ pad; Chorus 2 fuller; Bridge features acoustic guitar solo with harmonica; final Chorus with double-tracked vocal and warm string pad; gentle Outro on fingerpicked guitar. Production: intimate acoustic folk mix, natural room reverb, warm analog tone, vocal forward, realistic organic instruments, uncluttered arrangement. Avoid: no drum machine, no autotune, no rap, no electronic synths, no heavy compression, no rock distortion.",
+      "seed": 2026122902
+    },
+    {
+      "theme_id": "6-04",
+      "title": "Lo-fi Hip-Hop·深夜书桌",
+      "title_en": "",
+      "category_slug": "06-hiphop-urban",
+      "vocal": false,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash",
+        "stable-audio-3-medium-base"
+      ],
+      "best_pick": "minimax-music-3",
+      "public_best_pick": "minimax-music-3",
+      "readme": "themes/06-hiphop-urban/6-04/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/06-hiphop-urban/6-04/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/06-hiphop-urban/6-04/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/06-hiphop-urban/6-04/tutorial/workflow_ace-music-v1-flash.json",
+        "stable-audio-3-medium-base": "themes/06-hiphop-urban/6-04/tutorial/workflow_stable-audio-3-medium-base.json"
+      },
+      "bpm": 78,
+      "keyscale": "F major",
+      "duration_requested_s": 120.0,
+      "loop": true,
+      "prompt_master": "Lo-fi hip-hop, chillhop instrumental beat. Mood: calm, cozy, sleepy, nostalgic, late-night study. 78 BPM, F major, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: mellow Rhodes electric piano chords, dusty vinyl crackle, warm round sub bass, laid-back boom-bap drums with soft swing, brushed snare rim, muted clean guitar licks, subtle tape wow and flutter. Arrangement: vinyl crackle and Rhodes chord loop fade in; relaxed drum groove enters after two bars; A section with Rhodes chords, bass and drums; B section adds soft guitar accents; short breakdown with filtered drums and vinyl sweep; return to full groove; minimal steady changes that loop seamlessly; no dramatic build. Production: warm dusty lo-fi mix, low-pass filtered highs, soft tape saturation, vinyl noise, lazy swung drums, intimate bedroom-headphone atmosphere. Avoid: no vocals, no singing, no lyrics, no rap, no bright harsh highs, no EDM, no sudden loud drops.",
+      "seed": 2026122905
+    },
+    {
+      "theme_id": "11-01",
+      "title": "House·午夜舞池",
+      "title_en": "",
+      "category_slug": "11-dance-edm",
+      "vocal": false,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash",
+        "stable-audio-3-medium-base"
+      ],
+      "best_pick": "ace-step-1-5-xl-turbo",
+      "public_best_pick": "ace-step-1-5-xl-turbo",
+      "readme": "themes/11-dance-edm/11-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/11-dance-edm/11-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/11-dance-edm/11-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/11-dance-edm/11-01/tutorial/workflow_ace-music-v1-flash.json",
+        "stable-audio-3-medium-base": "themes/11-dance-edm/11-01/tutorial/workflow_stable-audio-3-medium-base.json"
+      },
+      "bpm": 124,
+      "keyscale": "A minor",
+      "duration_requested_s": 120.0,
+      "loop": true,
+      "prompt_master": "Classic vocal-free house music, four-on-the-floor club house. Mood: energetic, euphoric, hypnotic, confident, midnight dancefloor. 124 BPM, A minor, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: punchy four-on-the-floor kick, off-beat open hi-hat, tight claps and shakers, rubbery synth bassline, plucky piano stab chords, filtered warm chord pads, risers and white-noise sweeps, cowbell accents. Arrangement: sparse filtered intro with pad; kick and bass enter with steady groove; piano stab hook drops at sixteen bars; breakdown with filtered pads, riser and snare roll; main drop returns with full drums, bass and piano stabs; second break with percussive fills; steady club DJ loop outro on the groove. Production: tight modern club house mix, heavy but clean kick, wide stereo synths, bright open hats, deep controlled bass, club PA punch. Avoid: no vocals, no singing, no lyrics, no rap, no dubstep wobble, no trance supersaw lead dominance, no sudden silence.",
+      "seed": 2026122906
+    },
+    {
+      "theme_id": "12-01",
+      "title": "Synthwave·霓虹公路",
+      "title_en": "",
+      "category_slug": "12-electronic-ambient",
+      "vocal": false,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash",
+        "stable-audio-3-medium-base"
+      ],
+      "best_pick": "ace-step-1-5-xl-turbo",
+      "public_best_pick": "ace-step-1-5-xl-turbo",
+      "readme": "themes/12-electronic-ambient/12-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/12-electronic-ambient/12-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/12-electronic-ambient/12-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/12-electronic-ambient/12-01/tutorial/workflow_ace-music-v1-flash.json",
+        "stable-audio-3-medium-base": "themes/12-electronic-ambient/12-01/tutorial/workflow_stable-audio-3-medium-base.json"
+      },
+      "bpm": 104,
+      "keyscale": "E minor",
+      "duration_requested_s": 120.0,
+      "loop": true,
+      "prompt_master": "Retro 1980s synthwave, outrun electronic instrumental. Mood: nostalgic, futuristic, cinematic, driving, neon night. 104 BPM, E minor, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: analog synth bass arpeggio, gated-reverb snare, punchy 80s drum machine kick, glossy Juno-style pad chords, bright saw-wave lead melody, bell pluck arpeggios, tom fills. Arrangement: intro with shimmering pad and filtered arpeggio; drum machine and bass arpeggio enter; main synth lead melody soars after eight bars; B section adds octave arpeggios and tom fills; short filtered breakdown with pad and reverse cymbal; full main theme returns with layered saw lead and gated snare; loop-friendly outro groove. Production: glossy retro 80s mix, gated-reverb snare, wide chorus pads, tape saturation, analog warmth, cinematic neon night-drive atmosphere. Avoid: no vocals, no singing, no lyrics, no rap, no modern dubstep, no acoustic drums, no harsh noise.",
+      "seed": 2026122907
+    },
+    {
+      "theme_id": "13-01",
+      "title": "国风仙侠·御剑凌霄",
+      "title_en": "",
+      "category_slug": "13-chinese-traditional",
+      "vocal": false,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash",
+        "stable-audio-3-medium-base"
+      ],
+      "best_pick": "ace-step-1-5-xl-turbo",
+      "public_best_pick": "ace-step-1-5-xl-turbo",
+      "readme": "themes/13-chinese-traditional/13-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/13-chinese-traditional/13-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/13-chinese-traditional/13-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/13-chinese-traditional/13-01/tutorial/workflow_ace-music-v1-flash.json",
+        "stable-audio-3-medium-base": "themes/13-chinese-traditional/13-01/tutorial/workflow_stable-audio-3-medium-base.json"
+      },
+      "bpm": 92,
+      "keyscale": "D minor",
+      "duration_requested_s": 120.0,
+      "loop": false,
+      "prompt_master": "Chinese guofeng xianxia orchestral epic, traditional Chinese instruments with modern cinematic production. Mood: epic, ethereal, heroic, mystical, soaring. 92 BPM, D minor, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: guzheng runs and glissando, dizi and xiao bamboo flute melody, erhu solo lines, pipa tremolo, Chinese dagu and tanggu drums, deep taiko hits, orchestral strings pad, choir 'ah' pad, bells and chimes, deep sub bass rumble. Arrangement: intro with mountain wind and guzheng harmonics; dizi melody over a string pad; pipa and mid strings enter; erhu sings the main theme; big Chinese drums and taiko build into a soaring orchestral climax with guzheng cascades and choir; short ethereal bridge with xiao solo and bells; final heroic climax returns with full percussion and strings; ending on guzheng glissando and wind. Production: cinematic hybrid orchestral mix, wide soundstage, deep sub, crisp plucked instruments, soaring strings, epic hall reverb. Avoid: no vocals, no singing, no lyrics, no rap, no western electric guitar solo, no EDM club beat.",
+      "seed": 2026122908
+    },
+    {
+      "theme_id": "17-01",
+      "title": "儿歌·云朵找月亮",
+      "title_en": "",
+      "category_slug": "17-kids-family",
+      "vocal": true,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash"
+      ],
+      "best_pick": "ace-step-1-5-xl-turbo",
+      "public_best_pick": "ace-step-1-5-xl-turbo",
+      "readme": "themes/17-kids-family/17-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/17-kids-family/17-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/17-kids-family/17-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/17-kids-family/17-01/tutorial/workflow_ace-music-v1-flash.json"
+      },
+      "bpm": 96,
+      "keyscale": "C major",
+      "duration_requested_s": 75.0,
+      "loop": false,
+      "prompt_master": "Chinese children's nursery-rhyme pop song, bright and playful. Mood: childlike, whimsical, sweet, curious, warm. 96 BPM, C major, 4/4 time, target length 75 seconds, language: Mandarin Chinese. Vocal: clear sweet young female lead vocal with a gentle childlike tone, joined by a small group of children singing along on the chorus, cheerful simple articulation, Mandarin Chinese lyrics. Instrumentation: music box and glockenspiel melody, ukulele and light acoustic guitar, bouncy pizzicato strings, soft round bass, light shakers and woodblock percussion, cute synth bells, xylophone. Arrangement: music-box intro with soft woodblock groove; Verse 1 in a simple bouncy lullaby rhythm with ukulele, glockenspiel and soft bass; Chorus adds children's call-and-response group vocals, shakers and pizzicato strings; short xylophone interlude; Verse 2 with light synth bells; final Chorus with full cute instrumentation and children's chorus; short music-box Outro. Production: clean bright children's music production, warm friendly mix, clear vocal, gentle dynamics, no harsh sounds. Avoid: no rap, no rock, no scary low bass, no electronic club beat, no adult romance.",
+      "seed": 2026122905
+    },
+    {
+      "theme_id": "18-01",
+      "title": "电商广告 Hook·新品上架",
+      "title_en": "",
+      "category_slug": "18-commercial-brand",
+      "vocal": true,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash"
+      ],
+      "best_pick": "minimax-music-3",
+      "public_best_pick": "minimax-music-3",
+      "readme": "themes/18-commercial-brand/18-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/18-commercial-brand/18-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/18-commercial-brand/18-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/18-commercial-brand/18-01/tutorial/workflow_ace-music-v1-flash.json"
+      },
+      "bpm": 120,
+      "keyscale": "F major",
+      "duration_requested_s": 30.0,
+      "loop": false,
+      "prompt_master": "Upbeat Chinese e-commerce advertising jingle and hook, bright dance-pop with future-bass-pop sparkle. Mood: energetic, cheerful, fresh, confident, instantly catchy. 120 BPM, F major, 4/4 time, target length 30 seconds, language: Mandarin Chinese. Vocal: young bright female lead vocal, crisp bubbly pop delivery with a confident smiley tone, short catchy hook sung twice, light group answer vocal on the second hook, Mandarin Chinese lyrics. Instrumentation: punchy electronic pop drums with claps and snaps, bouncy synth bass, bright plucky synth hook, marimba and bell sparkles, risers and whoosh transitions, cheerful brass stabs, crisp percussion. Arrangement: very short riser and drum-hit intro; Hook 1 sung over a bouncy dance-pop beat with pluck hook and snaps; tiny two-bar breakdown with riser; Hook 2 repeats with fuller drums, answer chorus and brass stabs; crisp button ending on the final hit. Production: modern glossy social-commerce jingle mix, loud clear vocal, bright punchy pop master, clean sparkle, hook lands within the first second. Avoid: no long intro, no slow tempo, no sadness, no rock, no heavy distorted bass.",
+      "seed": 2026122905
+    },
+    {
+      "theme_id": "19-01",
+      "title": "雨夜书房·Lo-fi 学习",
+      "title_en": "",
+      "category_slug": "19-lifestyle-bgm",
+      "vocal": false,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash",
+        "stable-audio-3-medium-base"
+      ],
+      "best_pick": "ace-music-v1-flash",
+      "public_best_pick": "minimax-music-3",
+      "readme": "themes/19-lifestyle-bgm/19-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/19-lifestyle-bgm/19-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/19-lifestyle-bgm/19-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/19-lifestyle-bgm/19-01/tutorial/workflow_ace-music-v1-flash.json",
+        "stable-audio-3-medium-base": "themes/19-lifestyle-bgm/19-01/tutorial/workflow_stable-audio-3-medium-base.json"
+      },
+      "bpm": 72,
+      "keyscale": "F major",
+      "duration_requested_s": 120.0,
+      "loop": true,
+      "prompt_master": "Rainy-night study lo-fi beat, ambient lo-fi hip-hop with soft piano. Mood: calm, focused, cozy, quiet, rainy midnight. 72 BPM, F major, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: soft felt piano melody, warm vinyl crackle, gentle rain-on-window ambience, soft kick and rimshot lo-fi drums, mellow upright bass, subtle warm pad, distant soft thunder. Arrangement: rain ambience and felt piano intro; soft lo-fi beat enters with upright bass; A section piano melody with rain and drums; B section adds warm pad and sparse guitar harmonics; gentle breakdown with rain and piano only; soft groove returns; fade back into rain for a seamless loop. Production: soft warm lo-fi mix, rain ambience blended tastefully, gentle compression, cozy study atmosphere, non-distracting, no vocals. Avoid: no vocals, no singing, no lyrics, no rap, no loud drums, no harsh highs, no sudden jumpscare.",
+      "seed": 2026122909
+    },
+    {
+      "theme_id": "20-01",
+      "title": "像素冒险·启程",
+      "title_en": "",
+      "category_slug": "20-game-interactive",
+      "vocal": false,
+      "models": [
+        "ace-step-1-5-xl-turbo",
+        "minimax-music-3",
+        "ace-music-v1-flash",
+        "stable-audio-3-medium-base"
+      ],
+      "best_pick": "minimax-music-3",
+      "public_best_pick": "minimax-music-3",
+      "readme": "themes/20-game-interactive/20-01/tutorial/README.md",
+      "workflows": {
+        "ace-step-1-5-xl-turbo": "themes/20-game-interactive/20-01/tutorial/workflow_ace-step-1-5-xl-turbo.json",
+        "minimax-music-3": "themes/20-game-interactive/20-01/tutorial/workflow_minimax-music-3.json",
+        "ace-music-v1-flash": "themes/20-game-interactive/20-01/tutorial/workflow_ace-music-v1-flash.json",
+        "stable-audio-3-medium-base": "themes/20-game-interactive/20-01/tutorial/workflow_stable-audio-3-medium-base.json"
+      },
+      "bpm": 140,
+      "keyscale": "C major",
+      "duration_requested_s": 72.0,
+      "loop": true,
+      "prompt_master": "8-bit chiptune adventure game music, upbeat pixel RPG overworld theme. Mood: hopeful, adventurous, cheerful, playful, energetic. 140 BPM, C major, 4/4 time, target length 72 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: square-wave lead melody, pulse-wave arpeggio harmony, triangle-wave bass, noise-channel snare and hi-hat, classic NES-style drums, 8-bit fanfare stabs. Arrangement: short fanfare intro; main chiptune melody A with square lead, triangle bass and noise drums; B section with arpeggio countermelody; A repeats with added octave lead; bridge in the relative minor with marching pulse bass; triumphant return of A; crisp loop-friendly end. Production: authentic 8-bit chiptune mix, crisp but not harsh, bright melody, punchy noise percussion, slightly nostalgic game-console warmth, clear separation of channels. Avoid: no vocals, no singing, no lyrics, no modern EDM synths, no orchestra, no guitars, no harsh distortion.",
+      "seed": 2026122910
+    }
+  ]
+}

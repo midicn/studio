@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "15-04",
+  "title": "意大利民歌·托斯卡纳阳光",
+  "title_en": "",
+  "category_slug": "15-european-ethnic",
+  "category_name": "欧洲地域与民族",
+  "category_name_en": "European Regional & Folk",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 112,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "纯欣赏",
+      "文旅非遗"
+    ],
+    "style": [
+      "民歌"
+    ],
+    "region": [
+      "意大利"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "温暖",
+      "自由"
+    ],
+    "mv_scene": [
+      "旅行风光",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "it",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "纯欣赏",
+      "文旅非遗"
+    ],
+    "style": [
+      "民歌"
+    ],
+    "region": [
+      "意大利"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "温暖",
+      "自由"
+    ],
+    "mv_scene": [
+      "旅行风光",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "一次性",
+      "bpm": 112,
+      "bpm_bin": "100-120",
+      "language": "it",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

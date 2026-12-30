@@ -1,0 +1,95 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "14-04",
+  "title": "City Pop·东京夜晚",
+  "title_en": "",
+  "category_slug": "14-east-sea-asia",
+  "category_name": "东亚 / 东南亚流行与地域",
+  "category_name_en": "East & Southeast Asian Pop",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 122,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "City Pop"
+    ],
+    "region": [
+      "日本"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "都市",
+      "未来",
+      "神秘"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 122,
+      "bpm_bin": "120-140",
+      "language": "ja",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "成歌发歌",
+      "短视频"
+    ],
+    "style": [
+      "City Pop"
+    ],
+    "region": [
+      "日本"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "都市",
+      "未来",
+      "神秘"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "动画绘本"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 122,
+      "bpm_bin": "120-140",
+      "language": "ja",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

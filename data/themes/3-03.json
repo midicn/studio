@@ -1,0 +1,97 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "3-03",
+  "title": "朋克摇滚·青春叛逆",
+  "title_en": "",
+  "category_slug": "03-rock-metal",
+  "category_name": "摇滚 / 金属 / 另类",
+  "category_name_en": "Rock / Metal / Alternative",
+  "vocal": true,
+  "vocal_type": "男声",
+  "bpm": 138,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "纯欣赏",
+      "成歌发歌"
+    ],
+    "style": [
+      "朋克",
+      "摇滚"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "希望",
+      "燃"
+    ],
+    "mv_scene": [
+      "乐队现场",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 138,
+      "bpm_bin": "120-140",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "纯欣赏",
+      "成歌发歌"
+    ],
+    "style": [
+      "朋克",
+      "摇滚"
+    ],
+    "region": [
+      "北美"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "怀旧",
+      "希望",
+      "燃"
+    ],
+    "mv_scene": [
+      "乐队现场",
+      "城市街拍"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 138,
+      "bpm_bin": "120-140",
+      "language": "en",
+      "vocal_type": "男声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

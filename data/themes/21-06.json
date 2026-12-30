@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "21-06",
+  "title": "直播暖场·轻快循环",
+  "title_en": "",
+  "category_slug": "21-shortform-podcast",
+  "category_name": "短视频 / 内容平台 / 播客 / 直播",
+  "category_name_en": "Short Video / Creator / Podcast / Live",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 108,
+  "keyscale": null,
+  "duration_requested_s": 30,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "直播"
+    ],
+    "style": [
+      "轻快电子"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "俏皮",
+      "放松",
+      "都市"
+    ],
+    "mv_scene": [
+      "Vlog 拼接",
+      "产品广告"
+    ],
+    "spec": {
+      "duration_s": 30,
+      "duration_bin": "15-30s",
+      "loop": "一次性",
+      "bpm": 108,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "直播"
+    ],
+    "style": [
+      "轻快电子"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "俏皮",
+      "放松",
+      "都市"
+    ],
+    "mv_scene": [
+      "Vlog 拼接",
+      "产品广告"
+    ],
+    "spec": {
+      "duration_s": 30,
+      "duration_bin": "15-30s",
+      "loop": "一次性",
+      "bpm": 108,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

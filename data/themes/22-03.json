@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "22-03",
+  "title": "中秋·月下思念",
+  "title_en": "",
+  "category_slug": "22-festival-ritual",
+  "category_name": "节庆 / 仪式 / 人生节点 / 运动活动",
+  "category_name_en": "Festivals / Rituals / Life Events / Sports",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 104,
+  "keyscale": null,
+  "duration_requested_s": 90,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "节庆仪式"
+    ],
+    "style": [
+      "古风",
+      "抒情"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "思念",
+      "浪漫"
+    ],
+    "mv_scene": [
+      "节庆活动",
+      "婚礼纪念"
+    ],
+    "spec": {
+      "duration_s": 90,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "zh",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "节庆仪式"
+    ],
+    "style": [
+      "古风",
+      "抒情"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "思念",
+      "浪漫"
+    ],
+    "mv_scene": [
+      "节庆活动",
+      "婚礼纪念"
+    ],
+    "spec": {
+      "duration_s": 90,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "zh",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

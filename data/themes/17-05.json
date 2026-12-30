@@ -1,0 +1,97 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "17-05",
+  "title": "故事配乐·小火车旅行",
+  "title_en": "",
+  "category_slug": "17-kids-family",
+  "category_name": "儿童 / 亲子 / 教育",
+  "category_name_en": "Kids / Family / Education",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 104,
+  "keyscale": null,
+  "duration_requested_s": 60,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "儿童教育",
+      "影视动画",
+      "纯欣赏"
+    ],
+    "style": [
+      "故事配乐"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "童趣",
+      "希望",
+      "自由"
+    ],
+    "mv_scene": [
+      "动画绘本",
+      "节庆活动"
+    ],
+    "spec": {
+      "duration_s": 60,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "儿童教育",
+      "影视动画",
+      "纯欣赏"
+    ],
+    "style": [
+      "故事配乐"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "纯器乐曲"
+    ],
+    "mood": [
+      "童趣",
+      "希望",
+      "自由"
+    ],
+    "mv_scene": [
+      "动画绘本",
+      "节庆活动"
+    ],
+    "spec": {
+      "duration_s": 60,
+      "duration_bin": "60-90s",
+      "loop": "一次性",
+      "bpm": 104,
+      "bpm_bin": "100-120",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

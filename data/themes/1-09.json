@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "1-09",
+  "title": "国风流行·长安月",
+  "title_en": "",
+  "category_slug": "01-mandarin-pop",
+  "category_name": "华语流行人声",
+  "category_name_en": "Mandarin Pop Vocals",
+  "vocal": true,
+  "vocal_type": "戏腔",
+  "bpm": 92,
+  "keyscale": null,
+  "duration_requested_s": 150,
+  "loop": false,
+  "tags": {
+    "purpose": [
+      "文旅非遗"
+    ],
+    "style": [
+      "国风",
+      "流行"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "思念",
+      "浪漫"
+    ],
+    "mv_scene": [
+      "剧情叙事",
+      "歌手演唱"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 92,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "戏腔"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "文旅非遗"
+    ],
+    "style": [
+      "国风",
+      "流行"
+    ],
+    "region": [
+      "华语/普通话"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "思念",
+      "浪漫"
+    ],
+    "mv_scene": [
+      "剧情叙事",
+      "歌手演唱"
+    ],
+    "spec": {
+      "duration_s": 150,
+      "duration_bin": "2-3min",
+      "loop": "一次性",
+      "bpm": 92,
+      "bpm_bin": "80-100",
+      "language": "zh",
+      "vocal_type": "戏腔"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

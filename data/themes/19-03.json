@@ -1,0 +1,93 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "19-03",
+  "title": "通勤路上·City Pop",
+  "title_en": "",
+  "category_slug": "19-lifestyle-bgm",
+  "category_name": "生活 / 功能 / 疗愈 BGM",
+  "category_name_en": "Lifestyle / Functional / Healing BGM",
+  "vocal": true,
+  "vocal_type": "女声",
+  "bpm": 78,
+  "keyscale": null,
+  "duration_requested_s": 120,
+  "loop": true,
+  "tags": {
+    "purpose": [
+      "学习办公",
+      "车载"
+    ],
+    "style": [
+      "City Pop"
+    ],
+    "region": [
+      "日本"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "都市",
+      "希望"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 78,
+      "bpm_bin": "60-80",
+      "language": "ja",
+      "vocal_type": "女声"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "学习办公",
+      "车载"
+    ],
+    "style": [
+      "City Pop"
+    ],
+    "region": [
+      "日本"
+    ],
+    "form": [
+      "完整人声歌曲"
+    ],
+    "mood": [
+      "都市",
+      "希望"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 78,
+      "bpm_bin": "60-80",
+      "language": "ja",
+      "vocal_type": "女声"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}

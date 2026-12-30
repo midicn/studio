@@ -1,0 +1,596 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": true,
+  "status": "published",
+  "theme_id": "19-01",
+  "title": "雨夜书房·Lo-fi 学习",
+  "title_en": "",
+  "category_slug": "19-lifestyle-bgm",
+  "category_name": "生活 / 功能 / 疗愈 BGM",
+  "category_name_en": "Lifestyle / Functional / Healing BGM",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 72,
+  "keyscale": "F major",
+  "duration_requested_s": 120.0,
+  "loop": true,
+  "tags": {
+    "purpose": [
+      "学习办公",
+      "睡眠疗愈"
+    ],
+    "style": [
+      "Lo-fi Hip-Hop",
+      "Ambient"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "平静",
+      "放松",
+      "孤独"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 72,
+      "bpm_bin": "60-80",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "学习办公",
+      "睡眠疗愈"
+    ],
+    "style": [
+      "Lo-fi Hip-Hop",
+      "Ambient"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "平静",
+      "放松",
+      "孤独"
+    ],
+    "mv_scene": [
+      "城市街拍",
+      "抽象视觉"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 72,
+      "bpm_bin": "60-80",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": {
+    "style": "Rainy-night study lo-fi beat, ambient lo-fi hip-hop with soft piano",
+    "mood": "calm, focused, cozy, quiet, rainy midnight",
+    "vocal_details": "Instrumental only, no vocals, no singing, no lyrics, no rap",
+    "instrumentation": "soft felt piano melody, warm vinyl crackle, gentle rain-on-window ambience, soft kick and rimshot lo-fi drums, mellow upright bass, subtle warm pad, distant soft thunder",
+    "arrangement": "rain ambience and felt piano intro; soft lo-fi beat enters with upright bass; A section piano melody with rain and drums; B section adds warm pad and sparse guitar harmonics; gentle breakdown with rain and piano only; soft groove returns; fade back into rain for a seamless loop",
+    "production": "soft warm lo-fi mix, rain ambience blended tastefully, gentle compression, cozy study atmosphere, non-distracting, no vocals",
+    "avoid": "no vocals, no singing, no lyrics, no rap, no loud drums, no harsh highs, no sudden jumpscare"
+  },
+  "prompt_master": "Rainy-night study lo-fi beat, ambient lo-fi hip-hop with soft piano. Mood: calm, focused, cozy, quiet, rainy midnight. 72 BPM, F major, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: soft felt piano melody, warm vinyl crackle, gentle rain-on-window ambience, soft kick and rimshot lo-fi drums, mellow upright bass, subtle warm pad, distant soft thunder. Arrangement: rain ambience and felt piano intro; soft lo-fi beat enters with upright bass; A section piano melody with rain and drums; B section adds warm pad and sparse guitar harmonics; gentle breakdown with rain and piano only; soft groove returns; fade back into rain for a seamless loop. Production: soft warm lo-fi mix, rain ambience blended tastefully, gentle compression, cozy study atmosphere, non-distracting, no vocals. Avoid: no vocals, no singing, no lyrics, no rap, no loud drums, no harsh highs, no sudden jumpscare.",
+  "lyrics": null,
+  "mv_direction": {
+    "concept": "雨夜书房：暖黄台灯下翻开的书页与钢笔，窗上雨滴缓缓滑落，窗外街灯被雨晕开，热茶冒着白气，书架小灯安静亮着。",
+    "scenes": [
+      "雨夜书房全景",
+      "台灯与翻开的书页",
+      "钢笔在纸上写字",
+      "窗上雨滴与街灯散景",
+      "热茶蒸汽",
+      "书架与暖灯",
+      "窗外湿漉漉的巷子"
+    ],
+    "palette": "暖黄灯光、墨蓝夜色、木棕与雨雾灰",
+    "style": "安静治愈的细腻插画/写实混合风，柔和景深、慢镜头、雨丝与蒸汽细节"
+  },
+  "tracks": [
+    {
+      "asset_id": "19-01__ace-step-1-5-xl-turbo",
+      "theme_id": "19-01",
+      "model_id": "ace-step-1-5-xl-turbo",
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "weight_file": [
+        "diffusion_models\\acestep_v1.5_xl_turbo_bf16.safetensors",
+        "text_encoders\\qwen_4b_ace15.safetensors",
+        "text_encoders\\qwen_0.6b_ace15.safetensors",
+        "vae\\ace_1.5_vae.safetensors"
+      ],
+      "seed": 2026122909,
+      "bpm": 72,
+      "keyscale": "F major",
+      "duration_requested": 120.0,
+      "duration_actual": 120.0,
+      "duration_s": 120.0,
+      "native_sample_rate": 48000,
+      "steps": 8,
+      "cfg": 2.0,
+      "sampler": "euler",
+      "elapsed_s": 24.09,
+      "lufs": -16.0,
+      "true_peak": -4.0,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.6,
+        "vocal_or_melody": 7.1,
+        "dynamics": 9.0,
+        "flaw_control": 9.5
+      },
+      "total": 42.5,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听"
+      ],
+      "files": {
+        "master": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "flac": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/raw.flac",
+        "recipe": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/recipe.json",
+        "workflow": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/workflow.json",
+        "master_wav": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "raw_flac": "themes/19-lifestyle-bgm/19-01/models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "asset_card": "themes/19-lifestyle-bgm/19-01/asset/ace-step-1-5-xl-turbo.md",
+      "tutorial": "themes/19-lifestyle-bgm/19-01/tutorial/README.md",
+      "export_mp3": "exports/music/19-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "preview": "assets/studio/previews/19-01/ace-step-1-5-xl-turbo.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/19-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "bytes": 4801964
+      },
+      "license": {
+        "name": "MIT License",
+        "short": "MIT",
+        "commercial_use": "allowed_unconditional",
+        "revenue_threshold": null,
+        "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+        "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:44:03+08:00"
+    },
+    {
+      "asset_id": "19-01__minimax-music-3",
+      "theme_id": "19-01",
+      "model_id": "minimax-music-3",
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "weight_file": [
+        "diffusion_models\\minimax_music3_dit_int8_convrot.safetensors",
+        "text_encoders\\minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "vae\\minimax_music3_dav.safetensors"
+      ],
+      "seed": 2026122909,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 120.0,
+      "duration_actual": 119.989,
+      "duration_s": 119.989,
+      "native_sample_rate": 44100,
+      "steps": 30,
+      "cfg": 1.7,
+      "sampler": "euler",
+      "elapsed_s": 87.21,
+      "lufs": -16.0,
+      "true_peak": -1.4,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 7.9,
+        "dynamics": 8.3,
+        "flaw_control": 9.5
+      },
+      "total": 43.2,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听",
+        "后半段未形成推进"
+      ],
+      "files": {
+        "master": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/master.wav",
+        "mp3": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/music_320k.mp3",
+        "flac": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/raw.flac",
+        "recipe": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/recipe.json",
+        "workflow": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/workflow.json",
+        "master_wav": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/master.wav",
+        "raw_flac": "themes/19-lifestyle-bgm/19-01/models/minimax-music-3/raw.flac"
+      },
+      "asset_card": "themes/19-lifestyle-bgm/19-01/asset/minimax-music-3.md",
+      "tutorial": "themes/19-lifestyle-bgm/19-01/tutorial/README.md",
+      "export_mp3": "exports/music/19-01/minimax-music-3/music_320k.mp3",
+      "preview": "assets/studio/previews/19-01/minimax-music-3.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/19-01/minimax-music-3/music_320k.mp3",
+        "bytes": 4801964
+      },
+      "license": {
+        "name": "MiniMax-Music3 Community License",
+        "short": "MiniMax-Music3 Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+        "attribution": "界面显著展示 “MiniMax-Music3”",
+        "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:45:37+08:00"
+    },
+    {
+      "asset_id": "19-01__ace-music-v1-flash",
+      "theme_id": "19-01",
+      "model_id": "ace-music-v1-flash",
+      "model_slug": "ace-music-v1-flash",
+      "model_name": "ACE Music V1 Flash INT8",
+      "weight_file": [
+        "checkpoints\\ace_music_v1_flash_int8_convrot.safetensors"
+      ],
+      "seed": 2026122909,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 120.0,
+      "duration_actual": 120.0,
+      "duration_s": 120.0,
+      "native_sample_rate": 48000,
+      "steps": 15,
+      "cfg": "n/a",
+      "sampler": "ab3",
+      "elapsed_s": 36.08,
+      "lufs": -16.0,
+      "true_peak": -3.2,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "pending_review",
+      "rejected": false,
+      "is_best_pick": true,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.5,
+        "arrangement": 8.6,
+        "vocal_or_melody": 7.1,
+        "dynamics": 9.6,
+        "flaw_control": 9.5
+      },
+      "total": 43.3,
+      "review_notes": [],
+      "files": {
+        "master": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/master.wav",
+        "mp3": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/music_320k.mp3",
+        "flac": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/raw.flac",
+        "recipe": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/recipe.json",
+        "workflow": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/workflow.json",
+        "master_wav": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/master.wav",
+        "raw_flac": "themes/19-lifestyle-bgm/19-01/models/ace-music-v1-flash/raw.flac"
+      },
+      "asset_card": "themes/19-lifestyle-bgm/19-01/asset/ace-music-v1-flash.md",
+      "tutorial": "themes/19-lifestyle-bgm/19-01/tutorial/README.md",
+      "export_mp3": null,
+      "preview": "assets/studio/previews/19-01/ace-music-v1-flash.mp3",
+      "download": null,
+      "license": {
+        "name": "ACE Music v1 Flash Community License Agreement",
+        "short": "ACE Music v1 Flash Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 500,000 年收入（超出须通知并在 90 天后取得书面授权）",
+        "attribution": "展示 “ACE Music” 并链接 https://acemusic.ai；NOTICE: “ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.”",
+        "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:46:19+08:00"
+    },
+    {
+      "asset_id": "19-01__stable-audio-3-medium-base",
+      "theme_id": "19-01",
+      "model_id": "stable-audio-3-medium-base",
+      "model_slug": "stable-audio-3-medium-base",
+      "model_name": "Stable Audio 3 Medium Base",
+      "weight_file": [
+        "checkpoints\\stable_audio_3_medium_base.safetensors",
+        "text_encoders\\t5gemma_b_b_ul2.safetensors"
+      ],
+      "seed": 2026122909,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 120.0,
+      "duration_actual": 120.001,
+      "duration_s": 120.001,
+      "native_sample_rate": 44100,
+      "steps": 50,
+      "cfg": 7.0,
+      "sampler": "lcm",
+      "elapsed_s": 18.03,
+      "lufs": -16.2,
+      "true_peak": -1.5,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 7.3,
+        "vocal_or_melody": 7.1,
+        "dynamics": 7.7,
+        "flaw_control": 9.5
+      },
+      "total": 39.9,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听",
+        "后半段未形成推进",
+        "全曲段落起伏小"
+      ],
+      "files": {
+        "master": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/master.wav",
+        "mp3": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/music_320k.mp3",
+        "flac": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/raw.flac",
+        "recipe": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/recipe.json",
+        "workflow": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/workflow.json",
+        "master_wav": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/master.wav",
+        "raw_flac": "themes/19-lifestyle-bgm/19-01/models/stable-audio-3-medium-base/raw.flac"
+      },
+      "asset_card": "themes/19-lifestyle-bgm/19-01/asset/stable-audio-3-medium-base.md",
+      "tutorial": "themes/19-lifestyle-bgm/19-01/tutorial/README.md",
+      "export_mp3": "exports/music/19-01/stable-audio-3-medium-base/music_320k.mp3",
+      "preview": "assets/studio/previews/19-01/stable-audio-3-medium-base.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/19-01/stable-audio-3-medium-base/music_320k.mp3",
+        "bytes": 4802924
+      },
+      "license": {
+        "name": "Stability AI Community License Agreement",
+        "short": "Stability AI Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 1,000,000 年收入（超出许可终止，需企业授权）",
+        "attribution": "“Powered by Stability AI”；NOTICE: “This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved”",
+        "source_url": "https://huggingface.co/stabilityai/stable-audio-3-medium-base"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:46:43+08:00"
+    }
+  ],
+  "review": {
+    "method": "automated five-dimension proxy review (no human listening); objective QA gating",
+    "dimension_names": {
+      "fit": "风格/场景贴合度",
+      "arrangement": "编曲层次",
+      "vocal_or_melody": "人声/旋律质量",
+      "dynamics": "动态与情绪推进",
+      "flaw_control": "瑕疵控制"
+    },
+    "ranking": [
+      "ace-music-v1-flash",
+      "minimax-music-3",
+      "ace-step-1-5-xl-turbo",
+      "stable-audio-3-medium-base"
+    ],
+    "rejected_models": [],
+    "best": {
+      "model_slug": "ace-music-v1-flash",
+      "model_name": "ACE Music V1 Flash INT8",
+      "total": 43.3,
+      "dimensions": {
+        "fit": 8.5,
+        "arrangement": 8.6,
+        "vocal_or_melody": 7.1,
+        "dynamics": 9.6,
+        "flaw_control": 9.5
+      },
+      "release_status": "pending_review",
+      "audio": {
+        "master_wav": "models/ace-music-v1-flash/master.wav",
+        "mp3": "models/ace-music-v1-flash/music_320k.mp3",
+        "raw_flac": "models/ace-music-v1-flash/raw.flac"
+      },
+      "reason": "自动评审首选 ace-music-v1-flash（ACE Music V1 Flash INT8）：五维合计 43.3/50，风格/场景贴合度 8.5、编曲层次 8.6、人声/旋律质量 7.1、动态与情绪推进 9.6、瑕疵控制 9.5。说明：本批次无人工试听，评分为基于声学代理指标（BPM/时长/循环衔接、频段平衡与立体声宽度、人声频段占比与调制、动态推进、客观瑕疵）的自动评审，建议定稿前人工复听确认。"
+    },
+    "public_best": {
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "total": 43.2,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 7.9,
+        "dynamics": 8.3,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "audio": {
+        "master_wav": "models/minimax-music-3/master.wav",
+        "mp3": "models/minimax-music-3/music_320k.mp3",
+        "raw_flac": "models/minimax-music-3/raw.flac"
+      },
+      "reason": "公开首选（仅在 release_status=open 的合格曲目中排序）"
+    },
+    "scores": {
+      "ace-step-1-5-xl-turbo": {
+        "total": 42.5,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 8.6,
+          "vocal_or_melody": 7.1,
+          "dynamics": 9.0,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false
+      },
+      "minimax-music-3": {
+        "total": 43.2,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 7.9,
+          "dynamics": 8.3,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false
+      },
+      "ace-music-v1-flash": {
+        "total": 43.3,
+        "dimensions": {
+          "fit": 8.5,
+          "arrangement": 8.6,
+          "vocal_or_melody": 7.1,
+          "dynamics": 9.6,
+          "flaw_control": 9.5
+        },
+        "release_status": "pending_review",
+        "rejected": false
+      },
+      "stable-audio-3-medium-base": {
+        "total": 39.9,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 7.3,
+          "vocal_or_melody": 7.1,
+          "dynamics": 7.7,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false
+      }
+    },
+    "compare_md": "themes/19-lifestyle-bgm/19-01/review/compare.md"
+  },
+  "best_pick": {
+    "model_slug": "ace-music-v1-flash",
+    "model_name": "ACE Music V1 Flash INT8",
+    "total": 43.3,
+    "dimensions": {
+      "fit": 8.5,
+      "arrangement": 8.6,
+      "vocal_or_melody": 7.1,
+      "dynamics": 9.6,
+      "flaw_control": 9.5
+    },
+    "release_status": "pending_review",
+    "audio": {
+      "master_wav": "models/ace-music-v1-flash/master.wav",
+      "mp3": "models/ace-music-v1-flash/music_320k.mp3",
+      "raw_flac": "models/ace-music-v1-flash/raw.flac"
+    },
+    "reason": "自动评审首选 ace-music-v1-flash（ACE Music V1 Flash INT8）：五维合计 43.3/50，风格/场景贴合度 8.5、编曲层次 8.6、人声/旋律质量 7.1、动态与情绪推进 9.6、瑕疵控制 9.5。说明：本批次无人工试听，评分为基于声学代理指标（BPM/时长/循环衔接、频段平衡与立体声宽度、人声频段占比与调制、动态推进、客观瑕疵）的自动评审，建议定稿前人工复听确认。"
+  },
+  "public_best_pick": {
+    "model_slug": "minimax-music-3",
+    "model_name": "MiniMax Music 3",
+    "total": 43.2,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 7.9,
+      "dynamics": 8.3,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "audio": {
+      "master_wav": "models/minimax-music-3/master.wav",
+      "mp3": "models/minimax-music-3/music_320k.mp3",
+      "raw_flac": "models/minimax-music-3/raw.flac"
+    },
+    "reason": "公开首选（仅在 release_status=open 的合格曲目中排序）"
+  },
+  "best_pick_slug": "ace-music-v1-flash",
+  "public_best_pick_slug": "minimax-music-3",
+  "mv": {
+    "theme_id": "19-01",
+    "title": "雨夜书房·Lo-fi 学习",
+    "status": "pass",
+    "duration_s": 48.0,
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "audio_model": "ace-music-v1-flash",
+    "audio_model_slug": "ace-music-v1-flash",
+    "audio_model_name": "ACE Music V1 Flash INT8",
+    "release_status": "pending_review",
+    "preview": "assets/studio/previews/19-01/mv_teaser_15s.mp4",
+    "download": null,
+    "files": {
+      "mp4": "themes/19-lifestyle-bgm/19-01/mv/final/19-01_mv.mp4",
+      "cover": "themes/19-lifestyle-bgm/19-01/mv/final/cover.jpg",
+      "storyboard_md": "themes/19-lifestyle-bgm/19-01/mv/storyboard.md",
+      "storyboard_jpg": "themes/19-lifestyle-bgm/19-01/mv/final/storyboard.jpg",
+      "license_card": "themes/19-lifestyle-bgm/19-01/mv/license-card.md",
+      "qa": "themes/19-lifestyle-bgm/19-01/mv/qa.json",
+      "subs": "themes/19-lifestyle-bgm/19-01/mv/subs.ass"
+    },
+    "shot_count": 12,
+    "qa_checks": {
+      "final_exists": true,
+      "decode_ok": true,
+      "resolution_1280x704": true,
+      "fps_24": true,
+      "has_audio_aac_48k": true,
+      "duration_within_0.6s": true,
+      "audio_loudness_ok": true,
+      "cover_exists": true,
+      "storyboard_exists": true,
+      "license_card_exists": true,
+      "all_keyframes": true,
+      "all_shots": true,
+      "subs_ass": true
+    }
+  },
+  "links": {
+    "theme_json": "themes/19-lifestyle-bgm/19-01/theme.json",
+    "compare_md": "themes/19-lifestyle-bgm/19-01/review/compare.md",
+    "compare_json": "themes/19-lifestyle-bgm/19-01/review/compare.json",
+    "best_pick": "themes/19-lifestyle-bgm/19-01/review/best-pick.json",
+    "license_card": "themes/19-lifestyle-bgm/19-01/asset/license-card.md",
+    "tutorial": "themes/19-lifestyle-bgm/19-01/tutorial/README.md"
+  }
+}

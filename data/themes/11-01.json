@@ -1,0 +1,598 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": true,
+  "status": "published",
+  "theme_id": "11-01",
+  "title": "House·午夜舞池",
+  "title_en": "",
+  "category_slug": "11-dance-edm",
+  "category_name": "电子舞曲 / 俱乐部 / 节庆电音",
+  "category_name_en": "EDM / Club / Festival",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 124,
+  "keyscale": "A minor",
+  "duration_requested_s": 120.0,
+  "loop": true,
+  "tags": {
+    "purpose": [
+      "舞蹈秀场",
+      "运动健身"
+    ],
+    "style": [
+      "House"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "燃",
+      "自由",
+      "都市"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "赛博夜景"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 124,
+      "bpm_bin": "120-140",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "舞蹈秀场",
+      "运动健身"
+    ],
+    "style": [
+      "House"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "场景循环 BGM"
+    ],
+    "mood": [
+      "燃",
+      "自由",
+      "都市"
+    ],
+    "mv_scene": [
+      "舞蹈",
+      "赛博夜景"
+    ],
+    "spec": {
+      "duration_s": 120,
+      "duration_bin": "1-2min",
+      "loop": "可循环",
+      "bpm": 124,
+      "bpm_bin": "120-140",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": {
+    "style": "Classic vocal-free house music, four-on-the-floor club house",
+    "mood": "energetic, euphoric, hypnotic, confident, midnight dancefloor",
+    "vocal_details": "Instrumental only, no vocals, no singing, no lyrics, no rap",
+    "instrumentation": "punchy four-on-the-floor kick, off-beat open hi-hat, tight claps and shakers, rubbery synth bassline, plucky piano stab chords, filtered warm chord pads, risers and white-noise sweeps, cowbell accents",
+    "arrangement": "sparse filtered intro with pad; kick and bass enter with steady groove; piano stab hook drops at sixteen bars; breakdown with filtered pads, riser and snare roll; main drop returns with full drums, bass and piano stabs; second break with percussive fills; steady club DJ loop outro on the groove",
+    "production": "tight modern club house mix, heavy but clean kick, wide stereo synths, bright open hats, deep controlled bass, club PA punch",
+    "avoid": "no vocals, no singing, no lyrics, no rap, no dubstep wobble, no trance supersaw lead dominance, no sudden silence"
+  },
+  "prompt_master": "Classic vocal-free house music, four-on-the-floor club house. Mood: energetic, euphoric, hypnotic, confident, midnight dancefloor. 124 BPM, A minor, 4/4 time, target length 120 seconds, language: none (instrumental). Vocal: Instrumental only — no vocals, no singing, no lyrics, no rap. Instrumentation: punchy four-on-the-floor kick, off-beat open hi-hat, tight claps and shakers, rubbery synth bassline, plucky piano stab chords, filtered warm chord pads, risers and white-noise sweeps, cowbell accents. Arrangement: sparse filtered intro with pad; kick and bass enter with steady groove; piano stab hook drops at sixteen bars; breakdown with filtered pads, riser and snare roll; main drop returns with full drums, bass and piano stabs; second break with percussive fills; steady club DJ loop outro on the groove. Production: tight modern club house mix, heavy but clean kick, wide stereo synths, bright open hats, deep controlled bass, club PA punch. Avoid: no vocals, no singing, no lyrics, no rap, no dubstep wobble, no trance supersaw lead dominance, no sudden silence.",
+  "lyrics": null,
+  "mv_direction": {
+    "concept": "午夜舞池：霓虹灯球旋转，紫红与青蓝激光扫过舞池，人群剪影随四拍节奏起伏，DJ 推子与黑胶特写，镜面地板反射流动的光。",
+    "scenes": [
+      "霓虹灯球与光束",
+      "舞池人群剪影",
+      "DJ 台与推子特写",
+      "镜面地板反光",
+      "彩带与烟雾",
+      "慢动作旋转独舞"
+    ],
+    "palette": "紫红、青蓝、镭射银，高对比夜店灯光",
+    "style": "赛博夜店灯光、频闪与烟雾、慢动作与快切交替，时尚广告级摄影"
+  },
+  "tracks": [
+    {
+      "asset_id": "11-01__ace-step-1-5-xl-turbo",
+      "theme_id": "11-01",
+      "model_id": "ace-step-1-5-xl-turbo",
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "weight_file": [
+        "diffusion_models\\acestep_v1.5_xl_turbo_bf16.safetensors",
+        "text_encoders\\qwen_4b_ace15.safetensors",
+        "text_encoders\\qwen_0.6b_ace15.safetensors",
+        "vae\\ace_1.5_vae.safetensors"
+      ],
+      "seed": 2026122906,
+      "bpm": 124,
+      "keyscale": "A minor",
+      "duration_requested": 120.0,
+      "duration_actual": 120.0,
+      "duration_s": 120.0,
+      "native_sample_rate": 48000,
+      "steps": 8,
+      "cfg": 2.0,
+      "sampler": "euler",
+      "elapsed_s": 24.1,
+      "lufs": -16.0,
+      "true_peak": -3.3,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": true,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 7.9,
+        "dynamics": 9.0,
+        "flaw_control": 9.5
+      },
+      "total": 43.9,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听"
+      ],
+      "files": {
+        "master": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "flac": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/raw.flac",
+        "recipe": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/recipe.json",
+        "workflow": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/workflow.json",
+        "master_wav": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/master.wav",
+        "raw_flac": "themes/11-dance-edm/11-01/models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "asset_card": "themes/11-dance-edm/11-01/asset/ace-step-1-5-xl-turbo.md",
+      "tutorial": "themes/11-dance-edm/11-01/tutorial/README.md",
+      "export_mp3": "exports/music/11-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "preview": "assets/studio/previews/11-01/ace-step-1-5-xl-turbo.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/11-01/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "bytes": 4801964
+      },
+      "license": {
+        "name": "MIT License",
+        "short": "MIT",
+        "commercial_use": "allowed_unconditional",
+        "revenue_threshold": null,
+        "attribution": "保留 MIT 许可声明（模型卡 README 写明 license: mit，Commercial-Ready）",
+        "source_url": "https://huggingface.co/ACE-Music/acestep-v15-xl-turbo"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:33:26+08:00"
+    },
+    {
+      "asset_id": "11-01__minimax-music-3",
+      "theme_id": "11-01",
+      "model_id": "minimax-music-3",
+      "model_slug": "minimax-music-3",
+      "model_name": "MiniMax Music 3",
+      "weight_file": [
+        "diffusion_models\\minimax_music3_dit_int8_convrot.safetensors",
+        "text_encoders\\minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "vae\\minimax_music3_dav.safetensors"
+      ],
+      "seed": 2026122906,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 120.0,
+      "duration_actual": 119.989,
+      "duration_s": 119.989,
+      "native_sample_rate": 44100,
+      "steps": 30,
+      "cfg": 1.7,
+      "sampler": "euler",
+      "elapsed_s": 105.36,
+      "lufs": -16.1,
+      "true_peak": -1.0,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 7.9,
+        "dynamics": 8.3,
+        "flaw_control": 9.5
+      },
+      "total": 43.2,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听",
+        "后半段未形成推进"
+      ],
+      "files": {
+        "master": "themes/11-dance-edm/11-01/models/minimax-music-3/master.wav",
+        "mp3": "themes/11-dance-edm/11-01/models/minimax-music-3/music_320k.mp3",
+        "flac": "themes/11-dance-edm/11-01/models/minimax-music-3/raw.flac",
+        "recipe": "themes/11-dance-edm/11-01/models/minimax-music-3/recipe.json",
+        "workflow": "themes/11-dance-edm/11-01/models/minimax-music-3/workflow.json",
+        "master_wav": "themes/11-dance-edm/11-01/models/minimax-music-3/master.wav",
+        "raw_flac": "themes/11-dance-edm/11-01/models/minimax-music-3/raw.flac"
+      },
+      "asset_card": "themes/11-dance-edm/11-01/asset/minimax-music-3.md",
+      "tutorial": "themes/11-dance-edm/11-01/tutorial/README.md",
+      "export_mp3": "exports/music/11-01/minimax-music-3/music_320k.mp3",
+      "preview": "assets/studio/previews/11-01/minimax-music-3.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/11-01/minimax-music-3/music_320k.mp3",
+        "bytes": 4801964
+      },
+      "license": {
+        "name": "MiniMax-Music3 Community License",
+        "short": "MiniMax-Music3 Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 20,000,000 年收入（超出需书面授权）",
+        "attribution": "界面显著展示 “MiniMax-Music3”",
+        "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:35:17+08:00"
+    },
+    {
+      "asset_id": "11-01__ace-music-v1-flash",
+      "theme_id": "11-01",
+      "model_id": "ace-music-v1-flash",
+      "model_slug": "ace-music-v1-flash",
+      "model_name": "ACE Music V1 Flash INT8",
+      "weight_file": [
+        "checkpoints\\ace_music_v1_flash_int8_convrot.safetensors"
+      ],
+      "seed": 2026122906,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 120.0,
+      "duration_actual": 119.8,
+      "duration_s": 119.8,
+      "native_sample_rate": 48000,
+      "steps": 15,
+      "cfg": "n/a",
+      "sampler": "ab3",
+      "elapsed_s": 36.2,
+      "lufs": -16.0,
+      "true_peak": -2.3,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "pending_review",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.1,
+        "vocal_or_melody": 7.1,
+        "dynamics": 8.3,
+        "flaw_control": 9.5
+      },
+      "total": 41.3,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听",
+        "后半段未形成推进"
+      ],
+      "files": {
+        "master": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/master.wav",
+        "mp3": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/music_320k.mp3",
+        "flac": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/raw.flac",
+        "recipe": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/recipe.json",
+        "workflow": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/workflow.json",
+        "master_wav": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/master.wav",
+        "raw_flac": "themes/11-dance-edm/11-01/models/ace-music-v1-flash/raw.flac"
+      },
+      "asset_card": "themes/11-dance-edm/11-01/asset/ace-music-v1-flash.md",
+      "tutorial": "themes/11-dance-edm/11-01/tutorial/README.md",
+      "export_mp3": null,
+      "preview": "assets/studio/previews/11-01/ace-music-v1-flash.mp3",
+      "download": null,
+      "license": {
+        "name": "ACE Music v1 Flash Community License Agreement",
+        "short": "ACE Music v1 Flash Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 500,000 年收入（超出须通知并在 90 天后取得书面授权）",
+        "attribution": "展示 “ACE Music” 并链接 https://acemusic.ai；NOTICE: “ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.”",
+        "source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:36:00+08:00"
+    },
+    {
+      "asset_id": "11-01__stable-audio-3-medium-base",
+      "theme_id": "11-01",
+      "model_id": "stable-audio-3-medium-base",
+      "model_slug": "stable-audio-3-medium-base",
+      "model_name": "Stable Audio 3 Medium Base",
+      "weight_file": [
+        "checkpoints\\stable_audio_3_medium_base.safetensors",
+        "text_encoders\\t5gemma_b_b_ul2.safetensors"
+      ],
+      "seed": 2026122906,
+      "bpm": null,
+      "keyscale": null,
+      "duration_requested": 120.0,
+      "duration_actual": 120.001,
+      "duration_s": 120.001,
+      "native_sample_rate": 44100,
+      "steps": 50,
+      "cfg": 7.0,
+      "sampler": "lcm",
+      "elapsed_s": 21.06,
+      "lufs": -16.0,
+      "true_peak": -2.0,
+      "qa_status": "pass",
+      "qa": {
+        "status": "pass",
+        "failed_checks": []
+      },
+      "release_status": "open",
+      "rejected": false,
+      "is_best_pick": false,
+      "lyric": null,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 8.1,
+        "vocal_or_melody": 7.1,
+        "dynamics": 8.8,
+        "flaw_control": 9.5
+      },
+      "total": 41.8,
+      "review_notes": [
+        "首尾包络相似度低，循环衔接需试听"
+      ],
+      "files": {
+        "master": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/master.wav",
+        "mp3": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/music_320k.mp3",
+        "flac": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/raw.flac",
+        "recipe": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/recipe.json",
+        "workflow": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/workflow.json",
+        "master_wav": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/master.wav",
+        "raw_flac": "themes/11-dance-edm/11-01/models/stable-audio-3-medium-base/raw.flac"
+      },
+      "asset_card": "themes/11-dance-edm/11-01/asset/stable-audio-3-medium-base.md",
+      "tutorial": "themes/11-dance-edm/11-01/tutorial/README.md",
+      "export_mp3": "exports/music/11-01/stable-audio-3-medium-base/music_320k.mp3",
+      "preview": "assets/studio/previews/11-01/stable-audio-3-medium-base.mp3",
+      "download": {
+        "release": "studio-batch-01",
+        "bundle": "studio-batch-01-open-mp3.zip",
+        "path_in_bundle": "music/11-01/stable-audio-3-medium-base/music_320k.mp3",
+        "bytes": 4802924
+      },
+      "license": {
+        "name": "Stability AI Community License Agreement",
+        "short": "Stability AI Community",
+        "commercial_use": "allowed_with_conditions",
+        "revenue_threshold": "USD 1,000,000 年收入（超出许可终止，需企业授权）",
+        "attribution": "“Powered by Stability AI”；NOTICE: “This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved”",
+        "source_url": "https://huggingface.co/stabilityai/stable-audio-3-medium-base"
+      },
+      "ai_generated": true,
+      "created": "2026-12-29T20:36:28+08:00"
+    }
+  ],
+  "review": {
+    "method": "automated five-dimension proxy review (no human listening); objective QA gating",
+    "dimension_names": {
+      "fit": "风格/场景贴合度",
+      "arrangement": "编曲层次",
+      "vocal_or_melody": "人声/旋律质量",
+      "dynamics": "动态与情绪推进",
+      "flaw_control": "瑕疵控制"
+    },
+    "ranking": [
+      "ace-step-1-5-xl-turbo",
+      "minimax-music-3",
+      "stable-audio-3-medium-base",
+      "ace-music-v1-flash"
+    ],
+    "rejected_models": [],
+    "best": {
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "total": 43.9,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 7.9,
+        "dynamics": 9.0,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "audio": {
+        "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "reason": "自动评审首选 ace-step-1-5-xl-turbo（ACE-Step 1.5 XL Turbo）：五维合计 43.9/50，风格/场景贴合度 8.3、编曲层次 9.2、人声/旋律质量 7.9、动态与情绪推进 9.0、瑕疵控制 9.5。说明：本批次无人工试听，评分为基于声学代理指标（BPM/时长/循环衔接、频段平衡与立体声宽度、人声频段占比与调制、动态推进、客观瑕疵）的自动评审，建议定稿前人工复听确认。"
+    },
+    "public_best": {
+      "model_slug": "ace-step-1-5-xl-turbo",
+      "model_name": "ACE-Step 1.5 XL Turbo",
+      "total": 43.9,
+      "dimensions": {
+        "fit": 8.3,
+        "arrangement": 9.2,
+        "vocal_or_melody": 7.9,
+        "dynamics": 9.0,
+        "flaw_control": 9.5
+      },
+      "release_status": "open",
+      "audio": {
+        "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+        "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+        "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+      },
+      "reason": "公开首选（仅在 release_status=open 的合格曲目中排序）"
+    },
+    "scores": {
+      "ace-step-1-5-xl-turbo": {
+        "total": 43.9,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 7.9,
+          "dynamics": 9.0,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false
+      },
+      "minimax-music-3": {
+        "total": 43.2,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 9.2,
+          "vocal_or_melody": 7.9,
+          "dynamics": 8.3,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false
+      },
+      "ace-music-v1-flash": {
+        "total": 41.3,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 8.1,
+          "vocal_or_melody": 7.1,
+          "dynamics": 8.3,
+          "flaw_control": 9.5
+        },
+        "release_status": "pending_review",
+        "rejected": false
+      },
+      "stable-audio-3-medium-base": {
+        "total": 41.8,
+        "dimensions": {
+          "fit": 8.3,
+          "arrangement": 8.1,
+          "vocal_or_melody": 7.1,
+          "dynamics": 8.8,
+          "flaw_control": 9.5
+        },
+        "release_status": "open",
+        "rejected": false
+      }
+    },
+    "compare_md": "themes/11-dance-edm/11-01/review/compare.md"
+  },
+  "best_pick": {
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "total": 43.9,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 7.9,
+      "dynamics": 9.0,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "audio": {
+      "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+      "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+    },
+    "reason": "自动评审首选 ace-step-1-5-xl-turbo（ACE-Step 1.5 XL Turbo）：五维合计 43.9/50，风格/场景贴合度 8.3、编曲层次 9.2、人声/旋律质量 7.9、动态与情绪推进 9.0、瑕疵控制 9.5。说明：本批次无人工试听，评分为基于声学代理指标（BPM/时长/循环衔接、频段平衡与立体声宽度、人声频段占比与调制、动态推进、客观瑕疵）的自动评审，建议定稿前人工复听确认。"
+  },
+  "public_best_pick": {
+    "model_slug": "ace-step-1-5-xl-turbo",
+    "model_name": "ACE-Step 1.5 XL Turbo",
+    "total": 43.9,
+    "dimensions": {
+      "fit": 8.3,
+      "arrangement": 9.2,
+      "vocal_or_melody": 7.9,
+      "dynamics": 9.0,
+      "flaw_control": 9.5
+    },
+    "release_status": "open",
+    "audio": {
+      "master_wav": "models/ace-step-1-5-xl-turbo/master.wav",
+      "mp3": "models/ace-step-1-5-xl-turbo/music_320k.mp3",
+      "raw_flac": "models/ace-step-1-5-xl-turbo/raw.flac"
+    },
+    "reason": "公开首选（仅在 release_status=open 的合格曲目中排序）"
+  },
+  "best_pick_slug": "ace-step-1-5-xl-turbo",
+  "public_best_pick_slug": "ace-step-1-5-xl-turbo",
+  "mv": {
+    "theme_id": "11-01",
+    "title": "House·午夜舞池",
+    "status": "pass",
+    "duration_s": 48.0,
+    "width": 1280,
+    "height": 704,
+    "fps": 24,
+    "audio_model": "ace-step-1-5-xl-turbo",
+    "audio_model_slug": "ace-step-1-5-xl-turbo",
+    "audio_model_name": "ACE-Step 1.5 XL Turbo",
+    "release_status": "open",
+    "preview": "assets/studio/previews/11-01/mv_teaser_15s.mp4",
+    "download": {
+      "release": "studio-batch-01",
+      "bundle": "studio-batch-01-mv.zip",
+      "path_in_bundle": "mv/11-01/11-01_mv.mp4"
+    },
+    "files": {
+      "mp4": "themes/11-dance-edm/11-01/mv/final/11-01_mv.mp4",
+      "cover": "themes/11-dance-edm/11-01/mv/final/cover.jpg",
+      "storyboard_md": "themes/11-dance-edm/11-01/mv/storyboard.md",
+      "storyboard_jpg": "themes/11-dance-edm/11-01/mv/final/storyboard.jpg",
+      "license_card": "themes/11-dance-edm/11-01/mv/license-card.md",
+      "qa": "themes/11-dance-edm/11-01/mv/qa.json",
+      "subs": "themes/11-dance-edm/11-01/mv/subs.ass"
+    },
+    "shot_count": 12,
+    "qa_checks": {
+      "final_exists": true,
+      "decode_ok": true,
+      "resolution_1280x704": true,
+      "fps_24": true,
+      "has_audio_aac_48k": true,
+      "duration_within_0.6s": true,
+      "audio_loudness_ok": true,
+      "cover_exists": true,
+      "storyboard_exists": true,
+      "license_card_exists": true,
+      "all_keyframes": true,
+      "all_shots": true,
+      "subs_ass": true
+    }
+  },
+  "links": {
+    "theme_json": "themes/11-dance-edm/11-01/theme.json",
+    "compare_md": "themes/11-dance-edm/11-01/review/compare.md",
+    "compare_json": "themes/11-dance-edm/11-01/review/compare.json",
+    "best_pick": "themes/11-dance-edm/11-01/review/best-pick.json",
+    "license_card": "themes/11-dance-edm/11-01/asset/license-card.md",
+    "tutorial": "themes/11-dance-edm/11-01/tutorial/README.md"
+  }
+}

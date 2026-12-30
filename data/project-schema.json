@@ -1,0 +1,550 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://studio.midicn.com/data/project-schema.json",
+ "title": "AI 音乐工坊项目文件 .midicn-project.json",
+ "description": "工作台的本地项目格式。项目只保存在用户浏览器 localStorage/文件系统；不包含 API Key、不上传服务器。",
+ "type": "object",
+ "required": [
+  "schema",
+  "project_version",
+  "id",
+  "name",
+  "pipeline_id",
+  "pipeline_version",
+  "theme",
+  "template_id",
+  "duration_s",
+  "aspect",
+  "resolution",
+  "fps",
+  "score",
+  "visual",
+  "shots",
+  "subtitles",
+  "subtitle_style",
+  "export",
+  "model_slots",
+  "usage_log",
+  "provenance",
+  "updated_at"
+ ],
+ "properties": {
+  "schema": {
+   "const": "midicn.studio.project/v1"
+  },
+  "project_version": {
+   "type": "integer",
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120
+  },
+  "created_at": {
+   "type": "string"
+  },
+  "updated_at": {
+   "type": "string"
+  },
+  "pipeline_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "pipeline_version": {
+   "type": "string"
+  },
+  "theme": {
+   "type": "object",
+   "required": [
+    "title"
+   ],
+   "properties": {
+    "theme_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "title_en": {
+     "type": "string"
+    },
+    "category_slug": {
+     "type": "string"
+    },
+    "category_name": {
+     "type": "string"
+    },
+    "category_name_en": {
+     "type": "string"
+    },
+    "vocal": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "bpm": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "keyscale": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "template_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "duration_s": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 600
+  },
+  "aspect": {
+   "enum": [
+    "16:9",
+    "9:16",
+    "1:1"
+   ]
+  },
+  "resolution": {
+   "type": "object",
+   "required": [
+    "width",
+    "height"
+   ],
+   "properties": {
+    "width": {
+     "type": "integer",
+     "minimum": 64,
+     "maximum": 3840
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 64,
+     "maximum": 3840
+    }
+   }
+  },
+  "fps": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 60
+  },
+  "score": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "配乐槽位。asset 来源为开放素材（release_status=open）；api/local/upload 为用户自选通道，不引导到站外未声明接口。",
+   "properties": {
+    "source": {
+     "enum": [
+      "site-library",
+      "local-upload",
+      "byok",
+      "local-engine"
+     ]
+    },
+    "asset_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "model_slug": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "model_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "preview": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "release_status": {
+     "enum": [
+      "open",
+      "pending_review",
+      "local",
+      "byok"
+     ]
+    },
+    "license": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "start_s": {
+     "type": "number",
+     "minimum": 0
+    },
+    "trim_duration_s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "volume": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "is_preview_excerpt": {
+     "type": "boolean"
+    }
+   }
+  },
+  "visual": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "video",
+      "image",
+      "template"
+     ]
+    },
+    "src": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "muted": {
+     "type": "boolean"
+    },
+    "loop": {
+     "type": "boolean"
+    },
+    "fit": {
+     "enum": [
+      "cover",
+      "contain"
+     ]
+    },
+    "local_name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "shots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "index",
+     "start_s",
+     "duration_s"
+    ],
+    "properties": {
+     "index": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "start_s": {
+      "type": "number",
+      "minimum": 0
+     },
+     "duration_s": {
+      "type": "number",
+      "minimum": 0.5
+     },
+     "title": {
+      "type": "string"
+     },
+     "scene": {
+      "type": "string"
+     },
+     "transition": {
+      "enum": [
+       "cut",
+       "fade"
+      ]
+     },
+     "subtitle_position": {
+      "enum": [
+       "top",
+       "center",
+       "bottom"
+      ]
+     }
+    }
+   }
+  },
+  "subtitles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "start_s",
+     "end_s",
+     "text"
+    ],
+    "properties": {
+     "start_s": {
+      "type": "number",
+      "minimum": 0
+     },
+     "end_s": {
+      "type": "number",
+      "minimum": 0
+     },
+     "text": {
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "title",
+       "caption",
+       "caption_en",
+       "lyric"
+      ]
+     },
+     "position": {
+      "enum": [
+       "top",
+       "center",
+       "bottom"
+      ]
+     }
+    }
+   }
+  },
+  "subtitle_style": {
+   "type": "object",
+   "properties": {
+    "font": {
+     "type": "string"
+    },
+    "size": {
+     "type": "number",
+     "minimum": 12,
+     "maximum": 120
+    },
+    "color": {
+     "type": "string"
+    },
+    "stroke": {
+     "type": "string"
+    },
+    "position": {
+     "enum": [
+      "top",
+      "center",
+      "bottom"
+     ]
+    },
+    "bg": {
+     "type": "string"
+    }
+   }
+  },
+  "cover": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "export": {
+   "type": "object",
+   "properties": {
+    "format": {
+     "enum": [
+      "mp4",
+      "webm"
+     ]
+    },
+    "width": {
+     "type": "integer",
+     "minimum": 320,
+     "maximum": 1920
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 180,
+     "maximum": 1920
+    },
+    "fps": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 30
+    },
+    "video_bitrate": {
+     "type": "string"
+    },
+    "audio_bitrate": {
+     "type": "string"
+    },
+    "include_provenance": {
+     "type": "boolean"
+    }
+   }
+  },
+  "model_slots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "slot",
+     "channel"
+    ],
+    "properties": {
+     "slot": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "channel": {
+      "enum": [
+       "asset",
+       "api",
+       "local",
+       "builtin"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "model_slug": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "asset_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "license": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "base_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "usage_log": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "string"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     },
+     "model": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "ai_disclosure",
+    "template",
+    "llm"
+   ],
+   "properties": {
+    "ai_disclosure": {
+     "type": "string"
+    },
+    "template": {
+     "type": "string"
+    },
+    "llm": {
+     "type": [
+      "object",
+      "string",
+      "null"
+     ]
+    },
+    "source_batch": {
+     "type": "string"
+    },
+    "license_card": {
+     "type": "string"
+    },
+    "export_result": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

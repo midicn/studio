@@ -1,0 +1,91 @@
+{
+  "schema": "music-studio-site-data/v2",
+  "published": false,
+  "status": "planned",
+  "theme_id": "20-10",
+  "title": "电竞开场·全场高能",
+  "title_en": "",
+  "category_slug": "20-game-interactive",
+  "category_name": "游戏 / 互动音频",
+  "category_name_en": "Game / Interactive Audio",
+  "vocal": false,
+  "vocal_type": "器乐",
+  "bpm": 130,
+  "keyscale": null,
+  "duration_requested_s": 60,
+  "loop": true,
+  "tags": {
+    "purpose": [
+      "游戏电竞"
+    ],
+    "style": [
+      "电子",
+      "EDM"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "游戏 loop/stinger"
+    ],
+    "mood": [
+      "燃",
+      "热血"
+    ],
+    "mv_scene": [
+      "游戏画面"
+    ],
+    "spec": {
+      "duration_s": 60,
+      "duration_bin": "60-90s",
+      "loop": "可循环",
+      "bpm": 130,
+      "bpm_bin": "120-140",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "seven_dim": {
+    "purpose": [
+      "游戏电竞"
+    ],
+    "style": [
+      "电子",
+      "EDM"
+    ],
+    "region": [
+      "全球/无地域"
+    ],
+    "form": [
+      "游戏 loop/stinger"
+    ],
+    "mood": [
+      "燃",
+      "热血"
+    ],
+    "mv_scene": [
+      "游戏画面"
+    ],
+    "spec": {
+      "duration_s": 60,
+      "duration_bin": "60-90s",
+      "loop": "可循环",
+      "bpm": 130,
+      "bpm_bin": "120-140",
+      "language": "unknown",
+      "vocal_type": "器乐"
+    }
+  },
+  "brief": null,
+  "prompt_master": null,
+  "lyrics": null,
+  "mv_direction": null,
+  "tracks": [],
+  "review": null,
+  "best_pick": null,
+  "public_best_pick": null,
+  "best_pick_slug": null,
+  "public_best_pick_slug": null,
+  "mv": null,
+  "links": {}
+}
