@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "studio-20261230f",
+  "build": "studio-20261230h",
   "files": {
     ".gitattributes": {
       "bytes": 8,
@@ -1312,7 +1312,7 @@
     },
     "file-manifest.json": {
       "bytes": 41426,
-      "sha256": "a1da7180de34f231aea24ac995a2b3f2486667ff18c0f5e5e3bbd80af8946a00"
+      "sha256": "b3a6be5ee23cfa94f8a68a1b59e7c099d51e62ca6c3584f84a4c1b8a9a818220"
     },
     "index.html": {
       "bytes": 26252,
@@ -1348,7 +1348,7 @@
     },
     "release.json": {
       "bytes": 4451,
-      "sha256": "bc44f2ec4c12a7f1734a1fe2e868a9cede2901a5f562a53bdb7b286c7282da41"
+      "sha256": "e1488475c8dcf2306428ffe2ac8d2703bbb1afb2355667bc65a31cdc602fb83d"
     },
     "robots.txt": {
       "bytes": 422,
@@ -1375,8 +1375,8 @@
       "sha256": "ee86bc46970acc45050964857c8b0365262a802097e63bfd81dc41d310fdddc0"
     },
     "workbench/app.js": {
-      "bytes": 113738,
-      "sha256": "7fb9e2b86a1302c72b6cdff7528b339087d643901618499504491113a6c0d10d"
+      "bytes": 135096,
+      "sha256": "7618c1c132503a25b88b39b9483f70e71d68093b36003b65e040b0a8f43605fd"
     },
     "workbench/index.html": {
       "bytes": 20643,
@@ -1384,11 +1384,11 @@
     },
     "workbench/manifest.json": {
       "bytes": 711,
-      "sha256": "cd6c76ae2b525b3268fbfff0bd3eb9dd16ba57c4b2e17a72fedc0a8fac768611"
+      "sha256": "c278d6a6ac9bd11ceb2a50b47074263a7ddb124c08bda96f616a0ac4ebe62956"
     },
     "workbench/styles.css": {
-      "bytes": 11057,
-      "sha256": "703d0463bb441ee9701982ebf3226fb1b871cdda6d6da2659f6a17fb96633412"
+      "bytes": 18460,
+      "sha256": "de3162ea6b45f639f8fb839f671ae4deed41cdc82a4a0beb0b108818bf9570d0"
     },
     "workbench/vendor/mp4-muxer.js": {
       "bytes": 73921,
