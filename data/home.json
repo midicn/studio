@@ -1,6 +1,6 @@
 {
   "schema": "music-studio-site-data/v2",
-  "generated_at": "2026-12-30T12:56:08+08:00",
+  "generated_at": "2026-12-31T17:08:47+08:00",
   "batch": "batch-01",
   "counts": {
     "categories": 22,
@@ -9,8 +9,8 @@
     "tracks_total": 36,
     "tracks_passed": 36,
     "tracks_rejected": 0,
-    "tracks_pending_review": 10,
-    "tracks_open": 26,
+    "tracks_pending_review": 11,
+    "tracks_open": 25,
     "mvs": 10,
     "mvs_passed": 10,
     "assets_total": 36
@@ -883,7 +883,7 @@
       }
     ]
   },
-  "release_policy": "ACE-Step 1.5 XL Turbo / MiniMax Music 3：open；Stable Audio 3 Medium Base：仅器乐 open；ACE Music V1 Flash INT8：输出 pending_review（可试听/对比/教学，公开下载挂起）。对外口径：模型许可允许免费商用（附条件）+ 建议标注 AI 生成 + 不保证独占版权。",
+  "release_policy": "ACE-Step 1.5 XL Turbo / MiniMax Music 3：open（4-01 ACE-Step 因歌词门禁未过且开头出现非预期真人署名“词曲 李宗盛”，已挂起为 pending_review 并撤下公开试听/导出）；Stable Audio 3 Medium Base：仅器乐 open；ACE Music V1 Flash INT8：输出 pending_review（许可复核挂起，原则可试听/对比/教学，公开下载挂起；batch-01 因许可复核不开放下载）。对外口径：模型许可允许免费商用（附条件，非全部 OSI 开源）+ 建议标注 AI 生成 + 不保证独占版权。",
   "release": {
     "tag": "studio-batch-01",
     "bundles": {

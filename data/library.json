@@ -1,6 +1,6 @@
 {
   "schema": "music-studio-site-data/v2",
-  "generated_at": "2026-12-30T12:56:08+08:00",
+  "generated_at": "2026-12-31T17:08:47+08:00",
   "count": 36,
   "assets": [
     {
@@ -395,7 +395,7 @@
         "status": "pass",
         "failed_checks": []
       },
-      "release_status": "open",
+      "release_status": "pending_review",
       "rejected": false,
       "is_best_pick": false,
       "lyric": {
@@ -432,14 +432,9 @@
       },
       "asset_card": "themes/04-folk-country/4-01/asset/ace-step-1-5-xl-turbo.md",
       "tutorial": "themes/04-folk-country/4-01/tutorial/README.md",
-      "export_mp3": "exports/music/4-01/ace-step-1-5-xl-turbo/music_320k.mp3",
-      "preview": "assets/studio/previews/4-01/ace-step-1-5-xl-turbo.mp3",
-      "download": {
-        "release": "studio-batch-01",
-        "bundle": "studio-batch-01-open-mp3.zip",
-        "path_in_bundle": "music/4-01/ace-step-1-5-xl-turbo/music_320k.mp3",
-        "bytes": 6601964
-      },
+      "export_mp3": null,
+      "preview": null,
+      "download": null,
       "license": {
         "name": "MIT License",
         "short": "MIT",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "20261231m",
+  "build": "20261231n",
   "files": {
     ".gitattributes": {
       "bytes": 8,
@@ -23,8 +23,8 @@
       "sha256": "14f2ebb666606d8b4858a5f5d2b1449ab2a6b485d9ef021009edc5059d508f1b"
     },
     "about.html": {
-      "bytes": 32270,
-      "sha256": "5840e086d4d035385e651a5d8201e3a5259d12c32f8551f217af80f2fe9f6112"
+      "bytes": 32741,
+      "sha256": "4d14d9c7051d14057e621f0c0d327468aa402f2a741c0d8863b27093ed4bcc17"
     },
     "assets/core/icons/favicon.ico": {
       "bytes": 4481,
@@ -269,10 +269,6 @@
     "assets/studio/previews/4-01/ace-music-v1-flash.mp3": {
       "bytes": 300974,
       "sha256": "942b374d4ae351a143e642f34c53fcb7f6b76e3b01e9893b59c46112df7ea129"
-    },
-    "assets/studio/previews/4-01/ace-step-1-5-xl-turbo.mp3": {
-      "bytes": 300974,
-      "sha256": "cf1191ab6e4ba61c9430f8f15fe1af0b311aa0ffd7a182cf872745db718e162e"
     },
     "assets/studio/previews/4-01/minimax-music-3.mp3": {
       "bytes": 300974,
@@ -576,23 +572,23 @@
     },
     "data/demo-projects.json": {
       "bytes": 48132,
-      "sha256": "de39142a6bc18b78118eceb27598b85fc0c42e757a5b1597035afdc27fc78790"
+      "sha256": "e8bc59e8b075d7d037d69050c184856e4e3ba4c05de2c351c6fb99e2dc4da126"
     },
     "data/downloads.json": {
-      "bytes": 38305,
-      "sha256": "73bbe7e772573295a5c986f23a5187b5b6a448b3fa612b78465b5482aa953d8a"
+      "bytes": 67631,
+      "sha256": "9cddb157fb7504f9094f205ba498fc5260c48648fab57e8ec585c7a4374ce06d"
     },
     "data/home.json": {
-      "bytes": 26937,
-      "sha256": "688e9a01ed7b70fee8ceace79fb85726bbbfdc21e3a5b35a9693edbcdab30038"
+      "bytes": 27187,
+      "sha256": "e970b28fa3d42ccfc96f153b7d25540bbab5b0a4e030ac1f1fb3e76cc588db72"
     },
     "data/library.json": {
-      "bytes": 145472,
-      "sha256": "cc4f84c2b44c0ee7bfe9ae200d43e366e0db125b56a9a6cf7fef408ea01be0dc"
+      "bytes": 145178,
+      "sha256": "0daa3d77427bfff52c9ee45490c4b2a59fc573ed3c8d09fff7b6c81ccb9d0829"
     },
     "data/licenses.json": {
       "bytes": 8395,
-      "sha256": "dc1e2eef4fd1b54028ec55d7944ca8de260c9bcde7dc3eb9d5997c7b6caa5852"
+      "sha256": "f56334168789c2ed075aa5a5dca0b6d4bf3317ad9f26dc77b78d52ea22e19f87"
     },
     "data/midi-locator.json": {
       "bytes": 27221,
@@ -600,11 +596,11 @@
     },
     "data/mvs.json": {
       "bytes": 16183,
-      "sha256": "667a25ec4ca1b48f2c3b9e8467e4ea59eeaed19e9cd0fd5f756070db8e93b76b"
+      "sha256": "619f29c95f52a49d7527696e8a40b8644c3029305c83b7d8caf16574b7a9c9db"
     },
     "data/pipelines.json": {
       "bytes": 92650,
-      "sha256": "ca6df785cee3a8062da41055ddacafb932c2f03738be70f7d4b8eb818f0b495f"
+      "sha256": "2bee596e1242e378e31860df5f1317d15db32e146e02b2dc9bdb0ad95489d1e6"
     },
     "data/project-schema.json": {
       "bytes": 8792,
@@ -1251,8 +1247,8 @@
       "sha256": "f34c99d9fcf6e079be7c66b01225e117c1945669a9c4bdde707c72d6b4c15a95"
     },
     "data/themes/4-01.json": {
-      "bytes": 22549,
-      "sha256": "5ef37f6f54fcdb454e399f4c4dceccfe4497df2e538bb045ccd25db68bc84da4"
+      "bytes": 22265,
+      "sha256": "5974eda41c403270c9b5bc2d2e199f643cba3a75fd043137bbaced2cfe0d025b"
     },
     "data/themes/4-02.json": {
       "bytes": 1857,
@@ -1492,11 +1488,11 @@
     },
     "data/themes_index.json": {
       "bytes": 390753,
-      "sha256": "ec567be15af2fa665720286df229b5253f99bbbdff5a688e39ca8f82a31b7058"
+      "sha256": "871bf7a5346aea3a75a8add9ec10aed99811676282dc3a05e35e120c0ceb11ef"
     },
     "data/tutorials.json": {
       "bytes": 22119,
-      "sha256": "9f5c6616b73e8f7ab9715b9082e6b5ddb58943b01202fff67fa93e2713c4bd83"
+      "sha256": "ad735da8fcd7e448be4c6416c92e5a7dd88844c27f9895344630b5e511a1a47f"
     },
     "deploy/index.html": {
       "bytes": 57730,
@@ -1511,24 +1507,24 @@
       "sha256": "756f00b211278accad381d3a20576dae14d7155892f4ba803d630eaf1231110c"
     },
     "file-manifest.json": {
-      "bytes": 48136,
-      "sha256": "29b04b92339718c0f081a44a496d258aaaa43eeade78329cdea6deb19aa750d3"
+      "bytes": 47987,
+      "sha256": "63cc34e8c48c680e9b7d0e7e7571e83e16fbb4b1cec5635d4cb93aae90e5de37"
     },
     "index.html": {
       "bytes": 26983,
       "sha256": "a3ace3d774d0b504b07f85bc179ece47a966a0138ff5c458eac619c54d4f8bb9"
     },
     "library.html": {
-      "bytes": 22591,
-      "sha256": "ab18ec73c61736b916da2ffe660b3d3b81cf65527f66047e9ebf82e04de6612c"
+      "bytes": 22818,
+      "sha256": "61d4aeab4edfe7c835d67fc48acd4f618edd541f427e707cf7001155adaabdf3"
     },
     "LICENSE": {
       "bytes": 2080,
       "sha256": "2d7a16ebe81c885a66b879ceb71873f3e3f33667d6c58251fff4758752e9b9af"
     },
     "license.html": {
-      "bytes": 30786,
-      "sha256": "76e7f1e80312cbb7f0f45824a62e8e72c336ce9f346b7ea4ac573fbc63b3acf7"
+      "bytes": 33397,
+      "sha256": "6d45a6f564a1b485e9a8a549af441863525ad5624ed86ae856826ecbff532409"
     },
     "llms.txt": {
       "bytes": 633,
@@ -1548,7 +1544,7 @@
     },
     "release.json": {
       "bytes": 4479,
-      "sha256": "3497b8004e27208dc150e3a31b23bf7c4aec4e3af66036d83521bb52cfb6b3ec"
+      "sha256": "458cade0c7018afa0355dde9dea52f32e4b035203f0c008ce41d6267a88c33ec"
     },
     "robots.txt": {
       "bytes": 422,
@@ -1575,8 +1571,8 @@
       "sha256": "56367ffdedf7d32f3f180af9a1e2224b546ffb143ed0af8dd39a07c13199c3bb"
     },
     "workbench/app.js": {
-      "bytes": 236358,
-      "sha256": "08253f73621d089d5b2c719ce2b5feeee6009b8ce684573a89a3ea71801cd59b"
+      "bytes": 236422,
+      "sha256": "519cbca3026f44baa4a4768544fd926404bc38a4baefdefdece2a6b51f1efa95"
     },
     "workbench/index.html": {
       "bytes": 23245,

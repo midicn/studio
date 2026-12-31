@@ -3296,7 +3296,7 @@
       var modelInfo = ((S.data.licenses && S.data.licenses.models) || []).find(function (x) { return x.slug === wantModel; });
       if (!ma) {
         newBlank();
-        setBanner(t('模型 ', 'Model ') + (modelInfo ? modelInfo.name : wantModel) + t(' 在 batch-01 暂无开放下载曲目（ACE Music V1 Flash INT8 的 10 首均为 pending_review，仅可试听）。可到素材库试听，或到部署页按本地部署指导自行生成。', ' has no open downloadable track in batch 01 (all 10 ACE Music V1 Flash INT8 tracks are pending_review, preview only). Audition them in the library or follow the deploy guide to generate locally.'), 'warn', [
+        setBanner(t('模型 ', 'Model ') + (modelInfo ? modelInfo.name : wantModel) + t(' 在 batch-01 暂无开放下载曲目（该模型曲目均为 pending_review：许可挂起的仅可试听，内容挂起的已撤下试听）。可到素材库查看原因，或到部署页按本地部署指导自行生成。', ' has no open downloadable track in batch 01 (its tracks are pending_review: licence-held ones are listen-only; content-held ones are withdrawn). Check the library for reasons, or follow the deploy guide to generate locally.'), 'warn', [
           { label: t('去素材库看试听', 'Audition in library'), onclick: function () { location.href = new URL('library.html?model=' + encodeURIComponent(wantModel), ROOT).href; } },
           { label: t('去部署指导', 'Deploy guide'), onclick: function () { location.href = new URL('deploy/', ROOT).href; } }
         ]);

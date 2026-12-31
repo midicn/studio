@@ -1,6 +1,6 @@
 {
  "schema": "midicn.studio.pipelines/v1",
- "generated_at": "2026-12-30T16:10:16+08:00",
+ "generated_at": "2026-12-31T17:30:42+08:00",
  "count": 5,
  "scope": "batch-01 示范管线；覆盖 22 个主题分类中的人声/儿歌/商业 Hook/器乐四类代表路线，其余主题沿用同一 S0–S6 流程。",
  "templates": [
