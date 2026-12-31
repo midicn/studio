@@ -356,10 +356,26 @@ html.wb-desktop #studioWorkbenchPage { position: fixed; inset: 0; z-index: 1000;
   overflow: hidden;
 }
 .wb-titlebar {
-  display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 12px;
+  display: block; padding: 0;
   background: linear-gradient(180deg, #1a202b, #131821); border-bottom: 1px solid #202836;
   user-select: none;
 }
+.wb-titlebar-row { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 12px; min-width: 0; }
+.wb-beta-badge {
+  flex: 0 0 auto; display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px;
+  background: linear-gradient(135deg, #f0b663, #e89a58); color: #20160a; font-size: 9px; font-weight: 800;
+  letter-spacing: .03em; line-height: 1.4; white-space: nowrap; box-shadow: 0 2px 8px rgba(240, 182, 99, .2);
+}
+.wb-beta-notice {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; padding: 4px 12px 5px;
+  background: rgba(240, 182, 99, .09); border-top: 1px solid rgba(240, 182, 99, .22);
+  color: #e9c98e; font-size: 10.5px; line-height: 1.45;
+}
+.wb-beta-tag { flex: 0 0 auto; display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; background: #f0b663; color: #20160a; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+.wb-beta-text { flex: 1 1 380px; min-width: 0; }
+.wb-beta-links { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 10.5px; }
+.wb-beta-links a { color: #f0c479; text-decoration: underline; text-underline-offset: 2px; font-weight: 650; }
+.wb-beta-links a:hover { color: #fff; }
 .wb-brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 0 0 auto; }
 .wb-app-icon {
   width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
@@ -677,7 +693,7 @@ html.wb-desktop #studioWorkbenchPage { position: fixed; inset: 0; z-index: 1000;
 @media (max-width: 1220px) {
   .wb-workspace, #wb-root.wb-app.wb-engine-collapsed .wb-workspace { grid-template-columns: 68px minmax(290px, 356px) minmax(0, 1fr); }
   #wb-root.wb-app .wb-engine {
-    position: fixed; top: 46px; right: 0; bottom: 27px; width: min(356px, 92vw); z-index: 220;
+    position: fixed; top: 78px; right: 0; bottom: 27px; width: min(356px, 92vw); z-index: 220;
     display: flex !important; transform: translateX(106%); transition: transform .2s ease;
     box-shadow: -18px 0 55px rgba(0, 0, 0, .6); border-left: 1px solid #364154;
   }
@@ -699,9 +715,11 @@ html.wb-desktop #studioWorkbenchPage { position: fixed; inset: 0; z-index: 1000;
   #wb-root.wb-app .wb-side { border-bottom: 1px solid #222a37; }
   #wb-root.wb-app .wb-main { padding: 10px; }
   #wb-root.wb-app #wb-canvas { max-height: 56vh; }
-  #wb-root.wb-app .wb-titlebar { flex-wrap: wrap; padding: 6px 10px; gap: 5px 10px; }
+  #wb-root.wb-app .wb-titlebar-row { flex-wrap: wrap; padding: 6px 10px; gap: 5px 10px; }
   #wb-root.wb-app .wb-menus { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; }
-  #wb-root.wb-app .wb-menu-pop { position: fixed; top: 88px; left: 8px; max-width: calc(100vw - 16px); }
+  #wb-root.wb-app .wb-menu-pop { position: fixed; top: 122px; left: 8px; max-width: calc(100vw - 16px); }
+  #wb-root.wb-app .wb-beta-notice { padding: 4px 10px 5px; }
+  #wb-root.wb-app .wb-beta-links { width: 100%; }
   #wb-root.wb-app .wb-statusbar { position: sticky; bottom: 0; z-index: 240; }
   #wb-root.wb-app .wb-status-right .wb-status-muted { display: none; }
   #wb-root.wb-app .wb-engine { top: 0; bottom: 0; }

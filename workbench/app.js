@@ -874,15 +874,31 @@
         { label: t('AI 音乐知识站 ↗', 'AI music knowledge ↗'), href: 'https://ai.midicn.com/studio/', blank: true }
       ])
     );
+    var betaText = t(
+      '这是一项 Beta 测试版，仍在持续改进：功能、界面与兼容性可能变化，可能出现错误、中断或结果异常。请自行备份草稿并复核生成内容与模型许可，不要直接用于正式发布或商业交付。',
+      'This is a Beta release under active development: features, interface and compatibility may change, and errors, interruptions or unexpected results may occur. Back up drafts and review outputs and model licences yourself; do not rely on it for formal release or commercial delivery without review.'
+    );
     dom.titlebar = h('header', { class: 'wb-titlebar' },
-      h('div', { class: 'wb-brand' },
-        h('span', { class: 'wb-app-icon', 'aria-hidden': 'true', text: 'M' }),
-        h('div', { class: 'wb-brand-text' }, h('b', { text: 'MIDICN Studio' }), h('small', { text: t('三步做一首 AI 音乐短片', '3 steps to a music video') }))
+      h('div', { class: 'wb-titlebar-row' },
+        h('div', { class: 'wb-brand' },
+          h('span', { class: 'wb-app-icon', 'aria-hidden': 'true', text: 'M' }),
+          h('div', { class: 'wb-brand-text' }, h('b', { text: 'MIDICN Studio' }), h('small', { text: t('三步做一首 AI 音乐短片', '3 steps to a music video') })),
+          h('span', { class: 'wb-beta-badge', title: t('Beta 测试版：仍在持续改进，可能存在功能或结果异常', 'Beta: still improving; features or outputs may be unstable'), text: t('Beta 测试版', 'Beta') })
+        ),
+        menus,
+        h('div', { class: 'wb-title-actions' },
+          dom.engineToggle,
+          h('a', { class: 'wb-title-link', href: '../library.html', text: t('素材库 ↗', 'Library ↗') })
+        )
       ),
-      menus,
-      h('div', { class: 'wb-title-actions' },
-        dom.engineToggle,
-        h('a', { class: 'wb-title-link', href: '../library.html', text: t('素材库 ↗', 'Library ↗') })
+      h('div', { class: 'wb-beta-notice', id: 'wb-beta-notice', role: 'note' },
+        h('span', { class: 'wb-beta-tag', text: t('Beta 测试版', 'Beta') }),
+        h('span', { class: 'wb-beta-text', text: betaText }),
+        h('span', { class: 'wb-beta-links' },
+          h('a', { href: '../license.html', text: t('许可与使用', 'Licence') }),
+          h('a', { href: 'https://midicn.com/legal/data/disclaimer/', target: '_blank', rel: 'noopener noreferrer', text: t('免责声明', 'Disclaimer') }),
+          h('a', { href: 'https://midicn.com/legal/data/terms/', target: '_blank', rel: 'noopener noreferrer', text: t('使用条款', 'Terms') })
+        )
       )
     );
 

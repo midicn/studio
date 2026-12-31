@@ -1,14 +1,14 @@
 {
   "schema": "midicn.studio.workbench-bundle/v1",
-  "built_at": "2026-12-31T10:14:02+08:00",
+  "built_at": "2026-12-31T15:22:33+08:00",
   "files": {
     "app.js": {
-      "bytes": 234788,
-      "sha256": "c7b880c9771c5ab6416ca95d384ac7472b9732bdd65eb1625f1f85b0e1868bed"
+      "bytes": 236358,
+      "sha256": "08253f73621d089d5b2c719ce2b5feeee6009b8ce684573a89a3ea71801cd59b"
     },
     "styles.css": {
-      "bytes": 65012,
-      "sha256": "41874d47dad5ce71eb929480ab9f9160bd17631b8e8f0e62fab2046989a15935"
+      "bytes": 67291,
+      "sha256": "69cc91255a4478413107ef726b0e82676686f137467e6c1f7e4129421432608a"
     },
     "vendor/mp4-muxer.js": {
       "bytes": 73921,
@@ -19,5 +19,5 @@
       "sha256": "75c54aae7ef6ad652f684f9dd3b71e4dcef86ccebd88cf441ceed7f5eec037c5"
     }
   },
-  "total_bytes": 374786
+  "total_bytes": 378635
 }
