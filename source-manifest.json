@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "20261231c",
+  "build": "20261231e",
   "files": {
     ".gitattributes": {
       "bytes": 8,
@@ -23,8 +23,8 @@
       "sha256": "7831e677839554199ba56b2f699d1b8b4aad55a2551539f5b179bf33ec7a84e5"
     },
     "about.html": {
-      "bytes": 28668,
-      "sha256": "18dc523fa7cd5865ce4634eaf88a7bd8a1623827c8cd6b0d3ad7bcbf687990f8"
+      "bytes": 30281,
+      "sha256": "c76e6aacaacf4bbcac2729d427ed283df329cd74f12d97343ca8959e40c09b16"
     },
     "assets/core/icons/favicon.ico": {
       "bytes": 4481,
@@ -62,6 +62,10 @@
       "bytes": 12176,
       "sha256": "478ec383bcf33e050181aa64497e6176465fc3bb749acb74952af746cd7a905f"
     },
+    "assets/fonts/p.5394804bc7.c6b85561422c.woff2": {
+      "bytes": 14512,
+      "sha256": "c6b85561422c6b5898a619e07a0f2623ab8c0951d6f12e3063c3ceef4732d56e"
+    },
     "assets/fonts/p.681c8fb6a0.d735da51407c.woff2": {
       "bytes": 7136,
       "sha256": "d735da51407c9f58967159a89982f24f05bc4f50945a6713fa653ab0cc2059d5"
@@ -69,6 +73,10 @@
     "assets/fonts/p.94a4a4df1a.09d474bcc35e.woff2": {
       "bytes": 12932,
       "sha256": "09d474bcc35e13f836d620583a668e84d1886174ca001c1ac1d0561079d6070d"
+    },
+    "assets/fonts/p.a593a3a47d.11a769dbc776.woff2": {
+      "bytes": 8884,
+      "sha256": "11a769dbc7762516aceef5c4dc22423e5ef782a04ff439c6bbd384ac28d93498"
     },
     "assets/fonts/p.b4768a6339.3761120aa721.woff2": {
       "bytes": 8984,
@@ -101,6 +109,10 @@
     "assets/studio/deploy/deploy-check.sh": {
       "bytes": 5700,
       "sha256": "9299fad93edfa30d07ff340dbc9a75f5d57dbb8e17f97ce35bdac9d878c3145e"
+    },
+    "assets/studio/deploy/midicn-studio-runner.py": {
+      "bytes": 57386,
+      "sha256": "ace066b77ed6df25feab1677250c23b7e029a83ca23d473dde9a753381cd067d"
     },
     "assets/studio/previews/1-01/ace-music-v1-flash.mp3": {
       "bytes": 300974,
@@ -329,6 +341,10 @@
     "assets/ui/studio-deploy.bebfbd99d420.js": {
       "bytes": 13337,
       "sha256": "bebfbd99d420a2b7e1d878ba51c4c100acd776a7d154cd5d8f4431ae01ca301b"
+    },
+    "assets/ui/studio-deploy.fbba75ef7d1b.js": {
+      "bytes": 13718,
+      "sha256": "fbba75ef7d1bea54ab77f8179a6bc6e68507a6545c61714a50817140c389b065"
     },
     "assets/ui/studio-index.0aa6b3466206.css": {
       "bytes": 13007,
@@ -1355,8 +1371,8 @@
       "sha256": "9f5c6616b73e8f7ab9715b9082e6b5ddb58943b01202fff67fa93e2713c4bd83"
     },
     "deploy/index.html": {
-      "bytes": 47159,
-      "sha256": "6359139975d03364e439bfbc5167df815b961a3769aae9bc3a6dac9976f9d33a"
+      "bytes": 56928,
+      "sha256": "d10240c7912c19448a95bba170c582b3c12ee32a45880bd7f15718d0cfd5b236"
     },
     "favicon.ico": {
       "bytes": 4481,
@@ -1367,8 +1383,8 @@
       "sha256": "756f00b211278accad381d3a20576dae14d7155892f4ba803d630eaf1231110c"
     },
     "file-manifest.json": {
-      "bytes": 43270,
-      "sha256": "f8e2dffa406ed0f15042d8df08ff8b5fac839b5aabbd5c20e04ab47337c5710f"
+      "bytes": 43820,
+      "sha256": "645668c5f3a03600c3539a14e2b0d41c20938421f61a988b9065dc2fb55d0de4"
     },
     "index.html": {
       "bytes": 26581,
@@ -1404,7 +1420,7 @@
     },
     "release.json": {
       "bytes": 4478,
-      "sha256": "837d71671710b92847289a1d5cf2a2193cf193955223693b908b172ad7a86354"
+      "sha256": "5433ad1f4c9fe8f6c01eeeb04374b832f0831eb18af9fe97528d080e8745b871"
     },
     "robots.txt": {
       "bytes": 422,
@@ -1431,20 +1447,20 @@
       "sha256": "e48fbc8d20d4888b6ac60b27feeaf66a3e1e5890fd4b68026b86d4a2b46bc39a"
     },
     "workbench/app.js": {
-      "bytes": 138363,
-      "sha256": "79bf8021ca09dda4945ceb1f71b91785d179f9cd6bbcd6b7f3c35ed2cd423a57"
+      "bytes": 199569,
+      "sha256": "1d73a4583d19963d70d9fdc131f691ce0e31191cfb9f619211e49a607039807d"
     },
     "workbench/index.html": {
-      "bytes": 21176,
-      "sha256": "45de932c9b5bc9f7774c0017619f233fd7cd4916fdf2779e8b39f09652696cd0"
+      "bytes": 22214,
+      "sha256": "c294b26e72031da6787e12968a909bdc1796a7b1d247999a2ab2957c099d2eb8"
     },
     "workbench/manifest.json": {
       "bytes": 711,
-      "sha256": "41f2cf3aac2dd45fa24b9767012947cf6a08fa311786a1b1f65bba26bc1455c1"
+      "sha256": "182122badbc04defae5bf9c945a1584b13c1a2ec88de7633650180697cb5bfe2"
     },
     "workbench/styles.css": {
-      "bytes": 18460,
-      "sha256": "de3162ea6b45f639f8fb839f671ae4deed41cdc82a4a0beb0b108818bf9570d0"
+      "bytes": 52429,
+      "sha256": "943defe2f5845628937a99e9f1f35be2a09fed4c48efc2bac961edf908480516"
     },
     "workbench/vendor/mp4-muxer.js": {
       "bytes": 73921,

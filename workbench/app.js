@@ -87,6 +87,16 @@
   }
   function csv(o) { return Object.assign({}, o); }
 
+  var ENG_LS = 'midicn-studio-engine-v1';
+  var JOBS_LS = 'midicn-studio-jobs-v1';
+  var ENGINE_MODELS_FALLBACK = [
+    { slug: 'ace-step-1-5-xl-turbo', name: 'ACE-Step 1.5 XL Turbo', kind: 'music', license: 'MIT License', supports_lyrics: true, supports_meta: true, duration_default: 48, duration_min: 10, duration_max: 240, note: '人声 / 歌曲与纯音乐；8 步快速采样，支持 BPM、调性、语言与结构化歌词。' },
+    { slug: 'minimax-music-3', name: 'MiniMax Music 3', kind: 'music', license: 'MiniMax-Music3 Community License', supports_lyrics: true, supports_meta: false, duration_default: 48, duration_min: 10, duration_max: 240, note: '人声 / 歌曲与纯音乐；batch-01 多个主题的公开首选。' },
+    { slug: 'ace-music-v1-flash', name: 'ACE Music V1 Flash INT8', kind: 'music', license: 'ACE Music v1 Flash Community License', supports_lyrics: true, supports_meta: false, duration_default: 48, duration_min: 10, duration_max: 240, note: '人声 / 歌曲与纯音乐；自行生成的作品请先人工试听复核。' },
+    { slug: 'stable-audio-3-medium-base', name: 'Stable Audio 3 Medium Base', kind: 'music', license: 'Stability AI Community License', supports_lyrics: false, supports_meta: false, duration_default: 48, duration_min: 10, duration_max: 240, note: '仅器乐（忽略歌词）；适合氛围、配乐与 BGM。' },
+    { slug: 'ltx-2-5-22b-distilled', name: 'LTX-2.5 22B Distilled NVFP4 · 视频镜头（Z-Image Turbo 关键帧 → 图生视频）', kind: 'video', license: '请核对 LTX-2.5 与 Z-Image Turbo 的许可原文', supports_lyrics: false, supports_meta: false, duration_default: 4, duration_min: 2, duration_max: 6, sizes: ['1280x704', '704x1280'], note: '先由 Z-Image Turbo 生成关键帧，再由 LTX-2.5 22B Distilled NVFP4 生成镜头；4 秒约 97 帧 @ 24 fps。' }
+  ];
+
   var S = {
     loaded: false,
     data: {},
@@ -102,9 +112,95 @@
       playing: false, t: 0, audio: null, audioKey: null, video: null, videoKey: null,
       image: null, imageKey: null, raf: 0, startWall: 0, startT: 0
     },
+    engine: {
+      url: 'http://127.0.0.1:7790', status: 'idle', info: null, error: '',
+      kind: 'music', model: 'ace-step-1-5-xl-turbo', prompt: '', lyrics: '',
+      duration: 48, bpm: 96, seed: '', size: '1280x704', videoDuration: 4,
+      busy: false, job: null, jobs: [], pollTimer: 0, appliedJobId: '', panelOpen: false, copied: ''
+    },
     themeSeq: 0, audioSeq: 0, visualSeq: 0,
     ui: { error: '', tab: 'basic' }
   };
+
+  function loadEnginePrefs() {
+    try {
+      var raw = localStorage.getItem(ENG_LS);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+      var e = S.engine;
+      if (saved.url) e.url = String(saved.url);
+      if (saved.kind === 'music' || saved.kind === 'video') e.kind = saved.kind;
+      if (saved.model) e.model = String(saved.model);
+      if (typeof saved.prompt === 'string') e.prompt = saved.prompt;
+      if (typeof saved.lyrics === 'string') e.lyrics = saved.lyrics;
+      if (Number(saved.duration) > 0) e.duration = Number(saved.duration);
+      if (Number(saved.bpm) > 0) e.bpm = Number(saved.bpm);
+      if (saved.seed !== undefined && saved.seed !== null) e.seed = String(saved.seed);
+      if (saved.size === '1280x704' || saved.size === '704x1280') e.size = saved.size;
+      if (Number(saved.videoDuration) > 0) e.videoDuration = Number(saved.videoDuration);
+    } catch (err) {}
+  }
+  function saveEnginePrefs() {
+    try {
+      var e = S.engine;
+      localStorage.setItem(ENG_LS, JSON.stringify({
+        url: e.url, kind: e.kind, model: e.model, prompt: e.prompt, lyrics: e.lyrics,
+        duration: e.duration, bpm: e.bpm, seed: e.seed, size: e.size, videoDuration: e.videoDuration
+      }));
+    } catch (err) {}
+  }
+  function loadJobHistory() {
+    try {
+      var raw = localStorage.getItem(JOBS_LS);
+      var list = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list)) S.engine.jobs = list.filter(function (j) { return j && j.id && Array.isArray(j.outputs); }).slice(0, 8);
+    } catch (err) {}
+  }
+  function saveJobHistory() {
+    try { localStorage.setItem(JOBS_LS, JSON.stringify((S.engine.jobs || []).slice(0, 8))); } catch (err) {}
+  }
+  function engineModelCatalog() {
+    var models = S.engine.info && Array.isArray(S.engine.info.models) && S.engine.info.models.length ? S.engine.info.models : ENGINE_MODELS_FALLBACK;
+    return models;
+  }
+  function engineModelsOf(kind) {
+    return engineModelCatalog().filter(function (m) { return m.kind === kind; });
+  }
+  function engineModelBySlug(slug) {
+    return engineModelCatalog().find(function (m) { return m.slug === slug; }) || null;
+  }
+  function engineBase() { return String(S.engine.url || 'http://127.0.0.1:7790').replace(/\/+$/, ''); }
+  function engineUrl(path) { return /^https?:/i.test(path) ? path : engineBase() + (String(path || '').charAt(0) === '/' ? path : '/' + path); }
+  function engineStatusLabel() {
+    if (S.engine.status === 'checking') return t('检测中…', 'Checking…');
+    if (S.engine.status === 'online') return t('本地引擎在线', 'Local engine online');
+    if (S.engine.status === 'offline') return t('本地引擎未连接', 'Local engine offline');
+    return t('引擎未检测', 'Engine not checked');
+  }
+  function engineGpuLabel() {
+    var info = S.engine.info;
+    var devs = (info && info.comfyui && info.comfyui.devices) || [];
+    if (!devs.length) return '';
+    var d = devs[0] || {};
+    var vram = Number(d.vram_total) || 0;
+    return (d.name || 'GPU').replace(/^cuda:\d+\s*/, '') + (vram ? ' · ' + (vram / 1073741824).toFixed(1) + ' GB' : '');
+  }
+  function copyText(text, onDone) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        ta.remove();
+        if (onDone) onDone(ok);
+      } catch (err) { if (onDone) onDone(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (onDone) onDone(true); }, fallback);
+    } else fallback();
+  }
 
   function templates() { return (S.data.pipelines && S.data.pipelines.templates) || []; }
   function getTemplate(id) { return templates().find(function (x) { return x.id === id; }) || templates()[0]; }
@@ -273,6 +369,7 @@
   function visualLabel(visual) {
     if (!visual) return t('未选', 'empty');
     if (visual.kind === 'template') return t('模板背景', 'Template background');
+    if (visual.origin === 'local-engine') return t('本地生成视频', 'Generated locally');
     if (visual.kind === 'image') return t('本地上传图片', 'Local image');
     if (visual.src) return t('站点 MV 预告', 'Site MV teaser');
     return t('本地上传视频', 'Local video');
@@ -353,6 +450,9 @@
     if (!S.project) return;
     S.project.updated_at = nowIso();
     try { localStorage.setItem(LS_DRAFT, JSON.stringify(S.project)); } catch (e) {}
+    if (dom.saveState) {
+      try { dom.saveState.textContent = t('草稿已保存 · ', 'Saved · ') + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } catch (e) { dom.saveState.textContent = t('草稿已保存', 'Saved'); }
+    }
   }
   function scheduleSave() {
     clearTimeout(saveTimer);
@@ -421,33 +521,130 @@
     });
     applyActiveTab();
   }
+  function desktopMenu(label, items) {
+    var pop = h('div', { class: 'wb-menu-pop', role: 'menu' });
+    items.forEach(function (it) {
+      if (it.sep) { pop.appendChild(h('div', { class: 'wb-menu-sep', role: 'separator' })); return; }
+      if (it.href) {
+        pop.appendChild(h('a', { class: 'wb-menu-item', role: 'menuitem', href: it.href, download: it.download || null, target: it.blank ? '_blank' : null, rel: it.blank ? 'noopener' : null, onclick: function () { closeDesktopMenus(); } }, h('span', { text: it.label }), it.hint ? h('kbd', { text: it.hint }) : null));
+      } else {
+        pop.appendChild(h('button', { class: 'wb-menu-item', type: 'button', role: 'menuitem', onclick: function () { closeDesktopMenus(); if (it.onclick) it.onclick(); } }, h('span', { text: it.label }), it.hint ? h('kbd', { text: it.hint }) : null));
+      }
+    });
+    var det = h('details', { class: 'wb-menu', role: 'menubar' }, h('summary', { text: label }), pop);
+    return det;
+  }
+  function closeDesktopMenus() {
+    document.querySelectorAll('#wb-root details.wb-menu[open]').forEach(function (d) { d.removeAttribute('open'); });
+  }
+  function toggleEnginePanel(force) {
+    var root = dom.root; if (!root) return;
+    var wide = window.innerWidth > 1220;
+    if (wide) {
+      var collapsed = force === true ? false : force === false ? true : !root.classList.contains('wb-engine-collapsed');
+      root.classList.toggle('wb-engine-collapsed', collapsed);
+      S.engine.panelOpen = !collapsed;
+      root.classList.remove('wb-engine-open');
+    } else {
+      var open = force == null ? !root.classList.contains('wb-engine-open') : !!force;
+      root.classList.toggle('wb-engine-open', open);
+      S.engine.panelOpen = open;
+    }
+    if (dom.engineToggle) dom.engineToggle.setAttribute('aria-expanded', S.engine.panelOpen ? 'true' : 'false');
+  }
+  function openEnginePanel(open) {
+    if (open == null) open = true;
+    if (window.innerWidth > 1220) toggleEnginePanel(open);
+    else toggleEnginePanel(open);
+  }
+  function renderTimeline() {
+    if (!dom.timeline || !S.project) return;
+    clear(dom.timeline);
+    var p = S.project;
+    var total = Math.max(0.01, p.duration_s || 0);
+    dom.tlShots = [];
+    (p.shots || []).forEach(function (shot, i) {
+      var start = Number(shot.start_s) || 0;
+      var dur = Math.max(0.1, Number(shot.duration_s) || 0.1);
+      var seg = h('button', {
+        class: 'wb-tl-shot', type: 'button',
+        style: 'flex:' + dur + ' 1 0%',
+        dataset: { start: String(start), end: String(start + dur) },
+        title: (shot.title || t('镜头 ', 'Shot ') + (i + 1)) + ' · ' + dur.toFixed(1) + ' s',
+        onclick: function () { seekTo(start); }
+      },
+        h('span', { class: 'wb-tl-shot-no', text: String(i + 1).padStart(2, '0') }),
+        h('span', { class: 'wb-tl-shot-title', text: shot.title || (t('镜头 ', 'Shot ') + (i + 1)) }),
+        h('span', { class: 'wb-tl-shot-dur', text: dur.toFixed(1) + 's' })
+      );
+      dom.tlShots.push(seg);
+      dom.timeline.appendChild(seg);
+    });
+    // Subtitle lane markers (updates live as subtitles change)
+    var subs = p.subtitles || [];
+    if (subs.length) {
+      var lane = h('div', { class: 'wb-tl-lane', 'aria-hidden': 'true' });
+      subs.slice(0, 80).forEach(function (sub) {
+        var s = Math.max(0, Math.min(total, Number(sub.start_s) || 0));
+        var e = Math.max(s + 0.1, Math.min(total, Number(sub.end_s) || s + 0.1));
+        lane.appendChild(h('i', { style: 'left:' + (s / total * 100) + '%;width:' + Math.max(0.4, (e - s) / total * 100) + '%' }));
+      });
+      dom.timeline.appendChild(lane);
+    }
+    dom.tlPlayhead = h('div', { class: 'wb-tl-playhead', 'aria-hidden': 'true' });
+    dom.timeline.appendChild(dom.tlPlayhead);
+    updateTimeUI();
+  }
   function mount() {
     var root = document.getElementById('wb-root');
     if (!root) return;
     dom.root = root;
+    root.className = 'wb-app';
     clear(root);
-    dom.banners = h('div', { id: 'wb-banners' });
+    document.documentElement.classList.add('wb-desktop');
+    document.body.classList.add('wb-desktop-body');
+    loadEnginePrefs();
+    loadJobHistory();
+    S.engine.panelOpen = true;
+
+    dom.banners = h('div', { id: 'wb-banners', class: 'wb-banners' });
     dom.topTitle = h('strong', { class: 'wb-top-name', id: 'wb-top-name' });
     dom.topChips = h('div', { class: 'wb-top-chips', id: 'wb-top-chips' });
+    dom.saveState = h('span', { class: 'wb-save-state', id: 'wb-save-state', text: t('草稿已保存在本机', 'Draft saved locally') });
+    dom.importInput = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: function () { if (this.files && this.files[0]) importProjectFile(this.files[0]); this.value = ''; } });
+    dom.exportProv = function () {
+      if (!S.project) return;
+      downloadBlob(new Blob([JSON.stringify(buildProvenance(S.project, null), null, 2)], { type: 'application/json' }), safeName(S.project.name) + '.provenance.json');
+    };
     dom.summary = h('div', { class: 'wb-topbar', id: 'wb-topbar', hidden: true },
-      h('div', { class: 'wb-top-main' }, h('span', { class: 'wb-top-kicker', text: t('当前工程', 'Current project') }), dom.topTitle),
-      dom.topChips
+      h('div', { class: 'wb-top-main' },
+        h('span', { class: 'wb-top-kicker', text: t('当前工程', 'PROJECT') }),
+        dom.topTitle, dom.saveState
+      ),
+      dom.topChips,
+      h('div', { class: 'wb-quick-actions' },
+        h('button', { class: 'wb-btn sm', type: 'button', text: t('新建', 'New'), title: t('新建空白项目', 'New blank project'), onclick: newBlank }),
+        h('button', { class: 'wb-btn sm', type: 'button', text: t('保存', 'Save'), title: t('保存草稿（Ctrl/⌘+S）', 'Save draft (Ctrl/⌘+S)'), onclick: function () { saveDraftNow(); setBanner(t('草稿已保存到本机浏览器。', 'Draft saved in this browser.'), 'good'); } }),
+        h('button', { class: 'wb-btn sm primary', type: 'button', text: t('导出', 'Export'), title: t('前往导出页', 'Go to export'), onclick: function () { setActiveTab('export'); } })
+      )
     );
-    dom.nav = h('nav', { class: 'wb-stepnav', role: 'tablist', 'aria-label': t('工作台步骤', 'Workbench steps') });
+
+    dom.nav = h('nav', { class: 'wb-stepnav', role: 'tablist', 'aria-label': t('工作台步骤', 'Workbench steps'), 'aria-orientation': 'vertical' });
     dom.navBtns = []; dom.navCounts = {};
     var steps = [
-      { id: 'basic', no: '01', label: t('项目', 'Project'), title: t('项目 / 主题 / 管线', 'Project / topic / pipeline') },
-      { id: 'storyboard', no: '02', label: t('分镜', 'Shots'), title: t('分镜与时间轴', 'Storyboard & timeline') },
-      { id: 'subtitles', no: '03', label: t('字幕', 'Subtitles'), title: t('字幕与可选 LLM 助手', 'Subtitles & optional LLM') },
-      { id: 'models', no: '04', label: t('素材', 'Assets'), title: t('素材槽位与模型接入通道', 'Slots & model access channels') },
-      { id: 'export', no: '05', label: t('导出', 'Export'), title: t('导出（浏览器本地）', 'Export (in-browser)') }
+      { id: 'basic', no: '01', icon: '◈', label: t('项目', 'Project'), title: t('项目 / 主题 / 管线', 'Project / topic / pipeline') },
+      { id: 'storyboard', no: '02', icon: '▦', label: t('分镜', 'Shots'), title: t('分镜与时间轴', 'Storyboard & timeline') },
+      { id: 'subtitles', no: '03', icon: 'Aa', label: t('字幕', 'Subtitles'), title: t('字幕与可选 LLM 助手', 'Subtitles & optional LLM') },
+      { id: 'models', no: '04', icon: '◉', label: t('素材', 'Assets'), title: t('素材槽位与模型接入通道', 'Slots & model access channels') },
+      { id: 'export', no: '05', icon: '⇩', label: t('导出', 'Export'), title: t('导出（浏览器本地）', 'Export (in-browser)') }
     ];
     steps.forEach(function (st) {
       var count = h('i', { class: 'wb-stepcount' });
       dom.navCounts[st.id] = count;
       var btn = h('button', { class: 'wb-stepbtn', type: 'button', role: 'tab', 'aria-selected': 'false', 'data-tab': st.id, title: st.title, onclick: function () { setActiveTab(st.id); } },
-        h('span', { class: 'wb-stepno', text: st.no }),
+        h('span', { class: 'wb-stepicon', 'aria-hidden': 'true', text: st.icon }),
         h('span', { class: 'wb-steplabel', text: st.label }),
+        h('span', { class: 'wb-stepno', text: st.no }),
         count
       );
       dom.navBtns.push(btn);
@@ -459,29 +656,133 @@
     dom.models = h('section', { class: 'wb-card', id: 'wb-models', dataset: { tab: 'models' } });
     dom.export = h('section', { class: 'wb-card', id: 'wb-export', dataset: { tab: 'export' } });
     dom.cards = [dom.basic, dom.storyboard, dom.subtitles, dom.models, dom.export];
-    dom.side = h('aside', { class: 'wb-side' }, dom.nav, dom.basic, dom.storyboard, dom.subtitles, dom.models, dom.export);
+    dom.side = h('aside', { class: 'wb-side', 'aria-label': t('步骤编辑面板', 'Step editor panel') },
+      h('div', { class: 'wb-cards' }, dom.basic, dom.storyboard, dom.subtitles, dom.models, dom.export));
     S.ui.tab = loadActiveTab();
 
     dom.canvas = h('canvas', { id: 'wb-canvas', 'aria-label': t('实时预览画布', 'Live preview canvas') });
-    dom.playBtn = h('button', { class: 'wb-btn primary', type: 'button', id: 'wb-play', text: '▶ ' + t('播放', 'Play') });
-    dom.range = h('input', { type: 'range', id: 'wb-seek', min: 0, max: 15, step: 0.05, value: 0, 'aria-label': t('时间轴', 'Timeline') });
+    dom.playBtn = h('button', { class: 'wb-btn primary wb-play', type: 'button', id: 'wb-play', 'aria-label': t('播放 / 暂停', 'Play / pause'), text: '▶ ' + t('播放', 'Play') });
+    dom.range = h('input', { type: 'range', id: 'wb-seek', min: 0, max: 15, step: 0.05, value: 0, 'aria-label': t('播放进度', 'Playback position') });
     dom.range.addEventListener('input', function () { seekTo(parseFloat(dom.range.value)); });
     dom.time = h('span', { class: 'wb-time', id: 'wb-time', text: '0:00.0 / 0:15.0' });
     dom.previewTitle = h('div', { class: 'wb-preview-title', id: 'wb-preview-title' });
     dom.previewNote = h('div', { class: 'wb-notes', id: 'wb-preview-note' });
     dom.previewMeta = h('div', { class: 'wb-preview-meta' }, dom.previewTitle, dom.previewNote);
-    var mediaBox = h('div', { id: 'wb-media', style: 'position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none', 'aria-hidden': 'true' });
+    dom.timeline = h('div', { class: 'wb-timeline', id: 'wb-timeline', role: 'group', 'aria-label': t('片段时间轴', 'Clip timeline') });
+    var mediaBox = h('div', { id: 'wb-media', class: 'wb-media-box', 'aria-hidden': 'true' });
     dom.mediaBox = mediaBox;
-    var stage = h('div', { class: 'wb-preview-stage' }, dom.canvas);
-    var bar = h('div', { class: 'wb-preview-bar' }, dom.playBtn, dom.range, dom.time);
-    var previewCard = h('div', { class: 'wb-preview-card' }, stage, bar, dom.previewMeta);
-    dom.main = h('div', { class: 'wb-main' }, previewCard);
+    var stage = h('div', { class: 'wb-preview-stage' },
+      h('div', { class: 'wb-stage-head' },
+        h('span', { class: 'wb-stage-label', text: t('节目监视器', 'PROGRAM MONITOR') }),
+        h('span', { class: 'wb-stage-info', id: 'wb-stage-info', text: '1280×704 · 24 fps' })
+      ),
+      h('div', { class: 'wb-canvas-wrap' }, dom.canvas)
+    );
+    var transport = h('div', { class: 'wb-preview-bar' },
+      h('button', { class: 'wb-transport-btn', type: 'button', title: t('回到开头', 'Go to start'), 'aria-label': t('回到开头', 'Go to start'), text: '⏮', onclick: function () { seekTo(0); } }),
+      dom.playBtn,
+      dom.range,
+      dom.time
+    );
+    var timelineWrap = h('div', { class: 'wb-timeline-wrap' },
+      h('div', { class: 'wb-timeline-head' }, h('span', { text: t('时间轴 · 镜头', 'Timeline · shots') }), h('span', { class: 'wb-tiny', text: t('点击片段跳转 · 空格播放/暂停', 'Click a clip to seek · Space to play/pause') })),
+      dom.timeline
+    );
+    var previewCard = h('div', { class: 'wb-preview-card' }, stage, transport, timelineWrap, dom.previewMeta);
+    dom.main = h('main', { class: 'wb-main', id: 'wb-main-stage' }, previewCard);
 
-    dom.layout = h('div', { class: 'wb-layout' }, dom.side, dom.main);
-    root.append(dom.summary, dom.banners, dom.layout, mediaBox);
+    dom.enginePanel = h('aside', { class: 'wb-engine', id: 'wb-engine-panel', 'aria-label': t('引擎与生成', 'Engine & generate') });
+    dom.workspace = h('div', { class: 'wb-workspace' }, dom.nav, dom.side, dom.main, dom.enginePanel);
+
+    dom.enginePill = h('span', { class: 'wb-engine-pill', id: 'wb-engine-pill' });
+    dom.statusJob = h('span', { class: 'wb-status-item wb-status-job', id: 'wb-status-job', hidden: true });
+    var statusbar = h('footer', { class: 'wb-statusbar' },
+      h('div', { class: 'wb-status-left' },
+        dom.enginePill, dom.statusJob,
+        h('span', { class: 'wb-status-item wb-status-muted', text: t('项目草稿只保存在本机浏览器', 'Drafts stay in this browser') })
+      ),
+      h('div', { class: 'wb-status-right' },
+        h('span', { class: 'wb-status-item wb-status-muted', text: t('本站不托管生成文件 · 引擎运行在你自己的电脑上', 'No hosted generation — engine runs on your own machine') }),
+        h('a', { href: '../deploy/', text: t('部署指导', 'Deploy') }),
+        h('a', { href: '../license.html', text: t('许可', 'Licence') })
+      )
+    );
+
+    dom.engineToggle = h('button', { class: 'wb-title-btn wb-engine-toggle', type: 'button', 'aria-controls': 'wb-engine-panel', 'aria-expanded': 'true', title: t('显示 / 隐藏引擎与生成面板', 'Toggle engine & generate panel'), onclick: function () { toggleEnginePanel(); } },
+      h('span', { class: 'wb-dot', id: 'wb-title-engine-dot' }),
+      h('span', { text: t('引擎与生成', 'Engine & Generate') })
+    );
+    var menus = h('div', { class: 'wb-menus' },
+      desktopMenu(t('项目', 'Project'), [
+        { label: t('新建空白项目', 'New blank project'), onclick: newBlank },
+        { label: t('导入项目 JSON…', 'Import project JSON…'), onclick: function () { dom.importInput.click(); } },
+        { label: t('导出项目 JSON', 'Export project JSON'), onclick: exportProjectFile },
+        { label: t('导出 provenance.json', 'Export provenance.json'), onclick: function () { dom.exportProv(); } },
+        { sep: true },
+        { label: t('导出 720p MP4…', 'Export 720p MP4…'), onclick: function () { setActiveTab('export'); } }
+      ]),
+      desktopMenu(t('视图', 'View'), [
+        { label: t('01 项目 / 主题 / 管线', '01 Project / topic / pipeline'), onclick: function () { setActiveTab('basic'); } },
+        { label: t('02 分镜与时间轴', '02 Storyboard & timeline'), onclick: function () { setActiveTab('storyboard'); } },
+        { label: t('03 字幕', '03 Subtitles'), onclick: function () { setActiveTab('subtitles'); } },
+        { label: t('04 素材与通道', '04 Slots & channels'), onclick: function () { setActiveTab('models'); } },
+        { label: t('05 导出', '05 Export'), onclick: function () { setActiveTab('export'); } },
+        { sep: true },
+        { label: t('显示 / 隐藏引擎面板', 'Toggle engine panel'), hint: 'Ctrl/⌘ E', onclick: function () { toggleEnginePanel(); } }
+      ]),
+      desktopMenu(t('引擎', 'Engine'), [
+        { label: t('检测本地引擎', 'Check local engine'), onclick: function () { checkEngine(true); } },
+        { label: t('下载本地 Runner（.py）', 'Download local Runner (.py)'), href: '../assets/studio/deploy/midicn-studio-runner.py', download: 'midicn-studio-runner.py' },
+        { label: t('本地部署指导', 'Local deployment guide'), href: '../deploy/' },
+        { label: t('模型许可', 'Model licences'), href: '../license.html' }
+      ]),
+      desktopMenu(t('站点', 'Site'), [
+        { label: t('主题库', 'Theme library'), href: '../index.html' },
+        { label: t('素材库', 'Asset library'), href: '../library.html' },
+        { label: t('示范管线', 'Pipelines'), href: '../pipelines/' },
+        { label: t('教程', 'Tutorials'), href: '../tutorials.html' }
+      ])
+    );
+    dom.titlebar = h('header', { class: 'wb-titlebar' },
+      h('div', { class: 'wb-brand' },
+        h('span', { class: 'wb-app-icon', 'aria-hidden': 'true', text: 'M' }),
+        h('div', { class: 'wb-brand-text' }, h('b', { text: 'MIDICN Studio' }), h('small', { text: t('桌面工作台 · 本地引擎驱动', 'Desktop workbench · local-engine driven') }))
+      ),
+      menus,
+      h('div', { class: 'wb-title-actions' },
+        dom.engineToggle,
+        h('a', { class: 'wb-title-link', href: '../index.html', text: t('主题库 ↗', 'Themes ↗') })
+      )
+    );
+
+    var win = h('div', { class: 'wb-window' }, dom.titlebar, dom.summary, dom.banners, dom.workspace, statusbar);
+    root.append(win, mediaBox, dom.importInput);
     dom.ctx = dom.canvas.getContext('2d');
     dom.playBtn.addEventListener('click', togglePlay);
     applyActiveTab();
+    renderEnginePanel();
+    updateEnginePill();
+    document.addEventListener('click', function (ev) {
+      if (!ev.target || !ev.target.closest || !ev.target.closest('#wb-root details.wb-menu')) closeDesktopMenus();
+    });
+    document.addEventListener('keydown', function (ev) {
+      var tag = (ev.target && ev.target.tagName) || '';
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (ev.target && ev.target.isContentEditable);
+      if (ev.key === ' ' && !typing && S.project && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        ev.preventDefault(); togglePlay(); return;
+      }
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key).toLowerCase() === 's') {
+        ev.preventDefault(); if (S.project) { saveDraftNow(); setBanner(t('草稿已保存到本机浏览器。', 'Draft saved in this browser.'), 'good'); }
+        return;
+      }
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key).toLowerCase() === 'e') {
+        ev.preventDefault(); toggleEnginePanel(); return;
+      }
+      if (ev.key === 'Escape') {
+        closeDesktopMenus();
+        if (dom.root && dom.root.classList.contains('wb-engine-open') && window.innerWidth <= 1220) toggleEnginePanel(false);
+      }
+    });
     document.addEventListener('midicn:lang', function (ev) {
       var nextLang = ev.detail === 'en' ? 'en' : 'zh';
       if (nextLang === LANG) return;
@@ -654,6 +955,7 @@
     });
     body.appendChild(list);
     dom.storyboard.appendChild(body);
+    renderTimeline();
     renderStepNav();
   }
 
@@ -801,18 +1103,39 @@
       scoreCard.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传本机生成的音频（MP3/WAV/M4A；文件不会离开此浏览器）', 'Upload audio generated on your machine (MP3/WAV/M4A; never leaves this browser)') }), scoreFile));
       if (S.local.audio) scoreCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) + ' · SHA-256 ' + (S.local.audio.meta.sha256 || '').slice(0, 16) + '…' }));
       else scoreCard.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('上次选择的本地音频已失效（刷新后需重新选择：', 'The previously chosen local audio is no longer available (choose it again: ') + p.score.local_name + '）。' : t('尚未选择本机音频；导出前必须选择。', 'No local audio chosen yet; required before export.') }));
+    } else if (scoreChannel === 'local-engine') {
+      var engOnline = S.engine.status === 'online';
+      var engReady = engOnline && S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok;
+      scoreCard.appendChild(h('div', { class: 'wb-eng-callout' },
+        h('div', { class: 'wb-inline' },
+          h('i', { class: 'wb-dot ' + (engReady ? 'good' : S.engine.status === 'checking' ? 'checking' : 'bad') }),
+          h('b', { text: engineStatusLabel() }),
+          h('span', { class: 'wb-tiny', text: engineBase() + (engineGpuLabel() ? ' · ' + engineGpuLabel() : '') })
+        ),
+        h('p', { class: 'wb-tiny', text: t('在右侧“引擎与生成”面板选择本地模型并点击生成，结果会自动下载到浏览器并填入本槽位（附 SHA-256 与生成记录）。也可以手动上传本地引擎已导出的音频。', 'Pick a local model in the right-hand Engine & Generate panel and click Generate; the result is fetched into the browser and applied to this slot with SHA-256 and provenance. You can also upload audio exported from your local engine.') }),
+        h('div', { class: 'wb-inline' },
+          h('button', { class: 'wb-btn sm primary', type: 'button', text: t('打开引擎与生成面板', 'Open Engine & Generate'), onclick: function () { openEnginePanel(true); } }),
+          h('button', { class: 'wb-btn sm', type: 'button', disabled: S.engine.status === 'checking', text: S.engine.status === 'checking' ? t('检测中…', 'Checking…') : t('重新检测', 'Re-check'), onclick: function () { checkEngine(true); } }),
+          h('a', { class: 'wb-btn sm', href: '../deploy/', text: t('安装 Runner ↗', 'Install Runner ↗') })
+        )
+      ));
+      if (S.local.audio) scoreCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) + ' · SHA-256 ' + (S.local.audio.meta.sha256 || '').slice(0, 16) + '…' }));
+      else scoreCard.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('上次生成的本地音频已失效（刷新后可在引擎面板“最近生成”里重新填入：', 'The previously generated audio is no longer in memory (re-apply it from Recent generations or re-generate: ') + p.score.local_name + '）。' : t('尚未生成或选择本地音频；导出前必须填入。', 'No local audio yet; required before export.') }));
+      var uploadGenLocal = h('input', { type: 'file', accept: 'audio/*', onchange: function () { if (this.files && this.files[0]) attachLocalScore(this.files[0], 'local-engine'); this.value = ''; } });
+      scoreCard.appendChild(h('details', { class: 'wb-eng-details' }, h('summary', { text: t('高级 / 手动上传本地音频', 'Advanced / upload local audio') }),
+        h('div', { class: 'wb-field' }, h('label', { text: t('上传本地引擎生成/导出的音频（可选；手动回填）', 'Upload audio generated/exported by your engine (optional manual fallback)') }), uploadGenLocal)
+      ));
     } else {
-      // byok or local-engine: per-channel endpoint/model, connection test + upload generated result
+      // byok: per-channel endpoint/model, connection test + upload generated result
       var cfg = p._cfg || (p._cfg = {});
-      var cfgKey = scoreChannel === 'byok' ? 'byok' : 'local';
-      var baseDefault = scoreChannel === 'byok' ? 'https://api.example.com/v1' : 'http://127.0.0.1:7790';
-      var phBase = cfg[cfgKey + '_base'] || (cfg.score_base && scoreChannel === 'byok' ? cfg.score_base : '') || baseDefault;
-      var phModel = cfg[cfgKey + '_model'] || cfg.score_model || '';
+      var cfgKey = 'byok';
+      var baseDefault = 'https://api.example.com/v1';
+      var phBase = cfg[cfgKey + '_base'] || (cfg.score_base || '') || baseDefault;
       var baseInput = h('input', { type: 'text', value: phBase, placeholder: baseDefault, onchange: function () { cfg[cfgKey + '_base'] = this.value.trim().replace(/\/+$/, ''); persistCfg(p); } });
-      var modelInput = h('input', { type: 'text', value: cfg[cfgKey + '_model'] || cfg.score_model || '', placeholder: t('模型名（服务商或本地引擎里的模型标识）', 'Model id at your provider or local engine'), onchange: function () { cfg[cfgKey + '_model'] = this.value.trim(); if (p.score && (p.score.source === 'byok' || p.score.source === 'local-engine') && !S.local.audio) p.score.model_name = cfg[cfgKey + '_model'] || t('第三方 API 模型', 'Third-party API model'); persistCfg(p); } });
-      var keyInput = h('input', { type: 'password', value: S.apiKeys['score-api'] || '', placeholder: scoreChannel === 'byok' ? 'API Key' : t('可选 Token', 'Optional token'), autocomplete: 'off', onchange: function () { S.apiKeys['score-api'] = this.value; try { sessionStorage.setItem(SESSION_PREFIX + 'score-api', this.value); } catch (e) {} } });
+      var modelInput = h('input', { type: 'text', value: cfg[cfgKey + '_model'] || cfg.score_model || '', placeholder: t('模型名（服务商里的模型标识）', 'Model id at your provider'), onchange: function () { cfg[cfgKey + '_model'] = this.value.trim(); if (p.score && p.score.source === 'byok' && !S.local.audio) p.score.model_name = cfg[cfgKey + '_model'] || t('第三方 API 模型', 'Third-party API model'); persistCfg(p); } });
+      var keyInput = h('input', { type: 'password', value: S.apiKeys['score-api'] || '', placeholder: 'API Key', autocomplete: 'off', onchange: function () { S.apiKeys['score-api'] = this.value; try { sessionStorage.setItem(SESSION_PREFIX + 'score-api', this.value); } catch (e) {} } });
       scoreCard.appendChild(h('div', { class: 'wb-grid3' },
-        h('div', { class: 'wb-field' }, h('label', { text: scoreChannel === 'byok' ? 'Base URL' : t('端点（默认 Runner；也可填 ComfyUI 8188 等）', 'Endpoint (Runner default; or ComfyUI 8188 etc.)') }), baseInput),
+        h('div', { class: 'wb-field' }, h('label', { text: 'Base URL' }), baseInput),
         h('div', { class: 'wb-field' }, h('label', { text: t('模型名', 'Model') }), modelInput),
         h('div', { class: 'wb-field' }, h('label', { text: 'API Key / Token' }), keyInput)
       ));
@@ -820,7 +1143,7 @@
       if ((S.apiStatus['score'] || {}).kind) statusEl.classList.add(S.apiStatus['score'].kind);
       scoreCard.appendChild(h('div', { class: 'wb-inline' },
         h('button', { class: 'wb-btn sm', type: 'button', text: t('测试连接', 'Test connection'), onclick: function () { testConnection('score', scoreChannel, baseInput.value.trim(), S.apiKeys['score-api'] || '', statusEl); } }),
-        h('span', { class: 'wb-tiny', text: scoreChannel === 'byok' ? t('浏览器直连需服务商允许 CORS；本站不代收费用、不转售。生成结果请用下方上传。', 'Direct browser calls need CORS from the provider; we do not bill or resell. Upload the generated file below.') : t('在线站不直接推理；Runner 接入属 Phase 4，详见本地部署页。可在引擎生成后上传音频。', 'The site never runs inference; Runner access is Phase 4 (see Deploy). Generate in your engine, then upload audio.') })
+        h('span', { class: 'wb-tiny', text: t('浏览器直连需服务商允许 CORS；本站不代收费用、不转售。生成结果请用下方上传。', 'Direct browser calls need CORS from the provider; we do not bill or resell. Upload the generated file below.') })
       ));
       scoreCard.appendChild(statusEl);
       var uploadGen = h('input', { type: 'file', accept: 'audio/*', onchange: function () { if (this.files && this.files[0]) attachLocalScore(this.files[0], scoreChannel); this.value = ''; } });
@@ -832,11 +1155,11 @@
 
     // ── visual slot
     var visCard = h('div', { class: 'wb-row' });
-    var vk = p.visual ? p.visual.kind : 'template';
-    var vchannel = vk === 'video' && p.visual.src && !String(p.visual.src).startsWith('blob:') ? 'video-site' : vk === 'image' ? 'image-upload' : vk === 'video' ? 'video-upload' : 'template';
+    var vchannel = visualChannelOf(p);
     visCard.appendChild(h('div', { class: 'wb-row-head' }, h('span', { text: t('画面槽位（本次导出）', 'Visual slot (this export)') }), h('span', { class: 'wb-pill accent', text: visualLabel(p.visual) })));
     visCard.appendChild(channelTabs(vchannel, setVisualChannel, [
       { id: 'video-site', label: t('站点 MV 预告', 'Site MV teaser') },
+      { id: 'video-generate', label: t('本地生成视频', 'Generate locally') },
       { id: 'video-upload', label: t('上传视频', 'Upload video') },
       { id: 'image-upload', label: t('上传图片', 'Upload image') },
       { id: 'template', label: t('模板背景', 'Template background') }
@@ -848,6 +1171,22 @@
       if (p.visual && p.visual.src) mvSel.value = ((S.data.mvs.mvs.find(function (m) { return m.preview === p.visual.src; }) || {}).theme_id) || '';
       visCard.appendChild(mvSel);
       visCard.appendChild(h('div', { class: 'wb-tiny', text: t('MV 预告为 15 秒静音循环画面（原 MV 声音不使用，配乐由配乐槽位提供）；48 秒项目会自动循环。', 'The teaser is a 15 s muted loop (its audio is not used; score comes from the score slot). Longer projects loop it.') }));
+    } else if (vchannel === 'video-generate') {
+      var vgReady = S.engine.status === 'online' && S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok;
+      visCard.appendChild(h('div', { class: 'wb-eng-callout' },
+        h('div', { class: 'wb-inline' },
+          h('i', { class: 'wb-dot ' + (vgReady ? 'good' : S.engine.status === 'checking' ? 'checking' : 'bad') }),
+          h('b', { text: engineStatusLabel() }),
+          h('span', { class: 'wb-tiny', text: engineGpuLabel() || t('Z-Image Turbo → LTX-2.5 22B Distilled', 'Z-Image Turbo → LTX-2.5 22B Distilled') })
+        ),
+        h('p', { class: 'wb-tiny', text: t('在右侧“引擎与生成 → 视频镜头”生成 2–6 秒镜头（Z-Image Turbo 关键帧 + LTX-2.5 22B Distilled NVFP4），完成后自动填入本槽位并参与 720p 导出。', 'Generate a 2–6 s shot in Engine & Generate → Video (Z-Image Turbo keyframe + LTX-2.5 22B Distilled NVFP4); it is fetched and applied here for the 720p export.') }),
+        h('div', { class: 'wb-inline' },
+          h('button', { class: 'wb-btn sm primary', type: 'button', text: t('打开引擎与生成面板', 'Open Engine & Generate'), onclick: function () { openEnginePanel(true); S.engine.kind = 'video'; var list = engineModelsOf('video'); if (list.length) S.engine.model = list[0].slug; saveEnginePrefs(); renderEnginePanel(); } }),
+          h('button', { class: 'wb-btn sm', type: 'button', text: t('重新检测', 'Re-check'), onclick: function () { checkEngine(true); } })
+        )
+      ));
+      if (S.local.visual && S.local.visual.meta.kind === 'video') visCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) + ' · ' + (p.visual && p.visual.model_name ? p.visual.model_name : '') }));
+      else visCard.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('上次生成的本地视频已失效（刷新后可在引擎面板“最近生成”里重新填入：', 'The previously generated video is no longer in memory (re-apply from Recent generations or re-generate: ') + p.visual.local_name + '）。' : t('尚未生成视频；可切换“上传视频”或“站点 MV 预告”作为替代。', 'No generated video yet; switch to Upload video or Site MV teaser as a fallback.') }));
     } else if (vchannel === 'video-upload') {
       visCard.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传本地视频（MP4/WebM，文件不离开此浏览器）', 'Upload a local video (MP4/WebM; stays in this browser)') }), h('input', { type: 'file', accept: 'video/*', onchange: function () { if (this.files && this.files[0]) attachLocalVisual(this.files[0], 'video'); this.value = ''; } })));
       if (S.local.visual && S.local.visual.meta.kind === 'video') visCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) }));
@@ -886,6 +1225,7 @@
   }
   function visualChannelOf(p) {
     var v = p && p.visual ? p.visual : { kind: 'template' };
+    if (v.origin === 'local-engine') return 'video-generate';
     if (v.kind === 'video' && v.src && !String(v.src).startsWith('blob:')) return 'video-site';
     if (v.kind === 'image') return 'image-upload';
     if (v.kind === 'video') return 'video-upload';
@@ -950,6 +1290,7 @@
     }
     afterScoreChange();
     if (channel === 'asset') clearBanner();
+    else if (channel === 'local-engine') setBanner(t('已切换到“本地引擎”通道：在右侧“引擎与生成”面板生成配乐，会自动填入本槽位；也可切到“本地上传”手动选文件。', 'Switched to Local engine: generate in the Engine & Generate panel to auto-fill this slot, or use Local upload instead.'), '', null);
     else setBanner(t('已切换到“', 'Switched to “') + channelLabel(channel === 'upload' ? 'local-upload' : channel) + t('”通道；切换通道会清空上一通道的音频，请重新上传本通道生成的文件。', '”; switching channels clears the previous upload — upload the file produced by this channel.'), '', null);
   }
   function setScoreFromAsset(asset) {
@@ -996,6 +1337,13 @@
       p.visual = m ? { kind: 'video', src: m.preview, muted: true, loop: true, fit: 'cover', local_name: null, sha256: null } : { kind: 'template', src: null, muted: true, loop: false, fit: 'cover', local_name: null, sha256: null };
     } else if (channel === 'video-upload' || channel === 'image-upload') {
       p.visual = { kind: channel === 'video-upload' ? 'video' : 'image', src: null, muted: true, loop: true, fit: 'cover', local_name: null, sha256: null };
+    } else if (channel === 'video-generate') {
+      p.visual = { kind: 'video', src: null, muted: true, loop: true, fit: 'cover', local_name: null, sha256: null, origin: 'local-engine' };
+      S.engine.kind = 'video';
+      var vModels = engineModelsOf('video');
+      if (vModels.length) S.engine.model = vModels[0].slug;
+      saveEnginePrefs(); renderEnginePanel();
+      openEnginePanel(true);
     }
     afterVisualChange();
   }
@@ -1005,6 +1353,7 @@
     var v = p.visual || { kind: 'template' };
     var name = t('模板背景', 'Template background');
     if (v.kind === 'image') name = v.local_name ? t('本地上传图片：', 'Local image: ') + v.local_name : t('本地上传图片', 'Local image');
+    else if (v.origin === 'local-engine') name = v.local_name ? t('本地生成视频：', 'Generated video: ') + v.local_name : t('本地生成视频（等待生成）', 'Generated video (awaiting generation)');
     else if (v.kind === 'video') {
       if (v.src) {
         var mv = ((S.data.mvs && S.data.mvs.mvs) || []).find(function (m) { return m.preview === v.src; });
@@ -1055,7 +1404,7 @@
         clearTimeout(timer);
         if (r.ok || r.status < 500) {
           statusEl.className = 'wb-status-text good';
-          statusEl.textContent = t('连接成功（HTTP ' + r.status + '）：', 'Connected (HTTP ' + r.status + '): ') + targets[i] + (channel === 'byok' ? t('。浏览器直连可用；生成结果请上传音频。', '. Browser access works; upload the generated audio.') : t('。引擎在线；工作台不会自动调用推理，生成后请上传产物。', '. Engine is reachable; the workbench does not call inference, upload the output after generating.'));
+          statusEl.textContent = t('连接成功（HTTP ' + r.status + '）：', 'Connected (HTTP ' + r.status + '): ') + targets[i] + (channel === 'byok' ? t('。浏览器直连可用；生成结果请上传音频。', '. Browser access works; upload the generated audio.') : t('。引擎在线；可在右侧“引擎与生成”面板直接提交生成任务。', '. Engine is reachable; submit generation jobs from the Engine & Generate panel.'));
           S.apiStatus[slotId] = { kind: 'good', text: statusEl.textContent }; return;
         }
         err = 'HTTP ' + r.status;
@@ -1064,6 +1413,455 @@
     statusEl.className = 'wb-status-text bad';
     statusEl.textContent = t('连接失败：', 'Connection failed: ') + err + t('。常见原因：本地服务未启动、HTTPS 页面访问 http://127.0.0.1 被浏览器当作混合内容拦截、或服务端未允许 CORS。可在 /deploy/ 查看本地部署与端口说明。', '. Common causes: local service not running, HTTPS page blocked from http://127.0.0.1 as mixed content, or CORS not allowed. See /deploy/ for local setup and ports.');
     S.apiStatus[slotId] = { kind: 'bad', text: statusEl.textContent };
+  }
+
+  // ─────────────────────────── local engine & direct generation ───────────────────────────
+  function updateEnginePill() {
+    var cls = S.engine.status === 'online' ? 'good' : S.engine.status === 'checking' ? 'checking' : S.engine.status === 'offline' ? 'bad' : '';
+    if (dom.enginePill) {
+      clear(dom.enginePill);
+      dom.enginePill.appendChild(h('i', { class: 'wb-dot ' + cls }));
+      dom.enginePill.appendChild(h('span', { text: engineStatusLabel() }));
+    }
+    var dot = document.getElementById('wb-title-engine-dot');
+    if (dot) dot.className = 'wb-dot ' + cls;
+    if (dom.engineToggle) dom.engineToggle.setAttribute('aria-expanded', S.engine.panelOpen ? 'true' : 'false');
+  }
+  function updateStatusJob() {
+    if (!dom.statusJob) return;
+    var job = S.engine.job;
+    if (!job) { dom.statusJob.hidden = true; dom.statusJob.textContent = ''; return; }
+    dom.statusJob.hidden = false;
+    if (job.status === 'done') dom.statusJob.textContent = t('最近生成：', 'Last job: ') + (job.model_name || job.model) + ' · ' + t('完成', 'done');
+    else if (job.status === 'error') dom.statusJob.textContent = t('生成失败：', 'Job failed: ') + (job.model_name || job.model);
+    else dom.statusJob.textContent = t('生成中：', 'Generating: ') + (job.model_name || job.model) + ' · ' + (job.message || engineStatusLabel());
+  }
+  async function checkEngine(manual) {
+    if (S.engine.status === 'checking') return;
+    S.engine.url = engineBase();
+    S.engine.status = 'checking'; S.engine.error = '';
+    updateEnginePill(); renderEnginePanel();
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 5000);
+    try {
+      var r = await fetch(engineBase() + '/health?refresh=1', { method: 'GET', cache: 'no-store', signal: controller.signal, mode: 'cors' });
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var data = await r.json();
+      if (!data || data.service !== 'midicn-studio-runner') throw new Error(t('端点不是 MIDICN Studio Runner', 'Endpoint is not MIDICN Studio Runner'));
+      S.engine.status = 'online'; S.engine.info = data; S.engine.error = '';
+      var models = engineModelsOf(S.engine.kind);
+      if (models.length && !models.some(function (m) { return m.slug === S.engine.model; })) S.engine.model = models[0].slug;
+    } catch (err) {
+      clearTimeout(timer);
+      S.engine.status = 'offline'; S.engine.info = null;
+      S.engine.error = (err && err.name === 'AbortError') ? t('连接超时（5 秒）', 'Timed out after 5 s') : ((err && err.message) || String(err));
+    }
+    updateEnginePill(); renderEnginePanel(); updateStatusJob();
+    if (manual) {
+      if (S.engine.status === 'online') {
+        var comfy = (S.engine.info && S.engine.info.comfyui) || {};
+        if (comfy.ok) setBanner(t('本地引擎已连接：ComfyUI 在线', 'Local engine connected: ComfyUI online') + (engineGpuLabel() ? ' · ' + engineGpuLabel() : '') + t('，可直接在右侧生成配乐或视频。', '; generate music or video from the right panel.'), 'good');
+        else setBanner(t('Runner 已连接，但 ComfyUI 尚未就绪：', 'Runner is connected, but ComfyUI is not ready: ') + (comfy.error || t('请先启动 ComfyUI', 'start ComfyUI first')), 'warn');
+      } else {
+        setBanner(t('尚未发现本地 Runner（', 'Local Runner not found (') + engineBase() + t('）。请先下载并运行 midicn-studio-runner.py，详见右侧说明或部署指导。', '). Download and run midicn-studio-runner.py first — see the panel or deploy guide.'), 'warn');
+      }
+    }
+    if (S.ui.tab === 'models' && S.project) renderModelSlots();
+  }
+  function fillEnginePromptFromProject() {
+    var p = S.project; if (!p) return;
+    var e = S.engine;
+    var title = themeTitleOf(p.theme) || p.name || t('未命名主题', 'Untitled topic');
+    var scenes = (p.shots || []).map(function (s) { return s.scene || ''; }).filter(Boolean).slice(0, 4).join('；');
+    if (e.kind === 'music') {
+      var bits = [t('主题：', 'Topic: ') + title + '。'];
+      if (p.theme && p.theme.category_name) bits.push(t('类型：', 'Genre: ') + p.theme.category_name + '。');
+      if (p.theme && p.theme.bpm) bits.push('BPM ' + p.theme.bpm + '。');
+      if (scenes) bits.push(t('画面与情绪：', 'Scenes & mood: ') + scenes + '。');
+      bits.push(t('要求：结构完整、有记忆点、可直接作为 MV 配乐；风格与情绪贴合主题，人声清晰，混音干净。', 'Requirements: complete structure, memorable hook, ready as an MV score; match the topic mood, clear vocals, clean mix.'));
+      e.prompt = bits.join('');
+      var lines = (p.subtitles || []).filter(function (s) { return s && s.text && s.role !== 'title'; }).map(function (s) { return String(s.text).trim(); }).filter(Boolean);
+      if (lines.length) e.lyrics = lines.join('\n');
+      else if (!e.lyrics.trim()) e.lyrics = '[Verse 1]\n' + title + '\n\n[Chorus]\n' + title;
+    } else {
+      e.prompt = t('电影感镜头：', 'Cinematic shot: ') + title + '。' + (scenes ? scenes + '。' : '') + t('自然光影，克制的镜头运动，主体清晰，细节丰富，无文字、无字幕、无水印。', 'Natural lighting, restrained camera motion, clear subject, rich detail, no text, no subtitles, no watermark.');
+    }
+    saveEnginePrefs(); renderEnginePanel();
+  }
+  function engineJobStatusText(job) {
+    if (job.status === 'queued') return t('排队中', 'Queued');
+    if (job.status === 'running') return t('生成中', 'Running');
+    if (job.status === 'done') return t('已完成', 'Done');
+    if (job.status === 'error') return t('失败', 'Failed');
+    return job.status || '—';
+  }
+  function engineJobCard(job) {
+    if (!job) return h('div', { class: 'wb-eng-empty', text: t('还没有生成任务。连接本地引擎后，填写描述并点击生成。', 'No generation yet. Connect a local engine, describe what you want and generate.') });
+    var pillCls = job.status === 'done' ? 'good' : job.status === 'error' ? 'bad' : 'accent';
+    var card = h('div', { class: 'wb-job wb-job-' + (job.status || 'queued'), dataset: { engJob: '1' } });
+    card.appendChild(h('div', { class: 'wb-job-head' },
+      h('span', { class: 'wb-job-kind', text: job.kind === 'video' ? t('视频', 'VIDEO') : t('配乐', 'MUSIC') }),
+      h('b', { class: 'wb-job-model', text: job.model_name || job.model || '' }),
+      h('span', { class: 'wb-pill ' + pillCls, text: engineJobStatusText(job) })
+    ));
+    card.appendChild(h('div', { class: 'wb-job-msg', text: job.message || job.stage || '' }));
+    card.appendChild(h('div', { class: 'wb-progress' }, h('i', { style: 'width:' + (job.status === 'done' ? 100 : job.status === 'error' ? 100 : Math.max(6, Math.round((Number(job.progress) || 0.05) * 100))) + '%' })));
+    if (job.error) card.appendChild(h('div', { class: 'wb-job-error', text: String(job.error) }));
+    if (job.status === 'done' && job.outputs && job.outputs.length) {
+      var mediaHost = h('div', { class: 'wb-job-outputs' });
+      job.outputs.forEach(function (out) {
+        var src = engineUrl(out.url);
+        if (out.kind === 'audio') {
+          mediaHost.appendChild(h('audio', { controls: true, preload: 'metadata', src: src, style: 'width:100%' }));
+        } else if (out.kind === 'video') {
+          mediaHost.appendChild(h('video', { controls: true, preload: 'metadata', src: src, playsinline: true, style: 'width:100%;border-radius:8px;background:#000' }));
+        } else if (out.kind === 'image') {
+          mediaHost.appendChild(h('img', { src: src, alt: t('关键帧', 'Keyframe'), style: 'width:100%;border-radius:8px;display:block' }));
+        }
+        mediaHost.appendChild(h('div', { class: 'wb-job-file' },
+          h('a', { href: src, download: out.filename, class: 'wb-btn sm', text: t('下载 ', 'Download ') + out.filename }),
+          h('span', { class: 'wb-tiny wb-break', text: (out.kind === 'image' ? 'PNG' : out.kind === 'video' ? 'MP4' : 'Audio') + ' · ' + fmtBytes(out.bytes) + ' · SHA-256 ' + String(out.sha256 || '').slice(0, 12) + '…' })
+        ));
+      });
+      card.appendChild(mediaHost);
+      if (job.id && S.engine.appliedJobId !== job.id) {
+        card.appendChild(h('button', { class: 'wb-btn sm primary', type: 'button', text: job.kind === 'video' ? t('填入画面槽位', 'Use as visual') : t('填入配乐槽位', 'Use as score'), onclick: function () { applyFinishedJob(job, false); } }));
+      } else if (job.id) {
+        card.appendChild(h('div', { class: 'wb-tiny good-text', text: '✓ ' + t('已填入当前工程', 'Applied to this project') }));
+      }
+    }
+    return card;
+  }
+  function updateEngineJobUI() {
+    if (dom.engJobHost) {
+      clear(dom.engJobHost);
+      dom.engJobHost.appendChild(engineJobCard(S.engine.job));
+    }
+    var btn = document.getElementById('wb-eng-generate');
+    if (btn) {
+      btn.disabled = S.engine.busy || S.engine.status !== 'online';
+      btn.textContent = S.engine.busy ? t('生成中…', 'Generating…') : (S.engine.kind === 'video' ? t('生成视频并填入画面', 'Generate video → visual') : t('生成配乐并填入工程', 'Generate score → project'));
+    }
+    updateStatusJob();
+  }
+  function renderEnginePanel() {
+    if (!dom.enginePanel) return;
+    var e = S.engine;
+    clear(dom.enginePanel);
+    var online = e.status === 'online';
+    var checking = e.status === 'checking';
+    var head = h('div', { class: 'wb-engine-head' },
+      h('div', { class: 'wb-engine-title' }, h('span', { class: 'wb-panel-kicker', text: 'LOCAL ENGINE' }), h('h2', {}, t('引擎与生成', 'Engine & Generate'))),
+      h('div', { class: 'wb-engine-head-actions' },
+        h('span', { class: 'wb-pill ' + (online ? 'good' : checking ? '' : 'warn'), text: engineStatusLabel() }),
+        h('button', { class: 'wb-engine-close', type: 'button', title: t('收起面板', 'Close panel'), 'aria-label': t('收起引擎面板', 'Close engine panel'), text: '×', onclick: function () { toggleEnginePanel(false); } })
+      )
+    );
+    dom.enginePanel.appendChild(head);
+
+    var urlInput = h('input', { type: 'text', id: 'wb-engine-url', value: e.url, placeholder: 'http://127.0.0.1:7790', spellcheck: false, onchange: function () { S.engine.url = this.value.trim().replace(/\/+$/, '') || 'http://127.0.0.1:7790'; this.value = S.engine.url; saveEnginePrefs(); if (S.engine.status === 'online') { S.engine.status = 'idle'; updateEnginePill(); } } });
+    var connBox = h('div', { class: 'wb-eng-connect' }, urlInput,
+      h('button', { class: 'wb-btn sm' + (online ? '' : ' primary'), type: 'button', disabled: checking, text: checking ? t('检测中…', 'Checking…') : t('检测引擎', 'Check engine'), onclick: function () { checkEngine(true); } }));
+
+    if (online) {
+      var info = e.info || {};
+      var comfy = info.comfyui || {};
+      dom.enginePanel.appendChild(h('div', { class: 'wb-eng-online' },
+        h('div', { class: 'wb-eng-online-row' },
+          h('i', { class: 'wb-dot ' + (comfy.ok ? 'good' : 'bad') }),
+          h('b', { text: comfy.ok ? t('ComfyUI 在线', 'ComfyUI online') : t('ComfyUI 未连接', 'ComfyUI offline') }),
+          h('span', { class: 'wb-tiny', text: comfy.version ? 'v' + comfy.version : '' })
+        ),
+        engineGpuLabel() ? h('div', { class: 'wb-eng-gpu', text: 'GPU · ' + engineGpuLabel() }) : null,
+        !comfy.ok ? h('div', { class: 'wb-eng-inline-warn', text: comfy.error || t('请先启动 ComfyUI（默认 http://127.0.0.1:8188）', 'Start ComfyUI first (default http://127.0.0.1:8188)') }) : null,
+        h('details', { class: 'wb-eng-details' }, h('summary', { text: t('连接设置 · Runner ', 'Connection · Runner ') + (info.version || e.info.version || '') }), connBox, h('div', { class: 'wb-tiny', text: t('输出目录：', 'Output folder: ') + (info.out_dir || '—') }))
+      ));
+    } else {
+      var runnerFile = '../assets/studio/deploy/midicn-studio-runner.py';
+      var cmd = 'python midicn-studio-runner.py';
+      dom.enginePanel.appendChild(h('div', { class: 'wb-eng-offline' },
+        h('p', { class: 'wb-tiny', text: checking ? t('正在检测 http://127.0.0.1:7790/health …', 'Checking http://127.0.0.1:7790/health …') : t('工作台本身不跑推理。启动下面这个本地 Runner（自动连接你的 ComfyUI），就能在页面里直接生成并自动填入配乐或视频。', 'The page does not run inference. Start the local Runner below (it connects to your ComfyUI) to generate scores or videos straight from this page.') }),
+        e.error && !checking ? h('div', { class: 'wb-eng-inline-warn', text: t('未连接：', 'Not connected: ') + e.error }) : null,
+        connBox,
+        h('div', { class: 'wb-eng-steps' },
+          h('div', { class: 'wb-eng-step' }, h('b', { text: '1' }), h('span', { text: t('启动 ComfyUI（默认 127.0.0.1:8188）', 'Start ComfyUI (default 127.0.0.1:8188)') })),
+          h('div', { class: 'wb-eng-step' }, h('b', { text: '2' }), h('span', { text: t('下载 Runner 并运行：', 'Download the Runner and run:') + ' ' + cmd })),
+          h('div', { class: 'wb-eng-step' }, h('b', { text: '3' }), h('span', { text: t('回到这里点“检测引擎”，即可生成音乐/视频。', 'Click Check engine here to generate music/video.') }))
+        ),
+        h('div', { class: 'wb-inline' },
+          h('a', { class: 'wb-btn sm primary', href: runnerFile, download: 'midicn-studio-runner.py', text: t('下载 Runner（.py）', 'Download Runner (.py)') }),
+          h('button', { class: 'wb-btn sm', type: 'button', id: 'wb-eng-copy-cmd', text: e.copied === 'cmd' ? t('已复制 ✓', 'Copied ✓') : t('复制启动命令', 'Copy command'), onclick: function () { copyText(cmd, function () { S.engine.copied = 'cmd'; renderEnginePanel(); setTimeout(function () { S.engine.copied = ''; }, 1600); }); } }),
+          h('a', { class: 'wb-btn sm', href: '../deploy/', text: t('本地部署指导 ↗', 'Deploy guide ↗') })
+        ),
+        h('p', { class: 'wb-tiny', text: t('Runner 只监听本机 127.0.0.1:7790，只与你的 ComfyUI 通信；生成文件保存在你的电脑上，不上传到本站。', 'Runner binds 127.0.0.1:7790 only and talks only to your ComfyUI; generated files stay on your computer.') })
+      ));
+    }
+
+    // kind tabs
+    var kindTabs = h('div', { class: 'wb-eng-tabs', role: 'tablist', 'aria-label': t('生成类型', 'Generation type') });
+    [{ id: 'music', label: t('配乐生成', 'Music') }, { id: 'video', label: t('视频镜头', 'Video') }].forEach(function (k) {
+      kindTabs.appendChild(h('button', { class: 'wb-tab' + (e.kind === k.id ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': e.kind === k.id ? 'true' : 'false', text: k.label, onclick: function () {
+        if (S.engine.kind === k.id) return;
+        S.engine.kind = k.id;
+        var list = engineModelsOf(k.id);
+        if (list.length && !list.some(function (m) { return m.slug === S.engine.model; })) S.engine.model = list[0].slug;
+        saveEnginePrefs(); renderEnginePanel();
+      } }));
+    });
+    dom.enginePanel.appendChild(kindTabs);
+
+    var models = engineModelsOf(e.kind);
+    if (models.length && !models.some(function (m) { return m.slug === e.model; })) { e.model = models[0].slug; saveEnginePrefs(); }
+    var model = engineModelBySlug(e.model) || models[0] || null;
+    var form = h('div', { class: 'wb-eng-form' });
+
+    var modelSel = h('select', { id: 'wb-eng-model', 'aria-label': t('模型', 'Model'), onchange: function () { S.engine.model = this.value; saveEnginePrefs(); renderEnginePanel(); } });
+    models.forEach(function (m) { modelSel.appendChild(h('option', { value: m.slug, text: m.name, selected: m.slug === e.model })); });
+    form.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('本地模型（ComfyUI）', 'Local model (ComfyUI)') }), modelSel));
+
+    var fillBtn = h('button', { class: 'wb-btn sm', type: 'button', text: t('带入当前工程信息', 'Use current project'), title: t('用当前主题、画面与字幕预填描述', 'Prefill from current topic, scenes and subtitles'), onclick: fillEnginePromptFromProject });
+    if (e.kind === 'music') {
+      var promptArea = h('textarea', { id: 'wb-eng-prompt', rows: 3, placeholder: t('例如：夏夜校园的华语流行情歌，明亮木吉他与轻盈电子鼓，甜美女声，结构完整…', 'e.g. Sweet Mandarin pop love song with bright acoustic guitar and light electronic drums…') });
+      promptArea.value = e.prompt || '';
+      promptArea.addEventListener('input', function () { S.engine.prompt = this.value; });
+      promptArea.addEventListener('change', saveEnginePrefs);
+      form.appendChild(h('div', { class: 'wb-field' }, h('div', { class: 'wb-field-head' }, h('label', { text: t('风格与画面描述', 'Style & scene prompt') }), fillBtn), promptArea));
+
+      var supportsLyrics = model ? model.supports_lyrics !== false : true;
+      var lyricsArea = h('textarea', { id: 'wb-eng-lyrics', rows: 5, disabled: !supportsLyrics, placeholder: supportsLyrics ? t('[Verse 1]\n……\n\n[Chorus]\n……', '[Verse 1]\n…\n\n[Chorus]\n…') : t('该模型仅器乐，不接受歌词。', 'Instrumental-only model; lyrics are ignored.') });
+      lyricsArea.value = e.lyrics || '';
+      lyricsArea.addEventListener('input', function () { S.engine.lyrics = this.value; });
+      lyricsArea.addEventListener('change', saveEnginePrefs);
+      form.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('歌词（可留空；Stable Audio 3 Medium Base 仅器乐）', 'Lyrics (optional; Stable Audio 3 Medium Base is instrumental-only)') }), lyricsArea));
+
+      var durInput = h('input', { type: 'number', min: (model && model.duration_min) || 10, max: (model && model.duration_max) || 240, step: 1, value: e.duration, onchange: function () { S.engine.duration = Math.max(10, Math.min(240, Number(this.value) || 48)); this.value = S.engine.duration; saveEnginePrefs(); } });
+      var bpmInput = h('input', { type: 'number', min: 30, max: 260, step: 1, value: e.bpm, onchange: function () { S.engine.bpm = Math.max(30, Math.min(260, Number(this.value) || 96)); this.value = S.engine.bpm; saveEnginePrefs(); } });
+      var seedInput = h('input', { type: 'text', id: 'wb-eng-seed', value: e.seed, placeholder: t('留空随机', 'blank = random'), onchange: function () { S.engine.seed = this.value.trim(); saveEnginePrefs(); } });
+      form.appendChild(h('div', { class: 'wb-grid3' },
+        h('div', { class: 'wb-field' }, h('label', { text: t('时长（秒）', 'Duration (s)') }), durInput),
+        h('div', { class: 'wb-field' }, h('label', { text: 'BPM' }), bpmInput),
+        h('div', { class: 'wb-field' }, h('label', { text: t('种子', 'Seed') }), seedInput)
+      ));
+    } else {
+      var vPrompt = h('textarea', { id: 'wb-eng-prompt', rows: 4, placeholder: t('描述一个镜头：主体、场景、光线、镜头运动、氛围…', 'Describe one shot: subject, setting, light, camera motion, mood…') });
+      vPrompt.value = e.prompt || '';
+      vPrompt.addEventListener('input', function () { S.engine.prompt = this.value; });
+      vPrompt.addEventListener('change', saveEnginePrefs);
+      form.appendChild(h('div', { class: 'wb-field' }, h('div', { class: 'wb-field-head' }, h('label', { text: t('镜头描述（自动先生成关键帧）', 'Shot prompt (keyframe first)') }), fillBtn), vPrompt));
+      var sizeSel = h('select', { id: 'wb-eng-size', onchange: function () { S.engine.size = this.value; saveEnginePrefs(); } },
+        h('option', { value: '1280x704', text: t('横屏 16:9 · 1280×704', 'Landscape 16:9 · 1280×704'), selected: e.size !== '704x1280' }),
+        h('option', { value: '704x1280', text: t('竖屏 9:16 · 704×1280', 'Portrait 9:16 · 704×1280'), selected: e.size === '704x1280' })
+      );
+      var vDurSel = h('select', { id: 'wb-eng-vdur', onchange: function () { S.engine.videoDuration = Number(this.value) || 4; saveEnginePrefs(); } });
+      [2, 3, 4, 5, 6].forEach(function (d) { vDurSel.appendChild(h('option', { value: d, text: d + t(' 秒', ' s'), selected: Number(e.videoDuration) === d })); });
+      var vSeed = h('input', { type: 'text', id: 'wb-eng-seed', value: e.seed, placeholder: t('留空随机', 'blank = random'), onchange: function () { S.engine.seed = this.value.trim(); saveEnginePrefs(); } });
+      form.appendChild(h('div', { class: 'wb-grid3' },
+        h('div', { class: 'wb-field' }, h('label', { text: t('画幅', 'Aspect') }), sizeSel),
+        h('div', { class: 'wb-field' }, h('label', { text: t('时长', 'Duration') }), vDurSel),
+        h('div', { class: 'wb-field' }, h('label', { text: t('种子', 'Seed') }), vSeed)
+      ));
+    }
+
+    if (model) form.appendChild(h('div', { class: 'wb-eng-model-note' },
+      h('b', { text: t('许可：', 'Licence: ') + (model.license || t('请核对原文', 'check licence')) }),
+      h('span', { text: model.note || '' })
+    ));
+
+    var canGenerate = online && (S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok) && !S.engine.busy;
+    var genBtn = h('button', { class: 'wb-btn primary wb-eng-generate', id: 'wb-eng-generate', type: 'button', disabled: !canGenerate, text: S.engine.busy ? t('生成中…', 'Generating…') : (e.kind === 'video' ? t('生成视频并填入画面', 'Generate video → visual') : t('生成配乐并填入工程', 'Generate score → project')), onclick: function () { generateFromEngine(S.engine.kind); } });
+    form.appendChild(genBtn);
+    if (online && !(S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok)) {
+      form.appendChild(h('div', { class: 'wb-eng-inline-warn', text: t('ComfyUI 未连接，启动后再点“检测引擎”。', 'ComfyUI is offline; start it and click Check engine.') }));
+    } else if (!online) {
+      form.appendChild(h('div', { class: 'wb-tiny', text: t('连接本地 Runner 后按钮可用；离线时仍可在“素材”页用现成素材、上传或 BYOK。', 'Available after connecting the local Runner; offline, use ready assets, upload or BYOK on the Assets tab.') }));
+    }
+    dom.enginePanel.appendChild(form);
+
+    dom.engJobHost = h('div', { class: 'wb-eng-job-host', id: 'wb-eng-job-host' }, engineJobCard(S.engine.job));
+    dom.enginePanel.appendChild(dom.engJobHost);
+
+    if (S.engine.jobs.length) {
+      var hist = h('div', { class: 'wb-eng-history' }, h('div', { class: 'wb-eng-subhead' }, h('span', { text: t('最近生成', 'Recent generations') }), h('button', { class: 'wb-linkbtn', type: 'button', text: t('清空', 'Clear'), onclick: function () { S.engine.jobs = []; saveJobHistory(); renderEnginePanel(); } })));
+      S.engine.jobs.slice(0, 5).forEach(function (j) {
+        var primary = (j.outputs || []).find(function (o) { return o.kind === (j.kind === 'video' ? 'video' : 'audio'); }) || (j.outputs || [])[0];
+        hist.appendChild(h('div', { class: 'wb-hist-item' },
+          h('div', { class: 'wb-hist-main' }, h('b', { text: (j.kind === 'video' ? '🎬 ' : '♪ ') + (j.model_name || j.model) }), h('span', { class: 'wb-tiny', text: (j.finished_at || j.created_at || '').replace('T', ' ').slice(0, 19) + (primary ? ' · ' + primary.filename : '') })),
+          h('div', { class: 'wb-hist-actions' },
+            primary ? h('a', { class: 'wb-btn sm', href: engineUrl(primary.url), download: primary.filename, text: t('下载', 'Download') }) : null,
+            primary ? h('button', { class: 'wb-btn sm', type: 'button', text: t('填入工程', 'Apply'), onclick: function () { applyFinishedJob(j, false); } }) : null
+          )
+        ));
+      });
+      dom.enginePanel.appendChild(hist);
+    }
+    updateStatusJob();
+  }
+  async function generateFromEngine(kind) {
+    if (S.engine.busy) return;
+    if (S.engine.status !== 'online') { setBanner(t('请先连接本地引擎。', 'Connect the local engine first.'), 'warn'); return; }
+    var e = S.engine;
+    var prompt = String(e.prompt || '').trim();
+    if (!prompt) { setBanner(t('请先填写创作描述；可点击“带入当前工程信息”一键预填。', 'Enter a prompt first — use “Use current project” to prefill.'), 'warn'); return; }
+    saveEnginePrefs();
+    var payload = { kind: kind, model: e.model, prompt: prompt, seed: e.seed || undefined };
+    if (kind === 'music') {
+      payload.lyrics = String(e.lyrics || '');
+      payload.duration_s = Number(e.duration) || 48;
+      payload.bpm = Number(e.bpm) || 96;
+      payload.language = (S.project && S.project.theme && S.project.theme.vocal === false) ? 'zh' : 'zh';
+      payload.keyscale = (S.project && S.project.theme && S.project.theme.keyscale) || 'G major';
+    } else {
+      payload.size = e.size || '1280x704';
+      payload.duration_s = Number(e.videoDuration) || 4;
+    }
+    e.busy = true; e.appliedJobId = ''; e.pollFails = 0;
+    e.job = { status: 'queued', stage: 'submitting', message: t('正在提交到本地 Runner…', 'Submitting to local Runner…'), model_name: (engineModelBySlug(e.model) || {}).name || e.model, model: e.model, kind: kind, outputs: [], progress: 0.02 };
+    renderEnginePanel(); updateStatusJob();
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 20000);
+    try {
+      var r = await fetch(engineBase() + '/v1/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
+      clearTimeout(timer);
+      var data = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error((data && data.error) || ('HTTP ' + r.status));
+      if (!data.job || !data.job.id) throw new Error(t('Runner 没有返回任务编号', 'Runner returned no job id'));
+      S.engine.job = data.job;
+      renderEnginePanel();
+      pollEngineJob(data.job.id);
+    } catch (err) {
+      clearTimeout(timer);
+      var msg = (err && err.name === 'AbortError') ? t('提交超时', 'Submit timed out') : ((err && err.message) || String(err));
+      S.engine.busy = false;
+      S.engine.job = { status: 'error', kind: kind, model: e.model, model_name: (engineModelBySlug(e.model) || {}).name || e.model, message: t('提交任务失败：', 'Failed to submit: ') + msg, error: msg, outputs: [] };
+      renderEnginePanel(); setBanner(t('提交生成任务失败：', 'Generation submit failed: ') + msg, 'bad');
+    }
+  }
+  async function pollEngineJob(id) {
+    clearTimeout(S.engine.pollTimer);
+    var job = null;
+    try {
+      var r = await fetch(engineBase() + '/v1/jobs/' + encodeURIComponent(id), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      job = await r.json();
+      S.engine.pollFails = 0;
+    } catch (err) {
+      S.engine.pollFails = (S.engine.pollFails || 0) + 1;
+      if (S.engine.pollFails >= 16) {
+        S.engine.busy = false;
+        S.engine.job = { id: id, status: 'error', kind: S.engine.job && S.engine.job.kind, model: S.engine.job && S.engine.job.model, model_name: S.engine.job && S.engine.job.model_name, outputs: [], message: t('与本地 Runner 的连接中断：请确认 Runner 仍在运行，再点“检测引擎”。', 'Lost connection to the local Runner — confirm it is still running, then click Check engine.'), error: 'Runner unreachable' };
+        renderEnginePanel();
+        setBanner(t('与本地 Runner 的连接中断，生成任务已停止跟踪。输出文件可能仍保存在 Runner 输出目录，可在恢复连接后从“最近生成”重新填入。', 'Lost connection to the local Runner; stopped tracking the job. Outputs may still exist in the Runner output folder — reconnect and re-apply from Recent generations.'), 'bad');
+        return;
+      }
+      S.engine.pollTimer = setTimeout(function () { pollEngineJob(id); }, 2500);
+      return;
+    }
+    S.engine.job = job;
+    updateEngineJobUI();
+    if (job.status === 'done') {
+      S.engine.busy = false;
+      recordFinishedJob(job);
+      try { await applyFinishedJob(job, true); }
+      catch (err) {
+        S.engine.busy = false;
+        renderEnginePanel();
+        setBanner(t('生成完成，但把文件取回浏览器失败：', 'Generation finished, but fetching the output into the browser failed: ') + ((err && err.message) || String(err)) + t('。可点下方下载或检查 Runner 是否仍在运行。', '. Use Download below or check that the Runner is still running.'), 'bad');
+        return;
+      }
+      renderEnginePanel();
+      return;
+    }
+    if (job.status === 'error') {
+      S.engine.busy = false; recordFinishedJob(job); renderEnginePanel();
+      setBanner(t('本地生成失败：', 'Local generation failed: ') + (job.error || job.message || ''), 'bad');
+      return;
+    }
+    S.engine.pollTimer = setTimeout(function () { pollEngineJob(id); }, 1500);
+  }
+  function recordFinishedJob(job) {
+    if (!job || !job.id) return;
+    S.engine.jobs = [job].concat((S.engine.jobs || []).filter(function (j) { return j.id !== job.id; })).slice(0, 8);
+    saveJobHistory();
+  }
+  function logEngineUsage(p, action, job, out) {
+    if (!p) return;
+    p.usage_log = p.usage_log || [];
+    p.usage_log.push({ at: nowIso(), channel: 'local-engine', action: action, model: job.model_name || job.model || '', note: out.filename + ' · ' + fmtBytes(out.bytes || 0) + ' · job ' + job.id, status: 'ok' });
+    if (p.usage_log.length > 60) p.usage_log = p.usage_log.slice(-60);
+    if (!p.provenance) p.provenance = {};
+    p.provenance.engine_generations = p.provenance.engine_generations || [];
+    p.provenance.engine_generations.push({
+      job_id: job.id, kind: job.kind, model: job.model, model_name: job.model_name,
+      seed: job.params && job.params.seed, sent: job.sent || null, runner_version: job.runner_version || '',
+      outputs: (job.outputs || []).map(function (o) { return { kind: o.kind, filename: o.filename, mime: o.mime, bytes: o.bytes, sha256: o.sha256 }; }),
+      generated_at: job.finished_at || nowIso()
+    });
+    if (p.provenance.engine_generations.length > 20) p.provenance.engine_generations = p.provenance.engine_generations.slice(-20);
+  }
+  async function fetchEngineOutput(out) {
+    var r = await fetch(engineUrl(out.url), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + out.filename);
+    var blob = await r.blob();
+    if (!blob.size) throw new Error(t('输出文件为空', 'empty output file'));
+    return blob;
+  }
+  async function applyFinishedJob(job, auto) {
+    var p = S.project;
+    if (!p) return;
+    if (!job || job.status !== 'done' || !job.outputs || !job.outputs.length) { setBanner(t('这个任务没有可用的输出文件。', 'This job has no usable output.'), 'warn'); return; }
+    var primaryKind = job.kind === 'video' ? 'video' : 'audio';
+    var out = job.outputs.find(function (o) { return o.kind === primaryKind; }) || job.outputs[0];
+    if (!out) { setBanner(t('未找到可填入工程的主输出。', 'No primary output found.'), 'warn'); return; }
+    if (auto && S.engine.appliedJobId === job.id) return;
+    if (S.engine.applyingJobId === job.id) return;
+    S.engine.applyingJobId = job.id;
+    try {
+    var blob = await fetchEngineOutput(out);
+    var sha = out.sha256 || (await sha256Hex(blob)) || null;
+    var file = new File([blob], out.filename, { type: out.mime || blob.type || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var model = engineModelBySlug(job.model) || {};
+    if (job.kind === 'video') {
+      stopPlayback();
+      S.visualSeq++;
+      if (S.local.visual && S.local.visual.url) { try { URL.revokeObjectURL(S.local.visual.url); } catch (e) {} }
+      var P = S.playback;
+      if (P.video) { try { P.video.pause(); } catch (e) {} try { P.video.removeAttribute('src'); P.video.load(); } catch (e) {} try { P.video.remove(); } catch (e) {} P.video = null; P.videoKey = null; }
+      P.image = null; P.imageKey = null;
+      S.local.visual = { url: url, file: file, sha: sha, meta: { name: out.filename, size: out.bytes || blob.size, sha256: sha, kind: 'video' } };
+      var kf = (job.outputs || []).find(function (o) { return o.kind === 'image'; });
+      p.visual = { kind: 'video', src: null, muted: true, loop: true, fit: 'cover', local_name: out.filename, sha256: sha, origin: 'local-engine', model_name: job.model_name || job.model, model_slug: job.model, job_id: job.id, seed: job.params && job.params.seed, keyframe: kf ? kf.filename : null };
+      S.playback.t = 0;
+      logEngineUsage(p, 'generate-video', job, out);
+      afterVisualChange();
+      if (!auto) setActiveTab('storyboard');
+      setBanner(t('已用 ', 'Generated with ') + (job.model_name || job.model) + t(' 生成视频并填入画面槽位（', ' and applied to the visual slot (') + out.filename + t('）；可继续导出或替换。', '); continue editing or export.'), 'good');
+    } else {
+      stopPlayback();
+      S.audioSeq++;
+      if (S.local.audio && S.local.audio.url) { try { URL.revokeObjectURL(S.local.audio.url); } catch (e) {} }
+      var AP = S.playback;
+      if (AP.audio) { try { AP.audio.pause(); } catch (e) {} AP.audio = null; AP.audioKey = null; }
+      S.local.audio = { url: url, file: file, sha: sha, source: 'local-engine', meta: { name: out.filename, size: out.bytes || blob.size, sha256: sha } };
+      var next = freshScoreForChannel(p, 'local-engine');
+      next.model_name = job.model_name || job.model; next.model_slug = job.model; next.local_name = out.filename;
+      next.sha256 = sha; next.asset_id = null; next.preview = null;
+      next.license = model.license ? { name: model.license } : null;
+      next.job_id = job.id; next.seed = job.params && job.params.seed; next.duration_s = job.params && job.params.duration_s;
+      p.score = next;
+      logEngineUsage(p, 'generate-music', job, out);
+      afterScoreChange();
+      setBanner(t('已用 ', 'Generated with ') + (job.model_name || job.model) + t(' 生成配乐并填入配乐槽位（', ' and applied to the score slot (') + out.filename + t('）；可继续改分镜、字幕或直接导出。', '); edit shots/subtitles or export.'), 'good');
+    }
+    S.engine.appliedJobId = job.id;
+    job.applied = true;
+    if (S.engine.job && S.engine.job.id === job.id) S.engine.job = job;
+    recordFinishedJob(job);
+    saveDraftNow();
+    } finally {
+      S.engine.applyingJobId = '';
+    }
   }
 
   // ─────────────────────────── LLM optional assistant ───────────────────────────
@@ -1139,14 +1937,18 @@
       if (p.score.release_status === 'pending_review') errors.push(t('配乐为 pending_review（待人工复核），已锁定，不能加入导出。', 'Score is pending_review (awaiting review) and locked from export.'));
       if (p.score.source === 'site-library' && p.score.release_status !== 'open') errors.push(t('配乐素材不是 open 状态，不能导出。', 'Score asset is not open; export blocked.'));
       var needsLocalAudio = p.score.source === 'byok' || p.score.source === 'local-engine' || p.score.source === 'local-upload';
-      if (needsLocalAudio && !(S.local.audio && S.local.audio.source === p.score.source)) errors.push(t('当前配乐通道需要先上传本机音频文件才能导出。', 'This score channel requires uploading a local audio file before export.'));
+      if (needsLocalAudio && !(S.local.audio && S.local.audio.source === p.score.source)) errors.push(p.score.source === 'local-engine'
+        ? t('本地引擎生成的配乐尚未取回浏览器：请在右侧“最近生成”点“填入工程”，或重新生成。', 'The generated score is not in this browser session: re-apply it from Recent generations or generate again.')
+        : t('当前配乐通道需要先上传本机音频文件才能导出。', 'This score channel requires uploading a local audio file before export.'));
       if (p.score.source === 'site-library' && !p.score.preview) errors.push(t('配乐缺少预览/音频文件。', 'Score has no audio source.'));
     }
     if (p.visual) {
       if (p.visual.kind !== 'template') {
         var localVisualReady = !!(S.local.visual && S.local.visual.meta && S.local.visual.meta.kind === p.visual.kind);
         var localNeeded = !!p.visual.local_name && !localVisualReady;
-        if (localNeeded) errors.push(t('画面是本地上传素材，重新打开页面后需重新选择文件。', 'Visual was a local upload; please choose the file again after reopening.'));
+        if (localNeeded) errors.push(p.visual.origin === 'local-engine'
+          ? t('本地生成的视频尚未取回浏览器：请在右侧“最近生成”点“填入工程”，或重新生成。', 'The generated video is not in this browser session: re-apply it from Recent generations or generate again.')
+          : t('画面是本地上传素材，重新打开页面后需重新选择文件。', 'Visual was a local upload; please choose the file again after reopening.'));
         if (!p.visual.src && !localVisualReady) errors.push(t('画面槽位没有可用文件。', 'Visual slot has no usable file.'));
         if (p.visual.src) {
           var mv = ((S.data.mvs && S.data.mvs.mvs) || []).find(function (m) { return m.preview === p.visual.src; });
@@ -1220,6 +2022,7 @@
       ai_disclosure: p.provenance && p.provenance.ai_disclosure || '',
       template: p.provenance && p.provenance.template || '',
       llm: p.provenance && p.provenance.llm || null,
+      engine_generations: p.provenance && p.provenance.engine_generations || [],
       export: result ? {
         filename: result.filename || '', mime: result.mime || '', format: result.ext || '', bytes: result.blob ? result.blob.size : null,
         width: p.resolution.width, height: p.resolution.height, fps: p.fps, duration_s: p.duration_s,
@@ -1517,6 +2320,7 @@
     var isVideo = S.project && S.project.visual && S.project.visual.kind === 'video';
     if (!isVideo || !src) {
       if (P.video) { try { P.video.pause(); } catch (e) {} P.video.remove(); P.video = null; P.videoKey = null; }
+      P.videoPainted = false;
       return null;
     }
     if (P.videoKey !== src) {
@@ -1526,7 +2330,10 @@
       v.src = src;
       v.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0';
       dom.mediaBox.appendChild(v);
-      P.video = v; P.videoKey = src;
+      P.video = v; P.videoKey = src; P.videoPainted = false;
+      ['playing', 'seeked', 'timeupdate'].forEach(function (evt) {
+        v.addEventListener(evt, function () { if (v.readyState >= 2) P.videoPainted = true; });
+      });
     }
     return P.video;
   }
@@ -1604,9 +2411,20 @@
   function updatePlayButton() { if (dom.playBtn) dom.playBtn.textContent = S.playback.playing ? '⏸ ' + t('暂停', 'Pause') : '▶ ' + t('播放', 'Play'); }
   function updateTimeUI() {
     if (!dom.range || !S.project) return;
+    var total = Math.max(0.01, S.project.duration_s || 0.01);
+    var cur = Math.max(0, Math.min(total, Number(S.playback.t) || 0));
     dom.range.max = S.project.duration_s;
     if (document.activeElement !== dom.range) dom.range.value = S.playback.t;
     dom.time.textContent = fmtTime(S.playback.t) + ' / ' + fmtTime(S.project.duration_s);
+    if (dom.tlPlayhead) dom.tlPlayhead.style.left = (cur / total * 100) + '%';
+    (dom.tlShots || []).forEach(function (seg) {
+      var s = Number(seg.dataset.start) || 0;
+      var e = Number(seg.dataset.end) || 0;
+      seg.classList.toggle('on', cur >= s && (cur < e || (e >= total && cur <= e)));
+      seg.classList.toggle('past', cur >= e);
+    });
+    var info = document.getElementById('wb-stage-info');
+    if (info) info.textContent = S.project.resolution.width + '×' + S.project.resolution.height + ' · ' + (S.project.fps || 24) + ' fps · ' + S.project.duration_s + ' s';
   }
   function paletteFor(key) {
     var pals = [['#24162e', '#7d3558', '#f0a3b8'], ['#122b35', '#1c6b72', '#f0c987'], ['#2a2118', '#7d4d2b', '#f4c879'], ['#1b203d', '#3d4e9b', '#9ec8f5'], ['#2c1826', '#a04763', '#ffd1a6'], ['#192b25', '#2e6a58', '#b9e6c7']];
@@ -1651,7 +2469,13 @@
     var kind = env && env.kind || 'template';
     var drew = false;
     if (kind === 'video' && env.videoEl && env.videoEl.readyState >= 2) {
-      drawCover(ctx, env.videoEl, W, H, p.visual.fit || 'cover', env.videoEl.videoWidth, env.videoEl.videoHeight); drew = true;
+      // Hidden preview <video> elements may report readyState>=2 without a decoded frame
+      // (which paints as pure black). At t=0 while paused keep the designed placeholder;
+      // once playback/seek has advanced the element the frame is safe to draw.
+      var previewFrameReady = !env.preview || env.playing || env.videoPainted || env.videoEl.currentTime > 0.02;
+      if (previewFrameReady) {
+        drawCover(ctx, env.videoEl, W, H, p.visual.fit || 'cover', env.videoEl.videoWidth, env.videoEl.videoHeight); drew = true;
+      }
     } else if (kind === 'image' && env.imageEl && env.imageEl.complete && env.imageEl.naturalWidth) {
       drawCover(ctx, env.imageEl, W, H, p.visual.fit || 'cover', env.imageEl.naturalWidth, env.imageEl.naturalHeight); drew = true;
     }
@@ -1727,7 +2551,7 @@
       dom.canvas.width = p.resolution.width; dom.canvas.height = p.resolution.height;
     }
     var P = S.playback;
-    var env = { kind: p.visual ? p.visual.kind : 'template', videoEl: P.video, imageEl: P.image };
+    var env = { kind: p.visual ? p.visual.kind : 'template', videoEl: P.video, imageEl: P.image, preview: true, playing: !!P.playing, videoPainted: !!P.videoPainted };
     drawFrameTo(dom.ctx, p, tt, env);
     updateTimeUI();
   }
@@ -1905,6 +2729,7 @@
     updatePreviewMeta();
     updateSummary();
     updatePlayButton();
+    renderTimeline();
     renderStepNav();
   }
 
@@ -2029,6 +2854,8 @@
       try { S.apiKeys['llm-assistant'] = sessionStorage.getItem(SESSION_PREFIX + 'llm-assistant') || ''; S.apiKeys['score-api'] = sessionStorage.getItem(SESSION_PREFIX + 'score-api') || ''; } catch (e) {}
       mount();
       await initProject();
+      updateEnginePill();
+      checkEngine(false);
     } catch (e) {
       var root = document.getElementById('wb-root');
       if (root) {
