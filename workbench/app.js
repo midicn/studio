@@ -5,11 +5,22 @@
 (function () {
   'use strict';
 
-  var ROOT = new URL('../', location.href);
+  // Resolve the studio site root from this script's own URL. This works even when the
+  // page is opened without a trailing slash (/workbench), where new URL('../', location.href)
+  // would resolve to the origin root and every data/preview request would 404.
+  var ROOT = (function () {
+    try {
+      var cs = document.currentScript;
+      if (cs && cs.src) return new URL('../', cs.src);
+    } catch (e) {}
+    return new URL('../', location.href);
+  })();
   var LS_DRAFT = 'midicn-studio-draft-v1';
   var SESSION_PREFIX = 'midicn-studio-session:';
   var SESSION_TAB = 'midicn-studio-tab-v1';
   var SESSION_SKIP_QUERY = 'midicn-studio-skip-query-once';
+  var MEDIA_DB = 'midicn-studio-media-v1';
+  var MEDIA_STORE = 'files';
   var TAB_IDS = ['basic', 'storyboard', 'subtitles', 'models', 'export'];
   var LANG = (document.documentElement.dataset.lang || 'zh');
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -109,8 +120,8 @@
     llm: { enabled: false, base_url: 'http://127.0.0.1:11434/v1', model: '', suggestion: '', prompt_text: '', prompt_hash: '', busy: false, status: '', statusKind: '', adopted: null },
     export: { busy: false, progress: 0, text: '', kind: '', error: '' },
     playback: {
-      playing: false, t: 0, audio: null, audioKey: null, video: null, videoKey: null,
-      image: null, imageKey: null, raf: 0, startWall: 0, startT: 0
+      playing: false, t: 0, audio: null, audioKey: null, audioState: '', audioDuration: 0, audioError: '', playToken: 0,
+      video: null, videoKey: null, videoError: '', image: null, imageKey: null, raf: 0, startWall: 0, startT: 0
     },
     engine: {
       url: 'http://127.0.0.1:7790', status: 'idle', info: null, error: '',
@@ -398,6 +409,7 @@
     if (p && p.provenance) p.provenance.llm = null;
   }
   function clearLocalMedia() {
+    var oldPid = S.project && S.project.id;
     S.audioSeq++; S.visualSeq++;
     if (S.local.audio && S.local.audio.url) { try { URL.revokeObjectURL(S.local.audio.url); } catch (e) {} }
     if (S.local.visual && S.local.visual.url) { try { URL.revokeObjectURL(S.local.visual.url); } catch (e) {} }
@@ -406,6 +418,8 @@
     if (P.audio) { try { P.audio.pause(); } catch (e) {} P.audio = null; P.audioKey = null; }
     if (P.video) { try { P.video.pause(); } catch (e) {} try { P.video.removeAttribute('src'); P.video.load(); } catch (e) {} try { P.video.remove(); } catch (e) {} P.video = null; P.videoKey = null; }
     P.image = null; P.imageKey = null;
+    P.audioState = ''; P.audioDuration = 0; P.audioError = ''; P.videoError = '';
+    if (oldPid) mediaDeleteProject(oldPid);
   }
   function syncModelSlots(project) {
     var pipe = getPipeline(project.pipeline_id);
@@ -458,6 +472,110 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveDraftNow, 250);
   }
+  // ── local media persistence (IndexedDB) ──────────────────────────────────
+  // localStorage only holds JSON; uploaded / generated audio and visual bytes live in
+  // IndexedDB so a refresh does not silently turn a saved project into a silent or
+  // locked one. All operations are queued to keep put/delete ordering deterministic.
+  var mediaOpQueue = Promise.resolve();
+  function queueMediaOp(fn) {
+    mediaOpQueue = mediaOpQueue.then(fn).catch(function () {});
+    return mediaOpQueue;
+  }
+  function mediaKey(kind, pid) { return 'media:' + (pid || 'default') + ':' + kind; }
+  function openMediaDB() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+      var req;
+      try { req = indexedDB.open(MEDIA_DB, 1); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(MEDIA_STORE)) db.createObjectStore(MEDIA_STORE);
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('IndexedDB open failed')); };
+      req.onblocked = function () { reject(new Error('IndexedDB blocked')); };
+    });
+  }
+  function mediaPut(kind, pid, record) {
+    return queueMediaOp(function () {
+      return openMediaDB().then(function (db) {
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(MEDIA_STORE, 'readwrite');
+          tx.objectStore(MEDIA_STORE).put(record, mediaKey(kind, pid));
+          tx.oncomplete = function () { try { db.close(); } catch (e) {} resolve(); };
+          tx.onerror = function () { try { db.close(); } catch (e) {} reject(tx.error || new Error('IndexedDB write failed')); };
+          tx.onabort = function () { try { db.close(); } catch (e) {} reject(tx.error || new Error('IndexedDB write aborted')); };
+        });
+      });
+    });
+  }
+  function mediaGet(kind, pid) {
+    return openMediaDB().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(MEDIA_STORE, 'readonly');
+        var req = tx.objectStore(MEDIA_STORE).get(mediaKey(kind, pid));
+        req.onsuccess = function () { try { db.close(); } catch (e) {} resolve(req.result || null); };
+        req.onerror = function () { try { db.close(); } catch (e) {} reject(req.error || new Error('IndexedDB read failed')); };
+      });
+    }).catch(function () { return null; });
+  }
+  function mediaDelete(kind, pid) {
+    return queueMediaOp(function () {
+      return openMediaDB().then(function (db) {
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(MEDIA_STORE, 'readwrite');
+          tx.objectStore(MEDIA_STORE).delete(mediaKey(kind, pid));
+          tx.oncomplete = function () { try { db.close(); } catch (e) {} resolve(); };
+          tx.onerror = function () { try { db.close(); } catch (e) {} reject(tx.error || new Error('IndexedDB delete failed')); };
+          tx.onabort = function () { try { db.close(); } catch (e) {} reject(tx.error || new Error('IndexedDB delete aborted')); };
+        });
+      });
+    });
+  }
+  function mediaDeleteProject(pid) {
+    if (!pid) return;
+    mediaDelete('audio', pid);
+    mediaDelete('visual', pid);
+  }
+  function persistLocalMedia(kind) {
+    var p = S.project; if (!p || !p.id) return;
+    if (kind === 'audio') {
+      var a = S.local.audio;
+      if (!a || !a.file || !p.score) return;
+      if (['local-upload', 'byok', 'local-engine'].indexOf(p.score.source) < 0) return;
+      var rec = { blob: a.file, name: (a.meta && a.meta.name) || p.score.local_name || 'audio', type: a.file.type || 'audio/mpeg', sha: a.sha || p.score.sha256 || null, source: p.score.source, at: nowIso() };
+      mediaPut('audio', p.id, rec);
+    } else if (kind === 'visual') {
+      var v = S.local.visual;
+      if (!v || !v.file || !p.visual) return;
+      var vrec = { blob: v.file, name: (v.meta && v.meta.name) || p.visual.local_name || 'visual', type: v.file.type || (p.visual.kind === 'image' ? 'image/png' : 'video/mp4'), sha: v.sha || p.visual.sha256 || null, kind: p.visual.kind, at: nowIso() };
+      mediaPut('visual', p.id, vrec);
+    }
+  }
+  async function restoreLocalMediaForProject(p) {
+    var restored = { audio: false, visual: false };
+    if (!p || !p.id) return restored;
+    if (p.score && ['local-upload', 'byok', 'local-engine'].indexOf(p.score.source) >= 0 && !S.local.audio) {
+      var arec = await mediaGet('audio', p.id);
+      if (arec && arec.blob && (!p.score.sha256 || !arec.sha || p.score.sha256 === arec.sha)) {
+        var afile = new File([arec.blob], arec.name || p.score.local_name || 'audio', { type: arec.type || arec.blob.type || 'audio/mpeg' });
+        var aurl = URL.createObjectURL(arec.blob);
+        S.local.audio = { url: aurl, file: afile, sha: arec.sha || p.score.sha256 || null, source: p.score.source, meta: { name: afile.name, size: arec.blob.size, sha256: arec.sha || p.score.sha256 || null } };
+        restored.audio = true;
+      }
+    }
+    if (p.visual && p.visual.kind !== 'template' && p.visual.local_name && !p.visual.src && !S.local.visual) {
+      var vrec = await mediaGet('visual', p.id);
+      if (vrec && vrec.blob && (!p.visual.sha256 || !vrec.sha || p.visual.sha256 === vrec.sha)) {
+        var vkind = p.visual.kind || vrec.kind || 'video';
+        var vfile = new File([vrec.blob], vrec.name || p.visual.local_name || 'visual', { type: vrec.type || vrec.blob.type || (vkind === 'image' ? 'image/png' : 'video/mp4') });
+        var vurl = URL.createObjectURL(vrec.blob);
+        S.local.visual = { url: vurl, file: vfile, sha: vrec.sha || p.visual.sha256 || null, meta: { name: vfile.name, size: vrec.blob.size, sha256: vrec.sha || p.visual.sha256 || null, kind: vkind } };
+        restored.visual = true;
+      }
+    }
+    return restored;
+  }
   function setBanner(text, kind, actions) {
     S.banners = [{ text: text, kind: kind || '', actions: actions || [] }];
     renderBanners();
@@ -486,6 +604,20 @@
     S.ui.tab = tab;
     saveActiveTab();
     applyActiveTab();
+    if (dom.side) dom.side.scrollTop = 0;
+    if (dom.root && window.innerWidth <= 1220 && dom.root.classList.contains('wb-engine-open')) toggleEnginePanel(false);
+    if (typeof drawAt === 'function' && S.project) { try { drawAt(S.playback.t); } catch (e) {} }
+  }
+  function scoreAssetMissing(p) {
+    if (!p || !p.score) return false;
+    if (['local-upload', 'byok', 'local-engine'].indexOf(p.score.source) >= 0) return !(S.local.audio && S.local.audio.source === p.score.source);
+    if (p.score.source === 'site-library') return !p.score.preview;
+    return false;
+  }
+  function visualAssetMissing(p) {
+    if (!p || !p.visual || p.visual.kind === 'template') return false;
+    if (p.visual.src) return false;
+    return !(S.local.visual && S.local.visual.meta && S.local.visual.meta.kind === p.visual.kind);
   }
   function updateSummary() {
     if (!dom.summary) return;
@@ -495,16 +627,17 @@
     dom.topTitle.textContent = p.name || t('未命名项目', 'Untitled project');
     var chips = [];
     function chip(text, cls) { return h('span', { class: 'wb-chip ' + (cls || ''), text: text }); }
-    if (p.theme && p.theme.theme_id) chips.push(chip(p.theme.theme_id + ' · ' + (themeTitleOf(p.theme) || ''), 'accent'));
+    if (p.theme && p.theme.theme_id) chips.push(chip(themeTitleOf(p.theme) || p.theme.theme_id, 'accent'));
     else chips.push(chip(t('自定义主题', 'Custom topic'), ''));
-    if (p.pipeline_id) chips.push(chip(p.pipeline_id, ''));
-    if (p.template_id) chips.push(chip(p.template_id + ' · ' + p.duration_s + ' s', ''));
-    if (p.score) {
-      var sl = p.score.source === 'site-library' ? (p.score.model_name || t('现成素材', 'Open asset')) : channelLabel(p.score.source);
-      if (p.score.local_name) sl = p.score.local_name;
+    chips.push(chip(p.duration_s + t(' 秒', ' s'), ''));
+    if (!p.score) chips.push(chip(t('配乐：未选择', 'Score: none'), 'muted'));
+    else if (scoreAssetMissing(p)) chips.push(chip(t('配乐：需重新选择', 'Score: missing'), 'warn'));
+    else {
+      var sl = p.score.source === 'site-library' ? (p.score.model_name || t('现成素材', 'Open asset')) : (p.score.local_name || channelLabel(p.score.source));
       chips.push(chip(t('配乐：', 'Score: ') + sl, 'score'));
-    } else chips.push(chip(t('配乐：未选', 'Score: none'), 'muted'));
-    chips.push(chip(t('画面：', 'Visual: ') + visualLabel(p.visual), 'visual'));
+    }
+    if (visualAssetMissing(p)) chips.push(chip(t('画面：需重新选择', 'Visual: missing'), 'warn'));
+    else chips.push(chip(t('画面：', 'Visual: ') + visualLabel(p.visual), 'visual'));
     clear(dom.topChips);
     chips.forEach(function (c) { dom.topChips.appendChild(c); });
   }
@@ -513,7 +646,7 @@
     var p = S.project;
     var errs = [];
     try { errs = validateForExport(p); } catch (e) { errs = [String((e && e.message) || e)]; }
-    var counts = { basic: '', storyboard: String(p.shots.length), subtitles: String(p.subtitles.length), models: '', export: errs.length ? '!' : '✓' };
+    var counts = { basic: '', models: '', export: errs.length ? '!' : '✓', storyboard: String(p.shots.length), subtitles: String(p.subtitles.length) };
     Object.keys(counts).forEach(function (id) {
       var el = dom.navCounts && dom.navCounts[id]; if (!el) return;
       el.textContent = counts[id];
@@ -610,7 +743,7 @@
     dom.banners = h('div', { id: 'wb-banners', class: 'wb-banners' });
     dom.topTitle = h('strong', { class: 'wb-top-name', id: 'wb-top-name' });
     dom.topChips = h('div', { class: 'wb-top-chips', id: 'wb-top-chips' });
-    dom.saveState = h('span', { class: 'wb-save-state', id: 'wb-save-state', text: t('草稿已保存在本机', 'Draft saved locally') });
+    dom.saveState = h('span', { class: 'wb-save-state', id: 'wb-save-state', text: t('草稿自动保存在本机', 'Draft saved locally') });
     dom.importInput = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: function () { if (this.files && this.files[0]) importProjectFile(this.files[0]); this.value = ''; } });
     dom.exportProv = function () {
       if (!S.project) return;
@@ -618,33 +751,35 @@
     };
     dom.summary = h('div', { class: 'wb-topbar', id: 'wb-topbar', hidden: true },
       h('div', { class: 'wb-top-main' },
-        h('span', { class: 'wb-top-kicker', text: t('当前工程', 'PROJECT') }),
+        h('span', { class: 'wb-top-kicker', text: t('当前项目', 'PROJECT') }),
         dom.topTitle, dom.saveState
       ),
       dom.topChips,
       h('div', { class: 'wb-quick-actions' },
         h('button', { class: 'wb-btn sm', type: 'button', text: t('新建', 'New'), title: t('新建空白项目', 'New blank project'), onclick: newBlank }),
         h('button', { class: 'wb-btn sm', type: 'button', text: t('保存', 'Save'), title: t('保存草稿（Ctrl/⌘+S）', 'Save draft (Ctrl/⌘+S)'), onclick: function () { saveDraftNow(); setBanner(t('草稿已保存到本机浏览器。', 'Draft saved in this browser.'), 'good'); } }),
-        h('button', { class: 'wb-btn sm primary', type: 'button', text: t('导出', 'Export'), title: t('前往导出页', 'Go to export'), onclick: function () { setActiveTab('export'); } })
+        h('button', { class: 'wb-btn sm primary', type: 'button', text: t('导出成片', 'Export'), title: t('前往导出成片', 'Go to export'), onclick: function () { setActiveTab('export'); } })
       )
     );
 
-    dom.nav = h('nav', { class: 'wb-stepnav', role: 'tablist', 'aria-label': t('工作台步骤', 'Workbench steps'), 'aria-orientation': 'vertical' });
+    dom.nav = h('nav', { class: 'wb-stepnav', role: 'tablist', 'aria-label': t('制作步骤', 'Workbench steps'), 'aria-orientation': 'vertical' });
     dom.navBtns = []; dom.navCounts = {};
+    // Plain-language 3-step flow first; fine-tuning tools are clearly optional below.
     var steps = [
-      { id: 'basic', no: '01', icon: '◈', label: t('项目', 'Project'), title: t('项目 / 主题 / 管线', 'Project / topic / pipeline') },
-      { id: 'storyboard', no: '02', icon: '▦', label: t('分镜', 'Shots'), title: t('分镜与时间轴', 'Storyboard & timeline') },
-      { id: 'subtitles', no: '03', icon: 'Aa', label: t('字幕', 'Subtitles'), title: t('字幕与可选 LLM 助手', 'Subtitles & optional LLM') },
-      { id: 'models', no: '04', icon: '◉', label: t('素材', 'Assets'), title: t('素材槽位与模型接入通道', 'Slots & model access channels') },
-      { id: 'export', no: '05', icon: '⇩', label: t('导出', 'Export'), title: t('导出（浏览器本地）', 'Export (in-browser)') }
+      { id: 'basic', no: '1', label: t('选主题', 'Topic'), sub: t('主题或示例', 'Topic or demo'), title: t('第 1 步 · 选主题或示例', 'Step 1 · Pick a topic or demo'), primary: true },
+      { id: 'models', no: '2', label: t('配乐画面', 'Score & visual'), sub: t('声音与画面', 'Sound & picture'), title: t('第 2 步 · 准备配乐与画面', 'Step 2 · Prepare score & visual'), primary: true },
+      { id: 'export', no: '3', label: t('导出成片', 'Export'), sub: t('预览并导出', 'Preview & export'), title: t('第 3 步 · 预览并导出成片', 'Step 3 · Preview & export'), primary: true },
+      { id: 'storyboard', no: '▦', label: t('分镜', 'Shots'), sub: t('可选微调', 'Optional'), title: t('精细调整 · 分镜与时长', 'Fine-tune · shots & timing'), primary: false },
+      { id: 'subtitles', no: 'Aa', label: t('歌词字幕', 'Lyrics'), sub: t('可选微调', 'Optional'), title: t('精细调整 · 歌词与字幕', 'Fine-tune · lyrics & captions'), primary: false }
     ];
-    steps.forEach(function (st) {
+    steps.forEach(function (st, idx) {
+      if (idx === 3) dom.nav.appendChild(h('div', { class: 'wb-nav-divider', text: t('可选调整', 'Optional') }));
       var count = h('i', { class: 'wb-stepcount' });
       dom.navCounts[st.id] = count;
-      var btn = h('button', { class: 'wb-stepbtn', type: 'button', role: 'tab', 'aria-selected': 'false', 'data-tab': st.id, title: st.title, onclick: function () { setActiveTab(st.id); } },
-        h('span', { class: 'wb-stepicon', 'aria-hidden': 'true', text: st.icon }),
+      var btn = h('button', { class: 'wb-stepbtn' + (st.primary ? ' primary-step' : ' optional-step'), type: 'button', role: 'tab', 'aria-selected': 'false', 'data-tab': st.id, title: st.title, onclick: function () { setActiveTab(st.id); } },
+        h('span', { class: 'wb-stepno', 'aria-hidden': 'true', text: st.no }),
         h('span', { class: 'wb-steplabel', text: st.label }),
-        h('span', { class: 'wb-stepno', text: st.no }),
+        h('span', { class: 'wb-step-sub', text: st.sub }),
         count
       );
       dom.navBtns.push(btn);
@@ -655,7 +790,7 @@
     dom.subtitles = h('section', { class: 'wb-card', id: 'wb-subtitles', dataset: { tab: 'subtitles' } });
     dom.models = h('section', { class: 'wb-card', id: 'wb-models', dataset: { tab: 'models' } });
     dom.export = h('section', { class: 'wb-card', id: 'wb-export', dataset: { tab: 'export' } });
-    dom.cards = [dom.basic, dom.storyboard, dom.subtitles, dom.models, dom.export];
+    dom.cards = [dom.basic, dom.models, dom.export, dom.storyboard, dom.subtitles];
     dom.side = h('aside', { class: 'wb-side', 'aria-label': t('步骤编辑面板', 'Step editor panel') },
       h('div', { class: 'wb-cards' }, dom.basic, dom.storyboard, dom.subtitles, dom.models, dom.export));
     S.ui.tab = loadActiveTab();
@@ -673,7 +808,7 @@
     dom.mediaBox = mediaBox;
     var stage = h('div', { class: 'wb-preview-stage' },
       h('div', { class: 'wb-stage-head' },
-        h('span', { class: 'wb-stage-label', text: t('节目监视器', 'PROGRAM MONITOR') }),
+        h('span', { class: 'wb-stage-label', text: t('成片预览', 'PREVIEW') }),
         h('span', { class: 'wb-stage-info', id: 'wb-stage-info', text: '1280×704 · 24 fps' })
       ),
       h('div', { class: 'wb-canvas-wrap' }, dom.canvas)
@@ -684,14 +819,15 @@
       dom.range,
       dom.time
     );
+    dom.mediaStatus = h('div', { class: 'wb-media-status', id: 'wb-media-status', role: 'status', 'aria-live': 'polite' });
     var timelineWrap = h('div', { class: 'wb-timeline-wrap' },
-      h('div', { class: 'wb-timeline-head' }, h('span', { text: t('时间轴 · 镜头', 'Timeline · shots') }), h('span', { class: 'wb-tiny', text: t('点击片段跳转 · 空格播放/暂停', 'Click a clip to seek · Space to play/pause') })),
+      h('div', { class: 'wb-timeline-head' }, h('span', { text: t('镜头时间轴', 'Timeline · shots') }), h('span', { class: 'wb-tiny', text: t('点击镜头跳转 · 空格播放/暂停', 'Click a shot to seek · Space to play/pause') })),
       dom.timeline
     );
-    var previewCard = h('div', { class: 'wb-preview-card' }, stage, transport, timelineWrap, dom.previewMeta);
+    var previewCard = h('div', { class: 'wb-preview-card' }, stage, transport, dom.mediaStatus, timelineWrap, dom.previewMeta);
     dom.main = h('main', { class: 'wb-main', id: 'wb-main-stage' }, previewCard);
 
-    dom.enginePanel = h('aside', { class: 'wb-engine', id: 'wb-engine-panel', 'aria-label': t('引擎与生成', 'Engine & generate') });
+    dom.enginePanel = h('aside', { class: 'wb-engine', id: 'wb-engine-panel', 'aria-label': t('本地生成（引擎与生成）', 'Local generation (Engine & Generate)') });
     dom.workspace = h('div', { class: 'wb-workspace' }, dom.nav, dom.side, dom.main, dom.enginePanel);
 
     dom.enginePill = h('span', { class: 'wb-engine-pill', id: 'wb-engine-pill' });
@@ -699,39 +835,32 @@
     var statusbar = h('footer', { class: 'wb-statusbar' },
       h('div', { class: 'wb-status-left' },
         dom.enginePill, dom.statusJob,
-        h('span', { class: 'wb-status-item wb-status-muted', text: t('项目草稿只保存在本机浏览器', 'Drafts stay in this browser') })
+        h('span', { class: 'wb-status-item wb-status-muted', text: t('草稿与本地素材只保存在这台电脑的浏览器里', 'Drafts and local media stay in this browser') })
       ),
       h('div', { class: 'wb-status-right' },
-        h('span', { class: 'wb-status-item wb-status-muted', text: t('本站不托管生成文件 · 引擎运行在你自己的电脑上', 'No hosted generation — engine runs on your own machine') }),
+        h('span', { class: 'wb-status-item wb-status-muted', text: t('不托管生成文件 · 本地引擎只在你自己的电脑上运行', 'No hosted generation — the engine runs on your computer') }),
         h('a', { href: '../deploy/', text: t('部署指导', 'Deploy') }),
         h('a', { href: '../license.html', text: t('许可', 'Licence') })
       )
     );
 
-    dom.engineToggle = h('button', { class: 'wb-title-btn wb-engine-toggle', type: 'button', 'aria-controls': 'wb-engine-panel', 'aria-expanded': 'true', title: t('显示 / 隐藏引擎与生成面板', 'Toggle engine & generate panel'), onclick: function () { toggleEnginePanel(); } },
+    dom.engineToggle = h('button', { class: 'wb-title-btn wb-engine-toggle', type: 'button', 'aria-controls': 'wb-engine-panel', 'aria-expanded': 'true', title: t('显示 / 隐藏本地生成面板', 'Toggle local generation panel'), onclick: function () { toggleEnginePanel(); } },
       h('span', { class: 'wb-dot', id: 'wb-title-engine-dot' }),
-      h('span', { text: t('引擎与生成', 'Engine & Generate') })
+      h('span', { text: t('本地生成', 'Local generate') })
     );
     var menus = h('div', { class: 'wb-menus' },
-      desktopMenu(t('项目', 'Project'), [
+      desktopMenu(t('文件', 'File'), [
         { label: t('新建空白项目', 'New blank project'), onclick: newBlank },
         { label: t('导入项目 JSON…', 'Import project JSON…'), onclick: function () { dom.importInput.click(); } },
         { label: t('导出项目 JSON', 'Export project JSON'), onclick: exportProjectFile },
         { label: t('导出 provenance.json', 'Export provenance.json'), onclick: function () { dom.exportProv(); } },
         { sep: true },
-        { label: t('导出 720p MP4…', 'Export 720p MP4…'), onclick: function () { setActiveTab('export'); } }
+        { label: t('前往导出成片…', 'Go to export…'), onclick: function () { setActiveTab('export'); } }
       ]),
-      desktopMenu(t('视图', 'View'), [
-        { label: t('01 项目 / 主题 / 管线', '01 Project / topic / pipeline'), onclick: function () { setActiveTab('basic'); } },
-        { label: t('02 分镜与时间轴', '02 Storyboard & timeline'), onclick: function () { setActiveTab('storyboard'); } },
-        { label: t('03 字幕', '03 Subtitles'), onclick: function () { setActiveTab('subtitles'); } },
-        { label: t('04 素材与通道', '04 Slots & channels'), onclick: function () { setActiveTab('models'); } },
-        { label: t('05 导出', '05 Export'), onclick: function () { setActiveTab('export'); } },
-        { sep: true },
-        { label: t('显示 / 隐藏引擎面板', 'Toggle engine panel'), hint: 'Ctrl/⌘ E', onclick: function () { toggleEnginePanel(); } }
-      ]),
-      desktopMenu(t('引擎', 'Engine'), [
+      desktopMenu(t('本地生成', 'Local generate'), [
         { label: t('检测本地引擎', 'Check local engine'), onclick: function () { checkEngine(true); } },
+        { label: t('显示 / 隐藏本地生成面板', 'Toggle local generation panel'), hint: 'Ctrl/⌘ E', onclick: function () { toggleEnginePanel(); } },
+        { sep: true },
         { label: t('下载本地 Runner（.py）', 'Download local Runner (.py)'), href: '../assets/studio/deploy/midicn-studio-runner.py', download: 'midicn-studio-runner.py' },
         { label: t('本地部署指导', 'Local deployment guide'), href: '../deploy/' },
         { label: t('模型许可', 'Model licences'), href: '../license.html' }
@@ -740,18 +869,20 @@
         { label: t('主题库', 'Theme library'), href: '../index.html' },
         { label: t('素材库', 'Asset library'), href: '../library.html' },
         { label: t('示范管线', 'Pipelines'), href: '../pipelines/' },
-        { label: t('教程', 'Tutorials'), href: '../tutorials.html' }
+        { label: t('教程', 'Tutorials'), href: '../tutorials.html' },
+        { sep: true },
+        { label: t('AI 音乐知识站 ↗', 'AI music knowledge ↗'), href: 'https://ai.midicn.com/studio/', blank: true }
       ])
     );
     dom.titlebar = h('header', { class: 'wb-titlebar' },
       h('div', { class: 'wb-brand' },
         h('span', { class: 'wb-app-icon', 'aria-hidden': 'true', text: 'M' }),
-        h('div', { class: 'wb-brand-text' }, h('b', { text: 'MIDICN Studio' }), h('small', { text: t('桌面工作台 · 本地引擎驱动', 'Desktop workbench · local-engine driven') }))
+        h('div', { class: 'wb-brand-text' }, h('b', { text: 'MIDICN Studio' }), h('small', { text: t('三步做一首 AI 音乐短片', '3 steps to a music video') }))
       ),
       menus,
       h('div', { class: 'wb-title-actions' },
         dom.engineToggle,
-        h('a', { class: 'wb-title-link', href: '../index.html', text: t('主题库 ↗', 'Themes ↗') })
+        h('a', { class: 'wb-title-link', href: '../library.html', text: t('素材库 ↗', 'Library ↗') })
       )
     );
 
@@ -768,7 +899,8 @@
     document.addEventListener('keydown', function (ev) {
       var tag = (ev.target && ev.target.tagName) || '';
       var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (ev.target && ev.target.isContentEditable);
-      if (ev.key === ' ' && !typing && S.project && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      var interactive = typing || !!(ev.target && ev.target.closest && ev.target.closest('button, a, summary, label, [role="button"]'));
+      if (ev.key === ' ' && !interactive && S.project && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
         ev.preventDefault(); togglePlay(); return;
       }
       if ((ev.ctrlKey || ev.metaKey) && String(ev.key).toLowerCase() === 's') {
@@ -783,6 +915,8 @@
         if (dom.root && dom.root.classList.contains('wb-engine-open') && window.innerWidth <= 1220) toggleEnginePanel(false);
       }
     });
+    window.addEventListener('pagehide', function () { if (S.project) saveDraftNow(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && S.project) saveDraftNow(); });
     document.addEventListener('midicn:lang', function (ev) {
       var nextLang = ev.detail === 'en' ? 'en' : 'zh';
       if (nextLang === LANG) return;
@@ -810,20 +944,61 @@
   function renderBasic() {
     var p = S.project;
     clear(dom.basic);
-    dom.basic.appendChild(h('div', { class: 'wb-card-h' }, h('h2', {}, h('span', { class: 'wb-step', text: '01' }), t('项目 / 主题 / 管线', 'Project / topic / pipeline'))));
+    dom.basic.appendChild(h('div', { class: 'wb-card-h' }, h('h2', {}, h('span', { class: 'wb-step', text: '01' }), t('选主题或示例', 'Pick a topic or demo'))));
     var body = h('div', { class: 'wb-card-b' });
 
-    var nameInput = h('input', { type: 'text', value: p.name, maxlength: 120, onchange: function () { p.name = this.value.trim() || t('未命名项目', 'Untitled project'); this.value = p.name; scheduleSave(); updatePreviewMeta(); updateSummary(); } });
-    body.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('项目名称（导出文件名用）', 'Project name (used in export filename)') }), nameInput));
+    // Short, plain-language map of the whole flow.
+    body.appendChild(h('div', { class: 'wb-howto', 'aria-label': t('三步完成', 'Three steps') },
+      h('div', { class: 'wb-howto-row' }, h('b', { text: '1' }), h('span', {}, h('strong', { text: t('选主题或示例', 'Pick a topic or demo') }), t(' 自动套用分镜、时长和配乐', ' auto-fills shots, timing and score'))),
+      h('div', { class: 'wb-howto-row' }, h('b', { text: '2' }), h('span', {}, h('strong', { text: t('准备配乐与画面', 'Prepare score & visual') }), t(' 用现成素材，或本地 AI 生成', ' use ready assets or generate locally'))),
+      h('div', { class: 'wb-howto-row' }, h('b', { text: '3' }), h('span', {}, h('strong', { text: t('预览并导出', 'Preview & export') }), t(' 试听满意后一键导出 MP4', ' preview, then export one MP4')))
+    ));
 
-    // theme select: published first, then planned; with a local filter box
-    var themeSel = h('select', { id: 'wb-theme-select', onchange: function () { onThemeChange(this.value); } });
-    themeSel.appendChild(h('option', { value: '', text: t('— 自定义 / 空白项目 —', '— Custom / blank project —') }));
+    // One-click demo — the fastest way to understand the workbench.
+    var demos = (S.data.demos && S.data.demos.projects) || [];
+    var firstDemo = demos[0];
+    if (firstDemo) {
+      var currentIsDemo = p.id && firstDemo.id === p.id;
+      body.appendChild(h('div', { class: 'wb-quickstart' },
+        h('div', { class: 'wb-quickstart-text' },
+          h('b', { text: t('第一次用？先打开一个示例', 'New here? Open a demo first') }),
+          h('span', { class: 'wb-tiny', text: t('15 秒成片，配乐/画面/字幕都已配好，打开点播放就能看效果。', 'A 15 s project with score, visual and subtitles already filled — open it and press Play.') })
+        ),
+        h('button', { class: 'wb-btn primary', type: 'button', text: currentIsDemo ? t('重新载入示例', 'Reload demo') : t('打开示例看看', 'Open demo'), onclick: function () { openDemo(firstDemo.id); } })
+      ));
+    }
+
+    // Published themes as visual two-column cards; all 220 live in the collapsed browser below.
     var allThemes = ((S.data.themes_index && S.data.themes_index.themes) || []).slice();
     var sorted = allThemes.slice().sort(function (a, b) {
       if (!!b.published - !!a.published) return (!!b.published - !!a.published);
       return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
     });
+    var pubThemes = sorted.filter(function (th) { return th.published; });
+    var planThemes = sorted.filter(function (th) { return !th.published; });
+    var cards = h('div', { class: 'wb-theme-cards' });
+    pubThemes.forEach(function (th) {
+      var active = !!(p.theme && p.theme.theme_id === th.id);
+      cards.appendChild(h('button', {
+        class: 'wb-theme-card' + (active ? ' on' : ''), type: 'button', 'aria-pressed': active ? 'true' : 'false',
+        onclick: function () {
+          if (active) { setBanner(t('这已经是当前主题；可直接点“下一步：准备配乐与画面”。', 'This is already the current topic; go to Next: score & visual.'), '', null); return; }
+          onThemeChange(th.id);
+        }
+      },
+        h('b', { text: themeTitleOf(th) || th.id }),
+        h('span', { class: 'wb-theme-card-meta', text: (LANG === 'en' ? (th.category_name_en || th.category_name) : (th.category_name || '')) + ' · ' + th.id })
+      ));
+    });
+    body.appendChild(h('div', { class: 'wb-field' },
+      h('label', { text: t('挑一个已发布主题（自带可试听配乐与示范画面）', 'Pick a published topic (with preview score & demo visual)') }),
+      cards,
+      h('span', { class: 'wb-tiny', text: t('点击主题会重置当前项目的配乐、分镜与字幕；如果想保留已改内容，先导出项目 JSON。', 'Choosing a topic resets the current project’s score, shots and subtitles; export project JSON first if you want to keep edits.') })
+    ));
+
+    // Full topic browser (220 topics) — secondary, collapsed.
+    var themeSel = h('select', { id: 'wb-theme-select', onchange: function () { onThemeChange(this.value); } });
+    themeSel.appendChild(h('option', { value: '', text: t('— 自定义 / 空白项目 —', '— Custom / blank project —') }));
     function addThemeGroup(label, arr) {
       if (!arr.length) return null;
       var group = h('optgroup', { label: label });
@@ -836,13 +1011,11 @@
       themeSel.appendChild(group);
       return group;
     }
-    var pubThemes = sorted.filter(function (th) { return th.published; });
-    var planThemes = sorted.filter(function (th) { return !th.published; });
     addThemeGroup(t('● 已发布主题（', '● Published topics (') + pubThemes.length + t(' 个）', ')'), pubThemes);
     addThemeGroup(t('○ 规划主题（', '○ Planned topics (') + planThemes.length + t(' 个）', ')'), planThemes);
     if (!p.theme || !p.theme.theme_id) themeSel.value = '';
     else themeSel.value = p.theme.theme_id;
-    var themeFilter = h('input', { type: 'search', id: 'wb-theme-filter', placeholder: t('筛选主题：输入编号、标题或分类（如 4-01 / 民谣 / Folk）', 'Filter topics: id, title or category (e.g. 4-01 / folk)'), 'aria-label': t('筛选主题', 'Filter topics') });
+    var themeFilter = h('input', { type: 'search', id: 'wb-theme-filter', placeholder: t('搜索编号、标题或分类（如 4-01 / 民谣 / 儿歌）', 'Search id, title or category (e.g. 4-01 / folk)'), 'aria-label': t('筛选主题', 'Filter topics') });
     var themeMatch = h('span', { class: 'wb-tiny wb-theme-match' });
     themeFilter.addEventListener('input', function () {
       var q = this.value.trim().toLowerCase();
@@ -859,52 +1032,56 @@
       });
       themeMatch.textContent = !q ? '' : (shown ? t('匹配 ', '') + shown + t(' / ' + allThemes.length + ' 个主题', ' / ' + allThemes.length + ' topics') : t('没有匹配的主题；可清空筛选，或选择“自定义 / 空白项目”', 'No matching topics — clear the filter or choose “Custom / blank project”'));
     });
-    body.appendChild(h('div', { class: 'wb-field' },
-      h('label', { text: t('主题（220 个规划主题；已发布置顶，可搜索筛选）', 'Topic (220 planned; published first, searchable)') }),
-      themeFilter, themeSel, h('span', { class: 'wb-tiny wb-theme-match-row', text: '' }, themeMatch),
-      h('span', { class: 'wb-tiny', text: t('切换主题会重置项目名称、默认管线、分镜、字幕、站点配乐与站点 MV 画面；可用“素材”页替换。', 'Changing the topic resets the project name, default pipeline, shots, subtitles, site score and site MV visual; swap them on the Assets tab.') })
+    body.appendChild(h('details', { class: 'wb-adv' },
+      h('summary', { text: t('浏览全部 220 个主题（含规划中）', 'Browse all 220 topics (incl. planned)') }),
+      h('div', { class: 'wb-adv-body' },
+        h('div', { class: 'wb-field' }, h('label', { text: t('搜索并选择主题', 'Search & choose a topic') }), themeFilter, themeSel, h('span', { class: 'wb-tiny wb-theme-match-row' }, themeMatch))
+      )
     ));
 
-    // pipeline select (method only; current topic stays)
+    // Everything technical is optional and tucked away.
+    var nameInput = h('input', { type: 'text', value: p.name, maxlength: 120, onchange: function () { p.name = this.value.trim() || t('未命名项目', 'Untitled project'); this.value = p.name; scheduleSave(); updatePreviewMeta(); updateSummary(); } });
     var pipeSel = h('select', { id: 'wb-pipeline-select', onchange: function () { onPipelineChange(this.value); } });
     ((S.data.pipelines && S.data.pipelines.pipelines) || []).forEach(function (pl) {
       pipeSel.appendChild(h('option', { value: pl.id, text: pl.id + ' · ' + langField(pl, 'title', 'title_en') + ' · ' + pl.duration_s + 's / ' + pl.shot_count + t(' 镜', ' shots') + (pl.theme_id ? (' · ' + t('关联 ', 'for ') + pl.theme_id) : '') }));
     });
     pipeSel.appendChild(h('option', { value: 'blank', text: t('blank · 自由项目（无示范管线）', 'blank · free project (no demo pipeline)') }));
     pipeSel.value = p.pipeline_id || 'blank';
-    body.appendChild(h('div', { class: 'wb-field' },
-      h('label', { text: t('示范管线', 'Demonstration pipeline') }), pipeSel,
-      h('span', { class: 'wb-tiny', text: t('换管线只换方法、模板与模型清单，保留当前主题；分镜会按管线模板重置，不会在浏览器里偷偷调用任何在线模型。', 'Changing the pipeline swaps method, template and model list while keeping the current topic; shots reset to the pipeline template. Nothing is called online behind the scenes.') })
-    ));
-
-    // template select
     var tplSel = h('select', { id: 'wb-template-select', onchange: function () { onTemplateChange(this.value); } });
     templates().forEach(function (tp) {
       tplSel.appendChild(h('option', { value: tp.id, text: tp.id + ' · ' + langField(tp, 'title', 'title_en') }));
     });
     if (p.template_id === 'custom') tplSel.appendChild(h('option', { value: 'custom', text: t('custom · 自定义分镜时长', 'custom · custom shot timing') }));
     tplSel.value = p.template_id;
-    body.appendChild(h('div', { class: 'wb-field' },
-      h('label', { text: t('分镜模板（每镜时长可在“分镜”页微调）', 'Storyboard template (adjust each shot on the Shots tab)') }), tplSel
-    ));
-
-    // demo select
     var demoSel = h('select', { id: 'wb-demo-select', onchange: function () { if (this.value) openDemo(this.value); } });
-    demoSel.appendChild(h('option', { value: '', text: t('— 打开 batch-01 示例工程 —', '— Open a batch-01 demo project —') }));
-    ((S.data.demos && S.data.demos.projects) || []).forEach(function (d) {
+    demoSel.appendChild(h('option', { value: '', text: t('— 选择其他示例工程 —', '— Choose another demo project —') }));
+    demos.forEach(function (d) {
       demoSel.appendChild(h('option', { value: d.id, text: d.id + ' · ' + d.name }));
     });
     demoSel.value = (p.id && p.id.indexOf('demo-') === 0) ? p.id : '';
-    body.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('示例工程（15 秒 3 镜试装）', 'Demo projects (15 s / 3 shots)') }), demoSel));
-
     var importInput = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: function () { if (this.files && this.files[0]) importProjectFile(this.files[0]); this.value = ''; } });
-    body.appendChild(h('div', { class: 'wb-inline' },
-      h('button', { class: 'wb-btn', type: 'button', text: t('＋ 新建空白项目', '+ New blank project'), onclick: newBlank }),
-      h('button', { class: 'wb-btn', type: 'button', text: t('导入 .midicn-project.json', 'Import .midicn-project.json'), onclick: function () { importInput.click(); } }),
-      h('button', { class: 'wb-btn', type: 'button', text: t('导出项目 JSON', 'Export project JSON'), onclick: exportProjectFile }),
-      importInput
+    body.appendChild(h('details', { class: 'wb-adv' },
+      h('summary', { text: t('高级设置（项目名、管线、模板、其他示例、导入导出）', 'Advanced (name, pipeline, template, demos, import/export)') }),
+      h('div', { class: 'wb-adv-body' },
+        h('div', { class: 'wb-field' }, h('label', { text: t('项目名称（导出文件名用）', 'Project name (used in export filename)') }), nameInput),
+        h('div', { class: 'wb-field' }, h('label', { text: t('示范管线（决定时长与分镜结构）', 'Demonstration pipeline (timing & shot structure)') }), pipeSel,
+          h('span', { class: 'wb-tiny', text: t('换管线会按该管线重置分镜，保留当前主题；不会调用任何在线模型。', 'Changing the pipeline resets shots to its template while keeping the topic; no online model is called.') })),
+        h('div', { class: 'wb-field' }, h('label', { text: t('分镜模板（每镜时长可稍后在“分镜”里微调）', 'Storyboard template (tweak shots later)') }), tplSel),
+        h('div', { class: 'wb-field' }, h('label', { text: t('其他示例工程（15 秒 3 镜）', 'Other demo projects (15 s / 3 shots)') }), demoSel),
+        h('div', { class: 'wb-inline' },
+          h('button', { class: 'wb-btn', type: 'button', text: t('＋ 新建空白项目', '+ New blank project'), onclick: newBlank }),
+          h('button', { class: 'wb-btn', type: 'button', text: t('导入项目 JSON', 'Import project JSON'), onclick: function () { importInput.click(); } }),
+          h('button', { class: 'wb-btn', type: 'button', text: t('导出项目 JSON', 'Export project JSON'), onclick: exportProjectFile }),
+          importInput
+        ),
+        h('p', { class: 'wb-tiny', text: t('草稿与本地素材保存在这台电脑的浏览器里，不上传云端；API Key 只在当前标签页会话中保存，不写入项目文件。', 'Drafts and local media stay in this browser; nothing is uploaded. API keys live only in this tab session and are never written into project files.') })
+      )
     ));
-    body.appendChild(h('p', { class: 'wb-tiny', text: t('草稿自动保存在本浏览器 localStorage；不上传云端。API Key 只在当前标签页的 sessionStorage 保存，不写入项目 JSON。', 'Drafts auto-save in this browser localStorage; nothing is uploaded. API keys live only in this tab sessionStorage and are never written into project JSON.') }));
+
+    body.appendChild(h('div', { class: 'wb-next-row' },
+      h('button', { class: 'wb-btn primary wb-next-btn', type: 'button', text: t('下一步：准备配乐与画面 →', 'Next: score & visual →'), onclick: function () { setActiveTab('models'); } }),
+      h('span', { class: 'wb-tiny', text: t('分镜和字幕已自动生成，不用修改也能直接导出。', 'Shots and subtitles are already filled — you can export without editing them.') })
+    ));
     dom.basic.appendChild(body);
   }
 
@@ -912,7 +1089,7 @@
     var p = S.project;
     clear(dom.storyboard);
     dom.storyboard.appendChild(h('div', { class: 'wb-card-h' },
-      h('h2', {}, h('span', { class: 'wb-step', text: '02' }), t('分镜与时间轴', 'Storyboard & timeline'), h('span', { class: 'wb-h-meta', text: p.shots.length + t(' 镜 · ', ' shots · ') + p.duration_s + ' s' })),
+      h('h2', {}, h('span', { class: 'wb-step', text: '▦' }), t('分镜与时长（可选）', 'Shots & timing (optional)'), h('span', { class: 'wb-h-meta', text: p.shots.length + t(' 镜 · ', ' shots · ') + p.duration_s + ' s' })),
       h('button', { class: 'wb-btn sm', type: 'button', text: t('按模板重置', 'Reset to template'), onclick: function () {
         var tp = getTemplate(p.template_id === 'custom' ? 'shots-3x5' : p.template_id);
         stopPlayback(); applyTemplateKeepScenes(p, tp); fitSubtitles(p); scheduleSave(); renderAll();
@@ -920,7 +1097,7 @@
       } })
     ));
     var body = h('div', { class: 'wb-card-b' });
-    body.appendChild(h('p', { class: 'wb-tiny', text: t('总时长随每镜时长自动累加；改时长会把模板标为 custom，并把超出新时长的字幕收回到片尾内。', 'Total duration is the sum of shots; editing a duration marks the template custom and clamps subtitles that fall past the new end.') }));
+    body.appendChild(h('p', { class: 'wb-card-sub', text: t('默认分镜已经配好，不需要改也能直接导出。想微调每个镜头的时长、场景文字或转场，再改这里。', 'Default shots are ready — no edits needed to export. Adjust durations, scene text or transitions only if you want to fine-tune.') }));
     var list = h('div', { class: 'wb-list' });
     p.shots.forEach(function (shot, idx) {
       var durInput = h('input', { type: 'number', min: 1, max: 30, step: 0.5, value: shot.duration_s, 'aria-label': t('镜头时长（秒）', 'Shot duration (s)'), onchange: function () {
@@ -963,11 +1140,11 @@
     var p = S.project;
     clear(dom.subtitles);
     dom.subtitles.appendChild(h('div', { class: 'wb-card-h' },
-      h('h2', {}, h('span', { class: 'wb-step', text: '03' }), t('字幕与可选 LLM 助手', 'Subtitles & optional LLM'), h('span', { class: 'wb-h-meta', text: p.subtitles.length + t(' 条', ' lines') })),
+      h('h2', {}, h('span', { class: 'wb-step', text: 'Aa' }), t('歌词与字幕（可选）', 'Lyrics & captions (optional)'), h('span', { class: 'wb-h-meta', text: p.subtitles.length + t(' 条', ' lines') })),
       h('button', { class: 'wb-btn sm', type: 'button', text: t('＋ 添加字幕', '+ Add subtitle'), onclick: addSubtitle })
     ));
     var body = h('div', { class: 'wb-card-b' });
-    body.appendChild(h('p', { class: 'wb-tiny', text: t('字幕完全可编辑；核心流程不调用 LLM。需要扩写时可手动开启本页下方的可选助手（自带 API Key 或本地 OpenAI 兼容端点）。', 'Subtitles are fully editable; the core flow never calls an LLM. Enable the optional assistant on this tab only if you want expansion with your own key or a local OpenAI-compatible endpoint.') }));
+    body.appendChild(h('p', { class: 'wb-card-sub', text: t('默认字幕已按主题写好，不改也能导出。想改文案、时间或让歌词对齐，再编辑这里；不需要调用任何在线模型。', 'Default captions are already filled for the topic; no edits needed to export. Change text, timing or alignment here — no online model is needed.') }));
     var list = h('div', { class: 'wb-list' });
     if (!p.subtitles.length) list.appendChild(h('p', { class: 'wb-muted', text: t('还没有字幕，点击右上角添加。', 'No subtitles yet; add one from the top right.') }));
     p.subtitles.forEach(function (sub, idx) {
@@ -1007,8 +1184,6 @@
       h('div', { class: 'wb-field' }, h('label', { text: t('全局位置', 'Default position') }), h('select', { onchange: function () { st.position = this.value; scheduleSave(); drawAt(S.playback.t); } },
         ['bottom', 'center', 'top'].map(function (v) { return h('option', { value: v, text: v, selected: st.position === v }); })))
     );
-    body.appendChild(styleGrid);
-
     // Optional LLM block
     var llmSlot = ensureLlmSlot(p);
     var llmBox = h('div', { class: 'wb-notes' });
@@ -1041,7 +1216,10 @@
       llmBox.appendChild(llmStatus);
       llmBox.appendChild(suggestArea);
     }
-    body.appendChild(llmBox);
+    body.appendChild(h('details', { class: 'wb-adv' },
+      h('summary', { text: t('字幕样式与 LLM 助手（进阶，可选）', 'Caption style & LLM assistant (advanced, optional)') }),
+      h('div', { class: 'wb-adv-body' }, styleGrid, llmBox)
+    ));
     dom.subtitles.appendChild(body);
     renderStepNav();
   }
@@ -1056,74 +1234,116 @@
   }
 
   // ─────────────────────────── model slots & channels ───────────────────────────
-  function channelTabs(cur, setter, options) {
-    return h('div', { class: 'wb-tabs', role: 'tablist' }, options.map(function (o) {
+  function choiceCards(cur, setter, options) {
+    return h('div', { class: 'wb-choice-grid' }, options.map(function (o) {
       var on = cur === o.id;
-      return h('button', { class: 'wb-tab' + (on ? ' on' : ''), type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false', text: o.label, onclick: function () { if (!on) setter(o.id); } });
+      return h('button', { class: 'wb-choice-btn' + (on ? ' on' : '') + (o.wide ? ' wide' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false', onclick: function () { if (!on) setter(o.id); } },
+        h('b', { text: o.label }),
+        h('span', { class: 'wb-choice-desc', text: o.desc || '' })
+      );
     }));
+  }
+  function scoreSummaryTitle(p) {
+    if (!p.score) return '';
+    if (p.score.source === 'site-library') {
+      var a = assetById(p.score.asset_id);
+      return (a && a.title) || p.score.model_name || t('现成素材', 'Open asset');
+    }
+    return p.score.local_name || p.score.model_name || channelLabel(p.score.source);
+  }
+  function visualSummaryText(p) {
+    var v = p.visual || { kind: 'template' };
+    if (v.kind === 'template') return t('按主题自动生成渐变背景，无需外部素材。', 'Themed gradient background — no external asset needed.');
+    if (v.kind === 'image') return t('全片静态图片背景', 'Static image background for the whole video');
+    if (v.origin === 'local-engine') return t('本地引擎生成的视频镜头', 'Video shot generated by your local engine');
+    if (v.src) return t('站点 MV 的 15 秒静音预告，自动循环', '15 s muted site MV teaser, loops automatically');
+    return t('本地上传的视频', 'Locally uploaded video');
   }
   function renderModelSlots() {
     var p = S.project;
     clear(dom.models);
-    dom.models.appendChild(h('div', { class: 'wb-card-h' }, h('h2', {}, h('span', { class: 'wb-step', text: '04' }), t('素材槽位与模型接入通道', 'Slots & model access channels'))));
+    dom.models.appendChild(h('div', { class: 'wb-card-h' },
+      h('h2', {}, h('span', { class: 'wb-step', text: '02' }), t('配乐与画面', 'Score & visual')),
+      h('p', { class: 'wb-card-sub', text: t('先准备声音和画面。两种都准备好后，就能到下一步试听并导出。', 'Prepare the sound and picture here. Once both are ready, go to the next step to preview and export.') })
+    ));
     var body = h('div', { class: 'wb-card-b' });
 
-    // ── score slot
-    var scoreCard = h('div', { class: 'wb-row' });
-    var scorePillCls = p.score && p.score.release_status === 'open' ? 'good' : p.score ? (p.score.release_status === 'pending_review' ? 'warn' : 'accent') : '';
-    var scorePillText = p.score ? (p.score.release_status === 'open' ? t('可用', 'ready') : (p.score.release_status === 'pending_review' ? t('已锁定', 'locked') : channelLabel(p.score.source))) : t('未选', 'empty');
-    scoreCard.appendChild(h('div', { class: 'wb-row-head' }, h('span', { text: t('配乐槽位（本次导出）', 'Score slot (this export)') }), h('span', { class: 'wb-pill ' + scorePillCls, text: scorePillText })));
+    // ── score card
+    var scoreCard = h('div', { class: 'wb-slot-card' });
+    var scoreReady = !!p.score && !scoreAssetMissing(p);
+    var scorePillCls = scoreReady ? 'good' : p.score ? 'warn' : 'muted';
+    var scorePillText = scoreReady ? t('已准备好', 'Ready') : p.score ? t('需要重新选择', 'Needs file') : t('待选择', 'Not chosen');
+    scoreCard.appendChild(h('div', { class: 'wb-slot-head' },
+      h('div', { class: 'wb-slot-title' }, h('span', { class: 'wb-slot-ico', text: '♪' }), h('b', { text: t('配乐', 'Score') })),
+      h('span', { class: 'wb-pill ' + scorePillCls, text: scorePillText })
+    ));
     var scoreChannel = p.score ? (p.score.source === 'site-library' ? 'asset' : p.score.source === 'local-upload' ? 'upload' : p.score.source) : 'asset';
-    scoreCard.appendChild(channelTabs(scoreChannel, setScoreChannel, [
-      { id: 'asset', label: t('现成素材', 'Open asset') },
-      { id: 'upload', label: t('本地上传', 'Local upload') },
-      { id: 'byok', label: t('第三方 API', 'Third-party API') },
-      { id: 'local-engine', label: t('本地引擎', 'Local engine') }
+    var scoreSub = '';
+    if (!p.score) scoreSub = t('还没有配乐；不选也可以导出，但视频会没有声音。', 'No score yet; you can still export, but the video will be silent.');
+    else if (p.score.source === 'site-library') {
+      var scoreAsset = assetById(p.score.asset_id);
+      scoreSub = (p.score.license && p.score.license.name ? p.score.license.name + ' · ' : '') + (p.score.is_preview_excerpt ? t('25 秒站点预览片段，超出会自动循环', '25 s site preview excerpt, loops when longer') : (scoreAsset && scoreAsset.total ? scoreAsset.total + t(' 分', ' pts') : ''));
+    } else {
+      scoreSub = channelLabel(p.score.source) + (p.score.local_name ? ' · ' + p.score.local_name : '');
+    }
+    scoreCard.appendChild(h('div', { class: 'wb-slot-summary' + (scoreReady ? ' ready' : p.score ? ' warn' : '') },
+      h('b', { text: p.score ? scoreSummaryTitle(p) : t('还没有配乐', 'No score yet') }),
+      h('span', { class: 'wb-tiny', text: scoreSub })
+    ));
+    scoreCard.appendChild(choiceCards(scoreChannel, setScoreChannel, [
+      { id: 'asset', label: t('从素材库选', 'From library'), desc: t('现成开放配乐，直接试听', 'Open ready tracks, instantly playable') },
+      { id: 'local-engine', label: t('本地 AI 生成', 'Local AI generate'), desc: t('用自己电脑上的模型生成', 'Generate on your own computer') },
+      { id: 'upload', label: t('上传音频文件', 'Upload audio'), desc: t('已有 MP3 / WAV / M4A', 'Your own MP3 / WAV / M4A') },
+      { id: 'byok', label: t('第三方 API', 'Third-party API'), desc: t('进阶：连接外部音乐服务', 'Advanced: external music service') }
     ]));
+
+    var scoreConfig = h('div', { class: 'wb-slot-config' });
     if (scoreChannel === 'asset') {
       var selA = h('select', { id: 'wb-score-asset', onchange: function () {
         if (!this.value) { clearScoreSelection(); return; }
         var a = assetById(this.value);
-        if (a) { if (a.release_status !== 'open') { setBanner(t('该素材为 pending_review，已锁定，不能加入导出。', 'This asset is pending_review and locked from export.'), 'warn'); renderModelSlots(); return; } setScoreFromAsset(a); }
+        if (a) { if (a.release_status !== 'open') { setBanner(t('该素材尚未通过复核，已锁定，不能加入导出。', 'This asset is still pending review and locked from export.'), 'warn'); renderModelSlots(); return; } setScoreFromAsset(a); }
       } });
       selA.appendChild(h('option', { value: '', text: t('— 不选择配乐（静音导出）—', '— No score (silent export) —') }));
       openAssets().forEach(function (a) {
-        var label = a.theme_id + ' · ' + (a.title || '') + ' · ' + a.model_name + ' · ' + (a.total || '') + t(' 分', ' pts');
+        var label = a.theme_id + ' · ' + (a.title || '') + ' · ' + a.model_name;
         selA.appendChild(h('option', { value: a.asset_id, text: label }));
       });
       if (p.score && p.score.source === 'site-library') selA.value = p.score.asset_id;
-      scoreCard.appendChild(selA);
+      scoreConfig.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('选择一首现成配乐', 'Choose a ready score') }), selA));
       if (p.score && p.score.source === 'site-library') {
-        scoreCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: (p.score.license && p.score.license.name ? p.score.license.name + ' · ' : '') + (p.score.is_preview_excerpt ? t('25 秒站点预览片段（非完整歌曲）', '25 s site preview excerpt (not the full track)') : '') }));
+        scoreConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: (p.score.license && p.score.license.name ? p.score.license.name + ' · ' : '') + (p.score.is_preview_excerpt ? t('25 秒预览片段（不是完整歌曲）；项目更长时会自动循环播放。', '25 s preview excerpt (not the full song); loops automatically when the project is longer.') : '') }));
       } else {
-        scoreCard.appendChild(h('div', { class: 'wb-tiny', text: t('当前没有配乐；可在“现成素材”选一首，或切到其它通道上传。', 'No score selected; pick an open asset or switch channel to upload one.') }));
+        scoreConfig.appendChild(h('div', { class: 'wb-tiny', text: t('也可以直接去“本地 AI 生成”或“上传音频文件”。', 'You can also use Local AI generate or Upload audio.') }));
       }
     } else if (scoreChannel === 'upload') {
       var scoreFile = h('input', { type: 'file', accept: 'audio/*', onchange: function () { if (this.files && this.files[0]) attachLocalScore(this.files[0], 'local-upload'); this.value = ''; } });
-      scoreCard.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传本机生成的音频（MP3/WAV/M4A；文件不会离开此浏览器）', 'Upload audio generated on your machine (MP3/WAV/M4A; never leaves this browser)') }), scoreFile));
-      if (S.local.audio) scoreCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) + ' · SHA-256 ' + (S.local.audio.meta.sha256 || '').slice(0, 16) + '…' }));
-      else scoreCard.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('上次选择的本地音频已失效（刷新后需重新选择：', 'The previously chosen local audio is no longer available (choose it again: ') + p.score.local_name + '）。' : t('尚未选择本机音频；导出前必须选择。', 'No local audio chosen yet; required before export.') }));
+      scoreConfig.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('选择本机音频文件（不会上传到网站）', 'Choose an audio file (never uploaded)') }), scoreFile));
+      if (S.local.audio) scoreConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) + ' · SHA-256 ' + (S.local.audio.meta.sha256 || '').slice(0, 16) + '…' }));
+      else scoreConfig.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('找不到上次的本地音频“' + p.score.local_name + '”，请重新选择文件。', 'Could not find the previous local audio “' + p.score.local_name + '” — choose the file again.') : t('还没有选择音频文件；导出前需要选择。', 'No audio file chosen yet; required before export.') }));
     } else if (scoreChannel === 'local-engine') {
       var engOnline = S.engine.status === 'online';
       var engReady = engOnline && S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok;
-      scoreCard.appendChild(h('div', { class: 'wb-eng-callout' },
+      scoreConfig.appendChild(h('div', { class: 'wb-eng-callout' },
         h('div', { class: 'wb-inline' },
           h('i', { class: 'wb-dot ' + (engReady ? 'good' : S.engine.status === 'checking' ? 'checking' : 'bad') }),
           h('b', { text: engineStatusLabel() }),
-          h('span', { class: 'wb-tiny', text: engineBase() + (engineGpuLabel() ? ' · ' + engineGpuLabel() : '') })
+          h('span', { class: 'wb-tiny', text: engineGpuLabel() || '' })
         ),
-        h('p', { class: 'wb-tiny', text: t('在右侧“引擎与生成”面板选择本地模型并点击生成，结果会自动下载到浏览器并填入本槽位（附 SHA-256 与生成记录）。也可以手动上传本地引擎已导出的音频。', 'Pick a local model in the right-hand Engine & Generate panel and click Generate; the result is fetched into the browser and applied to this slot with SHA-256 and provenance. You can also upload audio exported from your local engine.') }),
+        h('p', { class: 'wb-tiny', text: engReady
+          ? t('本地引擎已连接。打开右侧“本地生成”，选好模型和描述后点“生成配乐”，完成后会自动填入这里。', 'Local engine connected. Open “Local generate” on the right, pick a model and prompt, then click Generate score — the result fills in here automatically.')
+          : t('本地引擎还没启动。先在电脑上按指导启动 Runner，再回来点“重新检测”。', 'The local engine is not running yet. Start the Runner on your computer following the guide, then click Re-check.') }),
         h('div', { class: 'wb-inline' },
-          h('button', { class: 'wb-btn sm primary', type: 'button', text: t('打开引擎与生成面板', 'Open Engine & Generate'), onclick: function () { openEnginePanel(true); } }),
+          h('button', { class: 'wb-btn sm primary', type: 'button', text: t('打开本地生成面板', 'Open Local generate'), onclick: function () { openEnginePanel(true); S.engine.kind = 'music'; saveEnginePrefs(); renderEnginePanel(); } }),
           h('button', { class: 'wb-btn sm', type: 'button', disabled: S.engine.status === 'checking', text: S.engine.status === 'checking' ? t('检测中…', 'Checking…') : t('重新检测', 'Re-check'), onclick: function () { checkEngine(true); } }),
           h('a', { class: 'wb-btn sm', href: '../deploy/', text: t('安装 Runner ↗', 'Install Runner ↗') })
         )
       ));
-      if (S.local.audio) scoreCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) + ' · SHA-256 ' + (S.local.audio.meta.sha256 || '').slice(0, 16) + '…' }));
-      else scoreCard.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('上次生成的本地音频已失效（刷新后可在引擎面板“最近生成”里重新填入：', 'The previously generated audio is no longer in memory (re-apply it from Recent generations or re-generate: ') + p.score.local_name + '）。' : t('尚未生成或选择本地音频；导出前必须填入。', 'No local audio yet; required before export.') }));
+      if (S.local.audio) scoreConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) + ' · SHA-256 ' + (S.local.audio.meta.sha256 || '').slice(0, 16) + '…' }));
+      else scoreConfig.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('尚未取回上次生成的音频“' + p.score.local_name + '”。可在右侧“最近生成”里重新填入，或重新生成。', 'The previously generated audio “' + p.score.local_name + '” is not loaded. Re-apply it from Recent generations or generate again.') : t('还没有本地生成的音频；生成后会自动填入。', 'No local generated audio yet; it will be filled in automatically.') }));
       var uploadGenLocal = h('input', { type: 'file', accept: 'audio/*', onchange: function () { if (this.files && this.files[0]) attachLocalScore(this.files[0], 'local-engine'); this.value = ''; } });
-      scoreCard.appendChild(h('details', { class: 'wb-eng-details' }, h('summary', { text: t('高级 / 手动上传本地音频', 'Advanced / upload local audio') }),
-        h('div', { class: 'wb-field' }, h('label', { text: t('上传本地引擎生成/导出的音频（可选；手动回填）', 'Upload audio generated/exported by your engine (optional manual fallback)') }), uploadGenLocal)
+      scoreConfig.appendChild(h('details', { class: 'wb-adv' }, h('summary', { text: t('更多：手动上传本地音频', 'More: upload local audio manually') }),
+        h('div', { class: 'wb-adv-body' }, h('div', { class: 'wb-field' }, h('label', { text: t('上传本地引擎生成的音频', 'Upload audio exported by your local engine') }), uploadGenLocal))
       ));
     } else {
       // byok: per-channel endpoint/model, connection test + upload generated result
@@ -1132,81 +1352,92 @@
       var baseDefault = 'https://api.example.com/v1';
       var phBase = cfg[cfgKey + '_base'] || (cfg.score_base || '') || baseDefault;
       var baseInput = h('input', { type: 'text', value: phBase, placeholder: baseDefault, onchange: function () { cfg[cfgKey + '_base'] = this.value.trim().replace(/\/+$/, ''); persistCfg(p); } });
-      var modelInput = h('input', { type: 'text', value: cfg[cfgKey + '_model'] || cfg.score_model || '', placeholder: t('模型名（服务商里的模型标识）', 'Model id at your provider'), onchange: function () { cfg[cfgKey + '_model'] = this.value.trim(); if (p.score && p.score.source === 'byok' && !S.local.audio) p.score.model_name = cfg[cfgKey + '_model'] || t('第三方 API 模型', 'Third-party API model'); persistCfg(p); } });
+      var modelInput = h('input', { type: 'text', value: cfg[cfgKey + '_model'] || cfg.score_model || '', placeholder: t('服务商里的模型标识', 'Model id at your provider'), onchange: function () { cfg[cfgKey + '_model'] = this.value.trim(); if (p.score && p.score.source === 'byok' && !S.local.audio) p.score.model_name = cfg[cfgKey + '_model'] || t('第三方 API 模型', 'Third-party API model'); persistCfg(p); } });
       var keyInput = h('input', { type: 'password', value: S.apiKeys['score-api'] || '', placeholder: 'API Key', autocomplete: 'off', onchange: function () { S.apiKeys['score-api'] = this.value; try { sessionStorage.setItem(SESSION_PREFIX + 'score-api', this.value); } catch (e) {} } });
-      scoreCard.appendChild(h('div', { class: 'wb-grid3' },
+      scoreConfig.appendChild(h('div', { class: 'wb-grid3' },
         h('div', { class: 'wb-field' }, h('label', { text: 'Base URL' }), baseInput),
         h('div', { class: 'wb-field' }, h('label', { text: t('模型名', 'Model') }), modelInput),
         h('div', { class: 'wb-field' }, h('label', { text: 'API Key / Token' }), keyInput)
       ));
       var statusEl = h('div', { class: 'wb-status-text', text: (S.apiStatus['score'] || {}).text || '' });
       if ((S.apiStatus['score'] || {}).kind) statusEl.classList.add(S.apiStatus['score'].kind);
-      scoreCard.appendChild(h('div', { class: 'wb-inline' },
+      scoreConfig.appendChild(h('div', { class: 'wb-inline' },
         h('button', { class: 'wb-btn sm', type: 'button', text: t('测试连接', 'Test connection'), onclick: function () { testConnection('score', scoreChannel, baseInput.value.trim(), S.apiKeys['score-api'] || '', statusEl); } }),
-        h('span', { class: 'wb-tiny', text: t('浏览器直连需服务商允许 CORS；本站不代收费用、不转售。生成结果请用下方上传。', 'Direct browser calls need CORS from the provider; we do not bill or resell. Upload the generated file below.') })
+        h('span', { class: 'wb-tiny', text: t('浏览器直连需服务商允许 CORS；本站不代收费用。生成的文件请在下方上传。', 'Direct browser calls need CORS; we do not bill you. Upload the generated file below.') })
       ));
-      scoreCard.appendChild(statusEl);
+      scoreConfig.appendChild(statusEl);
       var uploadGen = h('input', { type: 'file', accept: 'audio/*', onchange: function () { if (this.files && this.files[0]) attachLocalScore(this.files[0], scoreChannel); this.value = ''; } });
-      scoreCard.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传该通道生成/导出的音频（必需，用于浏览器导出）', 'Upload audio produced by this channel (required for export)') }), uploadGen));
-      if (S.local.audio) scoreCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) }));
-      else scoreCard.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('上次选择的本地音频已失效（刷新后需重新选择：', 'The previously chosen local audio is no longer available (choose it again: ') + p.score.local_name + '）。' : t('尚未上传该通道的音频；导出前必须上传。', 'No audio uploaded for this channel yet; required before export.') }));
+      scoreConfig.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传该通道生成的音频（用于浏览器导出）', 'Upload audio produced by this channel (for export)') }), uploadGen));
+      if (S.local.audio) scoreConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.audio.meta.name + ' · ' + fmtBytes(S.local.audio.meta.size) }));
+      else scoreConfig.appendChild(h('div', { class: 'wb-tiny', text: p.score && p.score.local_name ? t('找不到上次的本地音频“' + p.score.local_name + '”，请重新选择文件。', 'Could not find the previous local audio “' + p.score.local_name + '” — choose it again.') : t('还没有上传音频文件；导出前需要上传。', 'No audio uploaded yet; required before export.') }));
     }
+    scoreCard.appendChild(scoreConfig);
     body.appendChild(scoreCard);
 
-    // ── visual slot
-    var visCard = h('div', { class: 'wb-row' });
+    // ── visual card
+    var visCard = h('div', { class: 'wb-slot-card' });
     var vchannel = visualChannelOf(p);
-    visCard.appendChild(h('div', { class: 'wb-row-head' }, h('span', { text: t('画面槽位（本次导出）', 'Visual slot (this export)') }), h('span', { class: 'wb-pill accent', text: visualLabel(p.visual) })));
-    visCard.appendChild(channelTabs(vchannel, setVisualChannel, [
-      { id: 'video-site', label: t('站点 MV 预告', 'Site MV teaser') },
-      { id: 'video-generate', label: t('本地生成视频', 'Generate locally') },
-      { id: 'video-upload', label: t('上传视频', 'Upload video') },
-      { id: 'image-upload', label: t('上传图片', 'Upload image') },
-      { id: 'template', label: t('模板背景', 'Template background') }
+    var visReady = !visualAssetMissing(p);
+    visCard.appendChild(h('div', { class: 'wb-slot-head' },
+      h('div', { class: 'wb-slot-title' }, h('span', { class: 'wb-slot-ico', text: '▣' }), h('b', { text: t('画面', 'Visual') })),
+      h('span', { class: 'wb-pill ' + (visReady ? 'good' : 'warn'), text: visReady ? t('已准备好', 'Ready') : t('需要重新选择', 'Needs file') })
+    ));
+    visCard.appendChild(h('div', { class: 'wb-slot-summary' + (visReady ? ' ready' : ' warn') },
+      h('b', { text: visualLabel(p.visual) }),
+      h('span', { class: 'wb-tiny', text: visualSummaryText(p) })
+    ));
+    visCard.appendChild(choiceCards(vchannel, setVisualChannel, [
+      { id: 'video-site', label: t('站点 MV 预告', 'Site MV teaser'), desc: t('现成 15 秒静音画面', 'Ready 15 s muted clip') },
+      { id: 'video-generate', label: t('本地 AI 生成视频', 'Local AI generate video'), desc: t('用本地模型生成镜头', 'Generate a shot locally') },
+      { id: 'video-upload', label: t('上传视频', 'Upload video'), desc: t('MP4 / WebM', 'MP4 / WebM') },
+      { id: 'image-upload', label: t('上传图片', 'Upload image'), desc: t('作为全片静态背景', 'Static background') },
+      { id: 'template', label: t('使用主题模板背景', 'Use themed template background'), desc: t('不用选素材，按主题自动生成', 'No asset needed; auto-generated from topic'), wide: true }
     ]));
+    var visConfig = h('div', { class: 'wb-slot-config' });
     if (vchannel === 'video-site') {
       var mvSel = h('select', { id: 'wb-visual-mv', onchange: function () { var m = openMvs().find(function (x) { return x.theme_id === this.value; }.bind(this)); if (m) { stopPlayback(); clearLocalVisualOnly(); p.visual = { kind: 'video', src: m.preview, muted: true, loop: true, fit: 'cover', local_name: null, sha256: null }; updateVisualSlot(); scheduleSave(); renderModelSlots(); renderExport(); syncPreviewMedia(); drawAt(S.playback.t); updatePreviewMeta(); updateSummary(); } } });
-      mvSel.appendChild(h('option', { value: '', text: t('— 选择开放 MV 的 15 秒预告（9 支 open）—', '— Choose an open MV 15 s teaser (9 open) —') }));
-      openMvs().forEach(function (m) { mvSel.appendChild(h('option', { value: m.theme_id, text: m.theme_id + ' · ' + m.title + ' · ' + m.audio_model_name })); });
+      mvSel.appendChild(h('option', { value: '', text: t('— 选择一支开放 MV 的预告 —', '— Choose an open MV teaser —') }));
+      openMvs().forEach(function (m) { mvSel.appendChild(h('option', { value: m.theme_id, text: m.theme_id + ' · ' + m.title })); });
       if (p.visual && p.visual.src) mvSel.value = ((S.data.mvs.mvs.find(function (m) { return m.preview === p.visual.src; }) || {}).theme_id) || '';
-      visCard.appendChild(mvSel);
-      visCard.appendChild(h('div', { class: 'wb-tiny', text: t('MV 预告为 15 秒静音循环画面（原 MV 声音不使用，配乐由配乐槽位提供）；48 秒项目会自动循环。', 'The teaser is a 15 s muted loop (its audio is not used; score comes from the score slot). Longer projects loop it.') }));
+      visConfig.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('选择一支现成画面', 'Choose a ready visual') }), mvSel));
+      visConfig.appendChild(h('div', { class: 'wb-tiny', text: t('15 秒静音循环画面，不会使用 MV 原声；声音由上面的配乐提供。', '15 s muted loop; the MV’s own audio is not used — sound comes from the score above.') }));
     } else if (vchannel === 'video-generate') {
       var vgReady = S.engine.status === 'online' && S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok;
-      visCard.appendChild(h('div', { class: 'wb-eng-callout' },
+      visConfig.appendChild(h('div', { class: 'wb-eng-callout' },
         h('div', { class: 'wb-inline' },
           h('i', { class: 'wb-dot ' + (vgReady ? 'good' : S.engine.status === 'checking' ? 'checking' : 'bad') }),
           h('b', { text: engineStatusLabel() }),
-          h('span', { class: 'wb-tiny', text: engineGpuLabel() || t('Z-Image Turbo → LTX-2.5 22B Distilled', 'Z-Image Turbo → LTX-2.5 22B Distilled') })
+          h('span', { class: 'wb-tiny', text: engineGpuLabel() || '' })
         ),
-        h('p', { class: 'wb-tiny', text: t('在右侧“引擎与生成 → 视频镜头”生成 2–6 秒镜头（Z-Image Turbo 关键帧 + LTX-2.5 22B Distilled NVFP4），完成后自动填入本槽位并参与 720p 导出。', 'Generate a 2–6 s shot in Engine & Generate → Video (Z-Image Turbo keyframe + LTX-2.5 22B Distilled NVFP4); it is fetched and applied here for the 720p export.') }),
+        h('p', { class: 'wb-tiny', text: vgReady
+          ? t('本地引擎已连接。打开右侧“本地生成”，切到“生成视频”并点击生成，完成后自动填入这里。', 'Local engine connected. Open “Local generate” on the right, switch to Generate video and run it — the clip fills in here.')
+          : t('本地引擎还没启动。启动 Runner 后回来点“重新检测”，也可以先用“站点 MV 预告”或上传视频。', 'The local engine is not running yet. Start the Runner and click Re-check, or use Site MV teaser / Upload video for now.') }),
         h('div', { class: 'wb-inline' },
-          h('button', { class: 'wb-btn sm primary', type: 'button', text: t('打开引擎与生成面板', 'Open Engine & Generate'), onclick: function () { openEnginePanel(true); S.engine.kind = 'video'; var list = engineModelsOf('video'); if (list.length) S.engine.model = list[0].slug; saveEnginePrefs(); renderEnginePanel(); } }),
+          h('button', { class: 'wb-btn sm primary', type: 'button', text: t('打开本地生成面板', 'Open Local generate'), onclick: function () { openEnginePanel(true); S.engine.kind = 'video'; var list = engineModelsOf('video'); if (list.length) S.engine.model = list[0].slug; saveEnginePrefs(); renderEnginePanel(); } }),
           h('button', { class: 'wb-btn sm', type: 'button', text: t('重新检测', 'Re-check'), onclick: function () { checkEngine(true); } })
         )
       ));
-      if (S.local.visual && S.local.visual.meta.kind === 'video') visCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) + ' · ' + (p.visual && p.visual.model_name ? p.visual.model_name : '') }));
-      else visCard.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('上次生成的本地视频已失效（刷新后可在引擎面板“最近生成”里重新填入：', 'The previously generated video is no longer in memory (re-apply from Recent generations or re-generate: ') + p.visual.local_name + '）。' : t('尚未生成视频；可切换“上传视频”或“站点 MV 预告”作为替代。', 'No generated video yet; switch to Upload video or Site MV teaser as a fallback.') }));
+      if (S.local.visual && S.local.visual.meta.kind === 'video') visConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) + ' · ' + (p.visual && p.visual.model_name ? p.visual.model_name : '') }));
+      else visConfig.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('尚未取回上次生成的视频“' + p.visual.local_name + '”。可在右侧“最近生成”里重新填入，或重新生成。', 'The previously generated video “' + p.visual.local_name + '” is not loaded. Re-apply it from Recent generations or generate again.') : t('还没有生成视频；生成后会自动填入。', 'No generated video yet; it will be filled in automatically.') }));
     } else if (vchannel === 'video-upload') {
-      visCard.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传本地视频（MP4/WebM，文件不离开此浏览器）', 'Upload a local video (MP4/WebM; stays in this browser)') }), h('input', { type: 'file', accept: 'video/*', onchange: function () { if (this.files && this.files[0]) attachLocalVisual(this.files[0], 'video'); this.value = ''; } })));
-      if (S.local.visual && S.local.visual.meta.kind === 'video') visCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) }));
-      else visCard.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('上次选择的本地视频已失效（刷新后需重新选择：', 'The previously chosen local video is no longer available (choose it again: ') + p.visual.local_name + '）。' : t('尚未选择本地视频；导出前必须选择。', 'No local video chosen yet; required before export.') }));
+      visConfig.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('选择本机视频文件（不会上传到网站）', 'Choose a local video (never uploaded)') }), h('input', { type: 'file', accept: 'video/*', onchange: function () { if (this.files && this.files[0]) attachLocalVisual(this.files[0], 'video'); this.value = ''; } })));
+      if (S.local.visual && S.local.visual.meta.kind === 'video') visConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) }));
+      else visConfig.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('找不到上次的本地视频“' + p.visual.local_name + '”，请重新选择文件。', 'Could not find the previous local video “' + p.visual.local_name + '” — choose it again.') : t('还没有选择视频文件；导出前需要选择。', 'No video file chosen yet; required before export.') }));
     } else if (vchannel === 'image-upload') {
-      visCard.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('上传本地图片（用作全片背景，文件不离开此浏览器）', 'Upload a local image (full background; stays in this browser)') }), h('input', { type: 'file', accept: 'image/*', onchange: function () { if (this.files && this.files[0]) attachLocalVisual(this.files[0], 'image'); this.value = ''; } })));
-      if (S.local.visual && S.local.visual.meta.kind === 'image') visCard.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) }));
-      else visCard.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('上次选择的本地图片已失效（刷新后需重新选择：', 'The previously chosen local image is no longer available (choose it again: ') + p.visual.local_name + '）。' : t('尚未选择本地图片；导出前必须选择。', 'No local image chosen yet; required before export.') }));
+      visConfig.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('选择本机图片（用作全片背景，不会上传）', 'Choose a local image (full background, never uploaded)') }), h('input', { type: 'file', accept: 'image/*', onchange: function () { if (this.files && this.files[0]) attachLocalVisual(this.files[0], 'image'); this.value = ''; } })));
+      if (S.local.visual && S.local.visual.meta.kind === 'image') visConfig.appendChild(h('div', { class: 'wb-tiny wb-break', text: '✓ ' + S.local.visual.meta.name + ' · ' + fmtBytes(S.local.visual.meta.size) }));
+      else visConfig.appendChild(h('div', { class: 'wb-tiny', text: p.visual && p.visual.local_name ? t('找不到上次的本地图片“' + p.visual.local_name + '”，请重新选择文件。', 'Could not find the previous local image “' + p.visual.local_name + '” — choose it again.') : t('还没有选择图片文件；导出前需要选择。', 'No image file chosen yet; required before export.') }));
     } else {
-      visCard.appendChild(h('div', { class: 'wb-tiny', text: t('模板背景：按主题生成渐变色与每镜场景文字，无外部素材，最适合从零开始。', 'Template background: themed gradient plus per-shot scene text, no external asset — best for starting from scratch.') }));
+      visConfig.appendChild(h('div', { class: 'wb-tiny', text: t('模板背景会按主题自动生成渐变色和镜头文字，不用准备素材，适合从零开始。', 'The template background generates a themed gradient and shot text automatically — no asset needed.') }));
     }
+    visCard.appendChild(visConfig);
     body.appendChild(visCard);
 
-    // ── pipeline model list (exact names)
+    // ── pipeline model list (full names, collapsed by default)
     var pipe = getPipeline(p.pipeline_id);
-    var listTitle = h('div', { class: 'wb-row-head', style: 'margin-top:4px' }, h('span', { text: t('本管线模型清单（全部实名·许可提示）', 'Models in this pipeline (full names & licence notes)') }));
-    body.appendChild(listTitle);
     var list = h('div', { class: 'wb-model-list' });
     var ms = (pipe && pipe.model_slots) || [];
-    if (!ms.length) list.appendChild(h('p', { class: 'wb-muted', text: t('自由项目：当前只使用配乐槽位与画面槽位；可随时选择一条示范管线套用其方法。', 'Free project: only score and visual slots are active; choose a demo pipeline to follow a method.') }));
+    if (!ms.length) list.appendChild(h('p', { class: 'wb-muted', text: t('自由项目：当前只使用配乐与画面；可随时选择一条示范管线套用其方法。', 'Free project: only score and visual are used; choose a demo pipeline anytime to follow a method.') }));
     ms.forEach(function (slot) {
       var pending = slot.model_slug === 'ace-music-v1-flash';
       list.appendChild(h('div', { class: 'wb-model-item' },
@@ -1216,7 +1447,17 @@
         h('div', { class: 'wb-model-lic', text: (slot.license || '') + (slot.note ? ' · ' + slot.note : '') })
       ));
     });
-    body.appendChild(list);
+    body.appendChild(h('details', { class: 'wb-adv' },
+      h('summary', { text: t('查看这条管线用到的 AI 模型（完整名称与许可）', 'See the AI models in this pipeline (full names & licences)') }),
+      h('div', { class: 'wb-adv-body' }, list)
+    ));
+
+    body.appendChild(h('div', { class: 'wb-next-row' },
+      h('button', { class: 'wb-btn primary wb-next-btn', type: 'button', text: t('下一步：预览并导出 →', 'Next: preview & export →'), onclick: function () { setActiveTab('export'); } }),
+      h('span', { class: 'wb-tiny', text: scoreReady && visReady
+        ? t('配乐和画面都准备好了，可以试听并导出成片。', 'Score and visual are ready — preview and export your video.')
+        : t('也可以直接去导出；未选配乐会静音，缺失的本地画面会阻止导出。', 'You can still go to export; a missing score is silent, and a missing local visual blocks export.') })
+    ));
     dom.models.appendChild(body);
   }
   function persistCfg(p) { p._cfg = p._cfg || {}; scheduleSave(); }
@@ -1256,6 +1497,8 @@
     S.local.audio = null;
     var P = S.playback;
     if (P.audio) { try { P.audio.pause(); } catch (e) {} P.audio = null; P.audioKey = null; }
+    P.audioState = ''; P.audioDuration = 0; P.audioError = '';
+    if (S.project && S.project.id) mediaDelete('audio', S.project.id);
   }
   function clearLocalVisualOnly() {
     S.visualSeq++;
@@ -1263,7 +1506,8 @@
     S.local.visual = null;
     var P = S.playback;
     if (P.video) { try { P.video.pause(); } catch (e) {} try { P.video.removeAttribute('src'); P.video.load(); } catch (e) {} try { P.video.remove(); } catch (e) {} P.video = null; P.videoKey = null; }
-    P.image = null; P.imageKey = null;
+    P.image = null; P.imageKey = null; P.videoError = '';
+    if (S.project && S.project.id) mediaDelete('visual', S.project.id);
   }
   function afterScoreChange() {
     var p = S.project;
@@ -1290,8 +1534,11 @@
     }
     afterScoreChange();
     if (channel === 'asset') clearBanner();
-    else if (channel === 'local-engine') setBanner(t('已切换到“本地引擎”通道：在右侧“引擎与生成”面板生成配乐，会自动填入本槽位；也可切到“本地上传”手动选文件。', 'Switched to Local engine: generate in the Engine & Generate panel to auto-fill this slot, or use Local upload instead.'), '', null);
-    else setBanner(t('已切换到“', 'Switched to “') + channelLabel(channel === 'upload' ? 'local-upload' : channel) + t('”通道；切换通道会清空上一通道的音频，请重新上传本通道生成的文件。', '”; switching channels clears the previous upload — upload the file produced by this channel.'), '', null);
+    else if (channel === 'local-engine') {
+      S.engine.kind = 'music'; saveEnginePrefs(); renderEnginePanel(); openEnginePanel(true);
+      setBanner(t('已选择“本地 AI 生成”：在右侧“本地生成”里生成配乐，会自动填入这里。', 'Local AI generate selected: generate a score in “Local generate” on the right and it fills in here.'), '', null);
+    }
+    else setBanner(t('已切换到“', 'Switched to “') + channelLabel(channel === 'upload' ? 'local-upload' : channel) + t('”；切换方式会清空上一首音频，请重新上传或连接。', '”; switching methods clears the previous audio — upload or connect again.'), '', null);
   }
   function setScoreFromAsset(asset) {
     var p = S.project;
@@ -1319,6 +1566,7 @@
         next.local_name = file.name; next.sha256 = sha; next.asset_id = null; next.model_slug = null; next.license = null; next.preview = null;
         S.local.audio = { url: url, file: file, sha: sha, source: source, meta: { name: file.name, size: file.size, sha256: sha } };
         p.score = next;
+        persistLocalMedia('audio');
         afterScoreChange(); clearBanner();
       });
     }).catch(function (err) {
@@ -1380,6 +1628,7 @@
         S.local.visual = { url: url, file: file, sha: sha, meta: { name: file.name, size: file.size, sha256: sha, kind: kind } };
         p.visual = { kind: kind, src: null, muted: true, loop: kind === 'video', fit: 'cover', local_name: file.name, sha256: sha };
         S.playback.t = 0;
+        persistLocalMedia('visual');
         afterVisualChange(); clearBanner();
       });
     }).catch(function (err) {
@@ -1404,7 +1653,7 @@
         clearTimeout(timer);
         if (r.ok || r.status < 500) {
           statusEl.className = 'wb-status-text good';
-          statusEl.textContent = t('连接成功（HTTP ' + r.status + '）：', 'Connected (HTTP ' + r.status + '): ') + targets[i] + (channel === 'byok' ? t('。浏览器直连可用；生成结果请上传音频。', '. Browser access works; upload the generated audio.') : t('。引擎在线；可在右侧“引擎与生成”面板直接提交生成任务。', '. Engine is reachable; submit generation jobs from the Engine & Generate panel.'));
+          statusEl.textContent = t('连接成功（HTTP ' + r.status + '）：', 'Connected (HTTP ' + r.status + '): ') + targets[i] + (channel === 'byok' ? t('。浏览器直连可用；生成结果请上传音频。', '. Browser access works; upload the generated audio.') : t('。引擎在线；可在右侧“本地生成”面板直接提交生成任务。', '. Engine is reachable; submit generation jobs from the Local generate panel.'));
           S.apiStatus[slotId] = { kind: 'good', text: statusEl.textContent }; return;
         }
         err = 'HTTP ' + r.status;
@@ -1497,7 +1746,7 @@
     return job.status || '—';
   }
   function engineJobCard(job) {
-    if (!job) return h('div', { class: 'wb-eng-empty', text: t('还没有生成任务。连接本地引擎后，填写描述并点击生成。', 'No generation yet. Connect a local engine, describe what you want and generate.') });
+    if (!job) return h('div', { class: 'wb-eng-empty', text: t('还没有生成任务。选好模型、填好描述，点上方按钮即可生成。', 'No generation yet. Pick a model, describe what you want and click the button above.') });
     var pillCls = job.status === 'done' ? 'good' : job.status === 'error' ? 'bad' : 'accent';
     var card = h('div', { class: 'wb-job wb-job-' + (job.status || 'queued'), dataset: { engJob: '1' } });
     card.appendChild(h('div', { class: 'wb-job-head' },
@@ -1526,7 +1775,7 @@
       });
       card.appendChild(mediaHost);
       if (job.id && S.engine.appliedJobId !== job.id) {
-        card.appendChild(h('button', { class: 'wb-btn sm primary', type: 'button', text: job.kind === 'video' ? t('填入画面槽位', 'Use as visual') : t('填入配乐槽位', 'Use as score'), onclick: function () { applyFinishedJob(job, false); } }));
+        card.appendChild(h('button', { class: 'wb-btn sm primary', type: 'button', text: job.kind === 'video' ? t('填入画面', 'Use as visual') : t('填入配乐', 'Use as score'), onclick: function () { applyFinishedJob(job, false); } }));
       } else if (job.id) {
         card.appendChild(h('div', { class: 'wb-tiny good-text', text: '✓ ' + t('已填入当前工程', 'Applied to this project') }));
       }
@@ -1552,10 +1801,10 @@
     var online = e.status === 'online';
     var checking = e.status === 'checking';
     var head = h('div', { class: 'wb-engine-head' },
-      h('div', { class: 'wb-engine-title' }, h('span', { class: 'wb-panel-kicker', text: 'LOCAL ENGINE' }), h('h2', {}, t('引擎与生成', 'Engine & Generate'))),
+      h('div', { class: 'wb-engine-title' }, h('span', { class: 'wb-panel-kicker', text: t('本地生成 · 引擎与生成', 'LOCAL · ENGINE & GENERATE') }), h('h2', {}, t('本地生成', 'Local generate'))),
       h('div', { class: 'wb-engine-head-actions' },
         h('span', { class: 'wb-pill ' + (online ? 'good' : checking ? '' : 'warn'), text: engineStatusLabel() }),
-        h('button', { class: 'wb-engine-close', type: 'button', title: t('收起面板', 'Close panel'), 'aria-label': t('收起引擎面板', 'Close engine panel'), text: '×', onclick: function () { toggleEnginePanel(false); } })
+        h('button', { class: 'wb-engine-close', type: 'button', title: t('收起面板', 'Close panel'), 'aria-label': t('收起本地生成面板', 'Close local generate panel'), text: '×', onclick: function () { toggleEnginePanel(false); } })
       )
     );
     dom.enginePanel.appendChild(head);
@@ -1570,31 +1819,33 @@
       dom.enginePanel.appendChild(h('div', { class: 'wb-eng-online' },
         h('div', { class: 'wb-eng-online-row' },
           h('i', { class: 'wb-dot ' + (comfy.ok ? 'good' : 'bad') }),
-          h('b', { text: comfy.ok ? t('ComfyUI 在线', 'ComfyUI online') : t('ComfyUI 未连接', 'ComfyUI offline') }),
+          h('b', { text: comfy.ok ? t('可以生成（ComfyUI 已连接）', 'Ready (ComfyUI connected)') : t('ComfyUI 还没启动', 'ComfyUI offline') }),
           h('span', { class: 'wb-tiny', text: comfy.version ? 'v' + comfy.version : '' })
         ),
         engineGpuLabel() ? h('div', { class: 'wb-eng-gpu', text: 'GPU · ' + engineGpuLabel() }) : null,
         !comfy.ok ? h('div', { class: 'wb-eng-inline-warn', text: comfy.error || t('请先启动 ComfyUI（默认 http://127.0.0.1:8188）', 'Start ComfyUI first (default http://127.0.0.1:8188)') }) : null,
-        h('details', { class: 'wb-eng-details' }, h('summary', { text: t('连接设置 · Runner ', 'Connection · Runner ') + (info.version || e.info.version || '') }), connBox, h('div', { class: 'wb-tiny', text: t('输出目录：', 'Output folder: ') + (info.out_dir || '—') }))
+        h('details', { class: 'wb-adv' }, h('summary', { text: t('连接设置 · Runner ', 'Connection · Runner ') + (info.version || e.info.version || '') }), h('div', { class: 'wb-adv-body' }, connBox, h('div', { class: 'wb-tiny', text: t('输出目录：', 'Output folder: ') + (info.out_dir || '—') })))
       ));
     } else {
       var runnerFile = '../assets/studio/deploy/midicn-studio-runner.py';
       var cmd = 'python midicn-studio-runner.py';
       dom.enginePanel.appendChild(h('div', { class: 'wb-eng-offline' },
-        h('p', { class: 'wb-tiny', text: checking ? t('正在检测 http://127.0.0.1:7790/health …', 'Checking http://127.0.0.1:7790/health …') : t('工作台本身不跑推理。启动下面这个本地 Runner（自动连接你的 ComfyUI），就能在页面里直接生成并自动填入配乐或视频。', 'The page does not run inference. Start the local Runner below (it connects to your ComfyUI) to generate scores or videos straight from this page.') }),
-        e.error && !checking ? h('div', { class: 'wb-eng-inline-warn', text: t('未连接：', 'Not connected: ') + e.error }) : null,
-        connBox,
+        h('div', { class: 'wb-eng-offline-title' }, h('b', { text: checking ? t('正在检测本地引擎…', 'Checking local engine…') : t('想用自己的电脑生成？', 'Want to generate on your computer?') })),
+        h('p', { class: 'wb-tiny', text: t('先启动本地引擎（免费、不上传），下面三步完成：', 'Start the local engine first (free, nothing uploaded) — three steps:') }),
+        e.error && !checking ? h('div', { class: 'wb-eng-inline-warn', text: t('没检测到本机 Runner（127.0.0.1:7790 没有响应）。', 'Local Runner not detected (127.0.0.1:7790 did not respond).'), title: String(e.error) }) : null,
         h('div', { class: 'wb-eng-steps' },
-          h('div', { class: 'wb-eng-step' }, h('b', { text: '1' }), h('span', { text: t('启动 ComfyUI（默认 127.0.0.1:8188）', 'Start ComfyUI (default 127.0.0.1:8188)') })),
-          h('div', { class: 'wb-eng-step' }, h('b', { text: '2' }), h('span', { text: t('下载 Runner 并运行：', 'Download the Runner and run:') + ' ' + cmd })),
-          h('div', { class: 'wb-eng-step' }, h('b', { text: '3' }), h('span', { text: t('回到这里点“检测引擎”，即可生成音乐/视频。', 'Click Check engine here to generate music/video.') }))
+          h('div', { class: 'wb-eng-step' }, h('b', { text: '1' }), h('span', { text: t('打开 ComfyUI（默认 127.0.0.1:8188）', 'Open ComfyUI (default 127.0.0.1:8188)') })),
+          h('div', { class: 'wb-eng-step' }, h('b', { text: '2' }), h('span', { text: t('下载 Runner，然后在终端运行：', 'Download the Runner, then run:') + ' ' + cmd })),
+          h('div', { class: 'wb-eng-step' }, h('b', { text: '3' }), h('span', { text: t('回到这里点“重新检测”，即可在右边直接生成。', 'Click Re-check here, then generate right in this panel.') }))
         ),
         h('div', { class: 'wb-inline' },
-          h('a', { class: 'wb-btn sm primary', href: runnerFile, download: 'midicn-studio-runner.py', text: t('下载 Runner（.py）', 'Download Runner (.py)') }),
+          h('a', { class: 'wb-btn sm', href: runnerFile, download: 'midicn-studio-runner.py', text: t('下载 Runner（.py）', 'Download Runner (.py)') }),
           h('button', { class: 'wb-btn sm', type: 'button', id: 'wb-eng-copy-cmd', text: e.copied === 'cmd' ? t('已复制 ✓', 'Copied ✓') : t('复制启动命令', 'Copy command'), onclick: function () { copyText(cmd, function () { S.engine.copied = 'cmd'; renderEnginePanel(); setTimeout(function () { S.engine.copied = ''; }, 1600); }); } }),
-          h('a', { class: 'wb-btn sm', href: '../deploy/', text: t('本地部署指导 ↗', 'Deploy guide ↗') })
+          h('a', { class: 'wb-btn sm', href: '../deploy/', text: t('图文指导 ↗', 'Guide ↗') })
         ),
-        h('p', { class: 'wb-tiny', text: t('Runner 只监听本机 127.0.0.1:7790，只与你的 ComfyUI 通信；生成文件保存在你的电脑上，不上传到本站。', 'Runner binds 127.0.0.1:7790 only and talks only to your ComfyUI; generated files stay on your computer.') })
+        h('details', { class: 'wb-adv' }, h('summary', { text: t('连接设置与检测（进阶）', 'Connection & check (advanced)') }),
+          h('div', { class: 'wb-adv-body' }, connBox, h('p', { class: 'wb-tiny', text: t('Runner 只监听本机 127.0.0.1:7790，只与你的 ComfyUI 通信；生成文件保存在你的电脑上，不上传到本站。', 'Runner binds 127.0.0.1:7790 only and talks only to your ComfyUI; generated files stay on your computer.') }))
+        )
       ));
     }
 
@@ -1633,15 +1884,20 @@
       lyricsArea.value = e.lyrics || '';
       lyricsArea.addEventListener('input', function () { S.engine.lyrics = this.value; });
       lyricsArea.addEventListener('change', saveEnginePrefs);
-      form.appendChild(h('div', { class: 'wb-field' }, h('label', { text: t('歌词（可留空；Stable Audio 3 Medium Base 仅器乐）', 'Lyrics (optional; Stable Audio 3 Medium Base is instrumental-only)') }), lyricsArea));
 
       var durInput = h('input', { type: 'number', min: (model && model.duration_min) || 10, max: (model && model.duration_max) || 240, step: 1, value: e.duration, onchange: function () { S.engine.duration = Math.max(10, Math.min(240, Number(this.value) || 48)); this.value = S.engine.duration; saveEnginePrefs(); } });
       var bpmInput = h('input', { type: 'number', min: 30, max: 260, step: 1, value: e.bpm, onchange: function () { S.engine.bpm = Math.max(30, Math.min(260, Number(this.value) || 96)); this.value = S.engine.bpm; saveEnginePrefs(); } });
       var seedInput = h('input', { type: 'text', id: 'wb-eng-seed', value: e.seed, placeholder: t('留空随机', 'blank = random'), onchange: function () { S.engine.seed = this.value.trim(); saveEnginePrefs(); } });
-      form.appendChild(h('div', { class: 'wb-grid3' },
-        h('div', { class: 'wb-field' }, h('label', { text: t('时长（秒）', 'Duration (s)') }), durInput),
-        h('div', { class: 'wb-field' }, h('label', { text: 'BPM' }), bpmInput),
-        h('div', { class: 'wb-field' }, h('label', { text: t('种子', 'Seed') }), seedInput)
+      form.appendChild(h('details', { class: 'wb-adv' },
+        h('summary', { text: t('更多参数（歌词、时长、BPM、种子）', 'More options (lyrics, duration, BPM, seed)') }),
+        h('div', { class: 'wb-adv-body' },
+          h('div', { class: 'wb-field' }, h('label', { text: t('歌词（可留空；Stable Audio 3 Medium Base 仅器乐）', 'Lyrics (optional; Stable Audio 3 Medium Base is instrumental-only)') }), lyricsArea),
+          h('div', { class: 'wb-grid3' },
+            h('div', { class: 'wb-field' }, h('label', { text: t('时长（秒）', 'Duration (s)') }), durInput),
+            h('div', { class: 'wb-field' }, h('label', { text: 'BPM' }), bpmInput),
+            h('div', { class: 'wb-field' }, h('label', { text: t('种子', 'Seed') }), seedInput)
+          )
+        )
       ));
     } else {
       var vPrompt = h('textarea', { id: 'wb-eng-prompt', rows: 4, placeholder: t('描述一个镜头：主体、场景、光线、镜头运动、氛围…', 'Describe one shot: subject, setting, light, camera motion, mood…') });
@@ -1656,10 +1912,13 @@
       var vDurSel = h('select', { id: 'wb-eng-vdur', onchange: function () { S.engine.videoDuration = Number(this.value) || 4; saveEnginePrefs(); } });
       [2, 3, 4, 5, 6].forEach(function (d) { vDurSel.appendChild(h('option', { value: d, text: d + t(' 秒', ' s'), selected: Number(e.videoDuration) === d })); });
       var vSeed = h('input', { type: 'text', id: 'wb-eng-seed', value: e.seed, placeholder: t('留空随机', 'blank = random'), onchange: function () { S.engine.seed = this.value.trim(); saveEnginePrefs(); } });
-      form.appendChild(h('div', { class: 'wb-grid3' },
-        h('div', { class: 'wb-field' }, h('label', { text: t('画幅', 'Aspect') }), sizeSel),
-        h('div', { class: 'wb-field' }, h('label', { text: t('时长', 'Duration') }), vDurSel),
-        h('div', { class: 'wb-field' }, h('label', { text: t('种子', 'Seed') }), vSeed)
+      form.appendChild(h('details', { class: 'wb-adv' },
+        h('summary', { text: t('更多参数（画幅、时长、种子）', 'More options (aspect, duration, seed)') }),
+        h('div', { class: 'wb-adv-body' }, h('div', { class: 'wb-grid3' },
+          h('div', { class: 'wb-field' }, h('label', { text: t('画幅', 'Aspect') }), sizeSel),
+          h('div', { class: 'wb-field' }, h('label', { text: t('时长', 'Duration') }), vDurSel),
+          h('div', { class: 'wb-field' }, h('label', { text: t('种子', 'Seed') }), vSeed)
+        ))
       ));
     }
 
@@ -1674,7 +1933,7 @@
     if (online && !(S.engine.info && S.engine.info.comfyui && S.engine.info.comfyui.ok)) {
       form.appendChild(h('div', { class: 'wb-eng-inline-warn', text: t('ComfyUI 未连接，启动后再点“检测引擎”。', 'ComfyUI is offline; start it and click Check engine.') }));
     } else if (!online) {
-      form.appendChild(h('div', { class: 'wb-tiny', text: t('连接本地 Runner 后按钮可用；离线时仍可在“素材”页用现成素材、上传或 BYOK。', 'Available after connecting the local Runner; offline, use ready assets, upload or BYOK on the Assets tab.') }));
+      form.appendChild(h('div', { class: 'wb-tiny', text: t('连接本地 Runner 后按钮可用；离线时仍可在第 2 步用现成素材、上传或第三方 API。', 'Available after connecting the local Runner; offline, use ready assets, upload or a third-party API in step 2.') }));
     }
     dom.enginePanel.appendChild(form);
 
@@ -1688,8 +1947,8 @@
         hist.appendChild(h('div', { class: 'wb-hist-item' },
           h('div', { class: 'wb-hist-main' }, h('b', { text: (j.kind === 'video' ? '🎬 ' : '♪ ') + (j.model_name || j.model) }), h('span', { class: 'wb-tiny', text: (j.finished_at || j.created_at || '').replace('T', ' ').slice(0, 19) + (primary ? ' · ' + primary.filename : '') })),
           h('div', { class: 'wb-hist-actions' },
-            primary ? h('a', { class: 'wb-btn sm', href: engineUrl(primary.url), download: primary.filename, text: t('下载', 'Download') }) : null,
-            primary ? h('button', { class: 'wb-btn sm', type: 'button', text: t('填入工程', 'Apply'), onclick: function () { applyFinishedJob(j, false); } }) : null
+            primary && online ? h('a', { class: 'wb-btn sm', href: engineUrl(primary.url), download: primary.filename, text: t('下载', 'Download') }) : null,
+            primary && online ? h('button', { class: 'wb-btn sm', type: 'button', text: t('填入工程', 'Apply'), onclick: function () { applyFinishedJob(j, false); } }) : (!online ? h('span', { class: 'wb-tiny', text: t('重新连接后可填入', 'Reconnect to apply') }) : null)
           )
         ));
       });
@@ -1833,10 +2092,11 @@
       var kf = (job.outputs || []).find(function (o) { return o.kind === 'image'; });
       p.visual = { kind: 'video', src: null, muted: true, loop: true, fit: 'cover', local_name: out.filename, sha256: sha, origin: 'local-engine', model_name: job.model_name || job.model, model_slug: job.model, job_id: job.id, seed: job.params && job.params.seed, keyframe: kf ? kf.filename : null };
       S.playback.t = 0;
+      persistLocalMedia('visual');
       logEngineUsage(p, 'generate-video', job, out);
       afterVisualChange();
       if (!auto) setActiveTab('storyboard');
-      setBanner(t('已用 ', 'Generated with ') + (job.model_name || job.model) + t(' 生成视频并填入画面槽位（', ' and applied to the visual slot (') + out.filename + t('）；可继续导出或替换。', '); continue editing or export.'), 'good');
+      setBanner(t('已用 ', 'Generated with ') + (job.model_name || job.model) + t(' 生成视频并填入画面（', ' and applied to the visual (') + out.filename + t('）；可继续预览导出，或在第 2 步替换。', '); preview/export, or swap it in step 2.'), 'good');
     } else {
       stopPlayback();
       S.audioSeq++;
@@ -1850,9 +2110,10 @@
       next.license = model.license ? { name: model.license } : null;
       next.job_id = job.id; next.seed = job.params && job.params.seed; next.duration_s = job.params && job.params.duration_s;
       p.score = next;
+      persistLocalMedia('audio');
       logEngineUsage(p, 'generate-music', job, out);
       afterScoreChange();
-      setBanner(t('已用 ', 'Generated with ') + (job.model_name || job.model) + t(' 生成配乐并填入配乐槽位（', ' and applied to the score slot (') + out.filename + t('）；可继续改分镜、字幕或直接导出。', '); edit shots/subtitles or export.'), 'good');
+      setBanner(t('已用 ', 'Generated with ') + (job.model_name || job.model) + t(' 生成配乐并填入（', ' and applied as score (') + out.filename + t('）；可以直接到第 3 步“导出成片”试听导出。', '); go to step 3 “Export” to preview and export.'), 'good');
     }
     S.engine.appliedJobId = job.id;
     job.applied = true;
@@ -1938,8 +2199,8 @@
       if (p.score.source === 'site-library' && p.score.release_status !== 'open') errors.push(t('配乐素材不是 open 状态，不能导出。', 'Score asset is not open; export blocked.'));
       var needsLocalAudio = p.score.source === 'byok' || p.score.source === 'local-engine' || p.score.source === 'local-upload';
       if (needsLocalAudio && !(S.local.audio && S.local.audio.source === p.score.source)) errors.push(p.score.source === 'local-engine'
-        ? t('本地引擎生成的配乐尚未取回浏览器：请在右侧“最近生成”点“填入工程”，或重新生成。', 'The generated score is not in this browser session: re-apply it from Recent generations or generate again.')
-        : t('当前配乐通道需要先上传本机音频文件才能导出。', 'This score channel requires uploading a local audio file before export.'));
+        ? t('本地生成的配乐需要重新取回：请到第 2 步“配乐与画面”的本地生成里点“重新填入”，或重新生成。', 'The generated score must be re-applied: go to step 2 “Score & visual” → local generation → re-apply, or generate again.')
+        : t('当前配乐来自本地上传或第三方 API，需要先在第 2 步“配乐与画面”选择音频文件。', 'This score comes from a local upload or third-party API — choose the audio file in step 2 “Score & visual”.'));
       if (p.score.source === 'site-library' && !p.score.preview) errors.push(t('配乐缺少预览/音频文件。', 'Score has no audio source.'));
     }
     if (p.visual) {
@@ -1947,8 +2208,8 @@
         var localVisualReady = !!(S.local.visual && S.local.visual.meta && S.local.visual.meta.kind === p.visual.kind);
         var localNeeded = !!p.visual.local_name && !localVisualReady;
         if (localNeeded) errors.push(p.visual.origin === 'local-engine'
-          ? t('本地生成的视频尚未取回浏览器：请在右侧“最近生成”点“填入工程”，或重新生成。', 'The generated video is not in this browser session: re-apply it from Recent generations or generate again.')
-          : t('画面是本地上传素材，重新打开页面后需重新选择文件。', 'Visual was a local upload; please choose the file again after reopening.'));
+          ? t('本地生成的视频需要重新取回：请到第 2 步“配乐与画面”的本地生成里重新填入，或重新生成。', 'The generated video must be re-applied: go to step 2 “Score & visual” → local generation → re-apply, or generate again.')
+          : t('画面是本地上传素材，请到第 2 步“配乐与画面”重新选择文件。', 'The visual is a local upload — choose the file again in step 2 “Score & visual”.'));
         if (!p.visual.src && !localVisualReady) errors.push(t('画面槽位没有可用文件。', 'Visual slot has no usable file.'));
         if (p.visual.src) {
           var mv = ((S.data.mvs && S.data.mvs.mvs) || []).find(function (m) { return m.preview === p.visual.src; });
@@ -1966,34 +2227,73 @@
   }
   function exportWarnings(p) {
     var w = [];
-    if (p.score && p.score.is_preview_excerpt) w.push(t('配乐为 25 秒站点预览片段，不是完整歌曲；正式发布请使用完整曲目并在授权范围内使用。', 'Score is a 25 s preview excerpt, not the full song; use the full track within its licence for release.'));
+    if (p.score && p.score.is_preview_excerpt) w.push(t('配乐为 25 秒站点预览片段（不是完整歌曲），超出时会自动循环；正式发布请使用完整曲目并在授权范围内使用。', 'Score is a 25 s preview excerpt (not the full track) and loops automatically when longer than 25 s; use the full track within its licence for release.'));
     if (p.visual && p.visual.kind === 'video' && p.visual.src && /mv_teaser_15s\.mp4$/.test(p.visual.src)) w.push(t('画面是 15 秒 MV 预告，超出部分会循环；导出不会包含原 MV 的声音。', 'Visual is a 15 s MV teaser and loops beyond 15 s; original MV audio is not included.'));
     return w;
   }
   function renderExport() {
     var p = S.project;
     clear(dom.export);
-    dom.export.appendChild(h('div', { class: 'wb-card-h' }, h('h2', {}, h('span', { class: 'wb-step', text: '05' }), t('导出（浏览器本地）', 'Export (in-browser)'))));
+    dom.export.appendChild(h('div', { class: 'wb-card-h' },
+      h('h2', {}, h('span', { class: 'wb-step', text: '03' }), t('导出成片', 'Export')),
+      h('p', { class: 'wb-card-sub', text: t('确认下面三项都打勾后，点“导出 MP4 视频”。文件在浏览器里生成，不会上传。', 'When all three items below are ticked, click Export MP4. The file is created in your browser and never uploaded.') })
+    ));
     var body = h('div', { class: 'wb-card-b wb-export-box' });
-    body.appendChild(h('div', { class: 'wb-tiny', text: t('输出：', 'Output: ') + p.resolution.width + '×' + p.resolution.height + ' · ' + p.fps + ' fps · ' + p.duration_s + ' s · ' + p.aspect }));
     var errs = validateForExport(p);
     var warns = exportWarnings(p);
+
+    // At-a-glance readiness checklist with jump-back links.
+    var checks = h('div', { class: 'wb-check-list' });
+    function checkRow(ok, cls, title, sub, tab, actionText) {
+      return h('div', { class: 'wb-check-row ' + (ok ? 'ok' : cls) },
+        h('span', { class: 'wb-check-ico', 'aria-hidden': 'true', text: ok ? '✓' : '!' }),
+        h('div', { class: 'wb-check-text' }, h('b', { text: title }), h('span', { class: 'wb-tiny', text: sub })),
+        h('button', { class: 'wb-mini-link', type: 'button', text: actionText || t('修改', 'Edit'), onclick: function () { setActiveTab(tab); } })
+      );
+    }
+    var themeReady = !!(p.theme && p.theme.theme_id) || (p.shots && p.shots.length > 0);
+    checks.appendChild(checkRow(themeReady, 'bad', t('主题与分镜', 'Topic & shots'),
+      p.theme && p.theme.theme_id ? (themeTitleOf(p.theme) || p.theme.theme_id) + ' · ' + p.shots.length + t(' 个镜头', ' shots') : t('自定义项目', 'Custom project') + ' · ' + p.shots.length + t(' 个镜头', ' shots'), 'basic'));
+    var scoreMissing = scoreAssetMissing(p);
+    var scoreOk = !!p.score && !scoreMissing;
+    checks.appendChild(checkRow(scoreOk, scoreMissing ? 'bad' : 'muted',
+      scoreOk ? t('配乐已准备好', 'Score ready') : scoreMissing ? t('配乐需要重新选择', 'Score needs a file') : t('未选择配乐', 'No score'),
+      scoreOk ? scoreSummaryTitle(p) + (p.score.is_preview_excerpt ? t(' · 25 秒预览片段（自动循环）', ' · 25 s preview (loops)') : '') : scoreMissing ? t('文件不在浏览器里，请重新选择或生成。', 'File is not in this browser — re-choose or regenerate.') : t('不选也能导出，但导出的视频没有声音。', 'You can export, but the video will be silent.'),
+      'models', t('去配乐', 'Fix')));
+    var visMissing = visualAssetMissing(p);
+    checks.appendChild(checkRow(!visMissing, 'bad', visMissing ? t('画面需要重新选择', 'Visual needs a file') : t('画面已准备好', 'Visual ready'),
+      visMissing ? t('文件不在浏览器里，请重新选择或生成。', 'File is not in this browser — re-choose or regenerate.') : visualLabel(p.visual),
+      'models', t('去画面', 'Fix')));
+    body.appendChild(checks);
+
+    body.appendChild(h('div', { class: 'wb-export-meta' },
+      h('span', { text: p.resolution.width + '×' + p.resolution.height }),
+      h('span', { text: p.fps + ' fps' }),
+      h('span', { text: p.duration_s + t(' 秒', ' s') }),
+      h('span', { text: p.aspect })
+    ));
     if (errs.length) {
-      body.appendChild(h('div', { class: 'wb-banner bad', style: 'margin:0' }, h('span', { text: t('导出已锁定：', 'Export blocked: ') + errs.join(' ') })));
+      body.appendChild(h('div', { class: 'wb-banner bad', style: 'margin:0' }, h('span', { text: t('还不能导出：', 'Cannot export yet: ') + errs.join(' ') })));
     }
-    if (warns.length) {
-      body.appendChild(h('div', { class: 'wb-banner warn', style: 'margin:0' }, h('span', { text: warns.join(' ') })));
-    }
-    var exportBtn = h('button', { class: 'wb-btn primary', type: 'button', disabled: S.export.busy || errs.length > 0, text: S.export.busy ? t('导出中…', 'Exporting…') : t('导出 720p MP4', 'Export 720p MP4'), onclick: doExport });
-    var provBtn = h('button', { class: 'wb-btn', type: 'button', text: t('导出 provenance.json', 'Export provenance.json'), onclick: function () {
-      var prov = buildProvenance(p, null);
-      downloadBlob(new Blob([JSON.stringify(prov, null, 2)], { type: 'application/json' }), safeName(p.name) + '.provenance.json');
-    } });
-    body.appendChild(h('div', { class: 'wb-inline' }, exportBtn, provBtn));
+    var exportBtn = h('button', { class: 'wb-btn primary wb-export-btn', type: 'button', id: 'wb-export-btn', disabled: S.export.busy || errs.length > 0, text: S.export.busy ? t('正在导出…', 'Exporting…') : t('导出 720p MP4 视频', 'Export 720p MP4'), onclick: doExport });
+    body.appendChild(h('div', { class: 'wb-inline' }, exportBtn,
+      h('button', { class: 'wb-btn', type: 'button', text: t('导出工程 JSON', 'Export project JSON'), onclick: exportProjectFile })
+    ));
     var bar = h('div', { class: 'wb-progress', id: 'wb-exp-progress' }, h('i', { style: 'width:' + Math.round((S.export.progress || 0) * 100) + '%' }));
-    var status = h('div', { class: 'wb-status-text ' + (S.export.kind || ''), id: 'wb-exp-status', text: S.export.error ? t('导出失败：', 'Export failed: ') + S.export.error : (S.export.text || t('导出在浏览器内完成：优先 WebCodecs + mp4-muxer 生成 MP4；不支持 AAC 的浏览器会明确改用 MediaRecorder 实时导出 WebM。不会上传任何文件。', 'Export runs in your browser: WebCodecs + mp4-muxer for MP4 when AAC is supported; otherwise MediaRecorder exports WebM in real time and says so. Nothing is uploaded.')) });
+    var status = h('div', { class: 'wb-status-text ' + (S.export.kind || ''), id: 'wb-exp-status', text: S.export.error ? t('导出失败：', 'Export failed: ') + S.export.error : (S.export.text || t('点上面的按钮即可开始；导出期间请保持这个页面打开。', 'Click the button above to start; keep this page open while exporting.')) });
     body.appendChild(bar); body.appendChild(status);
-    body.appendChild(h('p', { class: 'wb-tiny', text: t('导出会同时下载视频与 provenance.json（含管线、素材、SHA-256、许可卡与 AI 声明）；本地素材的哈希已写入项目记录。', 'Export downloads the video and provenance.json (pipeline, assets, SHA-256, licence card, AI disclosure); local asset hashes are recorded in the project.') }));
+
+    body.appendChild(h('details', { class: 'wb-adv' },
+      h('summary', { text: t('导出说明、来源记录与许可提示', 'Export notes, provenance & licence') }),
+      h('div', { class: 'wb-adv-body' },
+        warns.length ? h('div', { class: 'wb-banner warn', style: 'margin:0' }, h('span', { text: warns.join(' ') })) : null,
+        h('p', { class: 'wb-tiny', text: t('浏览器会生成 720p MP4，并同时下载 provenance.json（记录管线、素材、SHA-256、许可与 AI 声明）。站点发布用的 25 秒预览配乐会自动循环填满时长；正式发布请换成完整授权曲目。', 'The browser creates a 720p MP4 and downloads provenance.json (pipeline, assets, SHA-256, licence and AI disclosure). Site 25 s preview scores loop to fill the duration; use the full licensed track for release.') }),
+        h('div', { class: 'wb-inline' },
+          h('button', { class: 'wb-btn sm', type: 'button', text: t('导出 provenance.json', 'Export provenance.json'), onclick: function () { dom.exportProv(); } })
+        ),
+        h('p', { class: 'wb-tiny', text: t('本地素材的哈希已写入项目记录；如果浏览器不支持 WebCodecs，会自动改用 MediaRecorder 并明确提示导出格式。', 'Local asset hashes are recorded in the project; if WebCodecs is unavailable the browser falls back to MediaRecorder and clearly reports the format.') })
+      )
+    ));
     dom.export.appendChild(body);
   }
   function updateExportProgress(p, text) {
@@ -2063,9 +2363,26 @@
     var off = new OAC(2, total, sr);
     var node = off.createBufferSource(); node.buffer = decoded; node.connect(off.destination);
     var start = scoreStart();
-    if (start >= decoded.duration) start = 0;
-    var avail = Math.max(0, decoded.duration - start);
-    if (avail > 0) node.start(0, start, Math.min(p.duration_s, avail));
+    if (start >= decoded.duration || decoded.duration <= 0.05) start = 0;
+    // Site previews are exactly 25 s but projects can be 28–48 s. Loop the preview
+    // excerpt so playback and export never fall silent halfway through the video.
+    var loop = !!(p.score && p.score.is_preview_excerpt);
+    if (loop) {
+      var pos = start % decoded.duration;
+      var remaining = p.duration_s;
+      var offset = 0;
+      var guard = 0;
+      while (remaining > 0.01 && guard < 64) {
+        var seg = Math.min(remaining, decoded.duration - pos);
+        if (seg <= 0.001) break;
+        var segNode = off.createBufferSource(); segNode.buffer = decoded; segNode.connect(off.destination);
+        segNode.start(offset, pos, seg);
+        offset += seg; remaining -= seg; pos = 0; guard++;
+      }
+    } else {
+      var avail = Math.max(0, decoded.duration - start);
+      if (avail > 0) node.start(0, start, Math.min(p.duration_s, avail));
+    }
     return await off.startRendering();
   }
 
@@ -2302,17 +2619,129 @@
   }
 
   // ─────────────────────────── preview engine ───────────────────────────
+  function scoreShouldLoop() {
+    var p = S.project;
+    return !!(p && p.score && p.score.is_preview_excerpt);
+  }
+  function audioTargetTime(t) {
+    var P = S.playback;
+    var start = scoreStart();
+    var dur = P.audioDuration;
+    if (dur && dur > 0.05) {
+      if (scoreShouldLoop()) return ((start + t) % dur + dur) % dur;
+      return Math.max(0, Math.min(dur - 0.04, start + t));
+    }
+    return start + t;
+  }
+  function mediaErrorText(err) {
+    var code = err && err.code;
+    if (code === 1) return t('加载被取消', 'loading aborted');
+    if (code === 2) return t('网络错误', 'network error');
+    if (code === 3) return t('音频解码失败', 'audio decode failed');
+    if (code === 4) return t('格式不支持或文件无法读取', 'unsupported format or unreadable file');
+    return t('未知错误', 'unknown error');
+  }
+  function updateMediaStatusUI() {
+    if (!dom.mediaStatus || !S.project) return;
+    var p = S.project, P = S.playback;
+    clear(dom.mediaStatus);
+    dom.mediaStatus.removeAttribute('title');
+    function add(text, cls) { dom.mediaStatus.appendChild(h('span', { class: 'wb-ms-item ' + (cls || ''), text: text })); }
+    // Audio
+    var hasScore = !!p.score;
+    var aSrc = hasScore ? scoreSrc() : null;
+    if (!hasScore) add(t('配乐：未选择（静音）', 'Score: none (silent)'), 'muted');
+    else if (!aSrc) {
+      add(t('配乐：文件不在浏览器里', 'Score: file missing'), 'bad');
+      dom.mediaStatus.appendChild(h('button', { class: 'wb-ms-link', type: 'button', text: t('去第 2 步重新选择', 'Fix in step 2'), onclick: function () { setActiveTab('models'); } }));
+    } else if (P.audioState === 'error') {
+      add(t('配乐：加载失败（画面可继续播放）', 'Score: failed to load (video can still play)'), 'bad');
+      if (P.audioError) dom.mediaStatus.title = P.audioError;
+    } else if (P.playing) {
+      if (P.audio && !P.audio.paused && P.audio.readyState >= 2) add(t('配乐：播放中', 'Score: playing'), 'good');
+      else if (P.audioState === 'loading' || !P.audioState) add(t('配乐：缓冲中…', 'Score: buffering…'), 'warn');
+      else add(t('配乐：等待播放', 'Score: waiting'), '');
+    } else if (P.audioState === 'loading') add(t('配乐：加载中…', 'Score: loading…'), 'warn');
+    else if (P.audio && P.audio.readyState >= 2) {
+      if (scoreShouldLoop() && P.audioDuration && scoreStart() + p.duration_s > P.audioDuration + 0.2) add(t('配乐：已就绪（预览片段自动循环）', 'Score: ready (preview loops)'), 'good');
+      else add(t('配乐：已就绪', 'Score: ready'), 'good');
+    } else add(t('配乐：准备中…', 'Score: preparing…'), '');
+    dom.mediaStatus.appendChild(h('span', { class: 'wb-ms-sep', 'aria-hidden': 'true', text: '·' }));
+    // Visual
+    if (!p.visual || p.visual.kind === 'template') add(t('画面：模板背景', 'Visual: template'), '');
+    else {
+      var vSrc = visualSrc();
+      if (!vSrc) add(t('画面：文件不在浏览器里', 'Visual: file missing'), 'bad');
+      else if (P.videoError) add(t('画面：加载失败（已回退模板背景）', 'Visual: load failed (template fallback)'), 'bad');
+      else if (p.visual.kind === 'video' && (!P.video || P.video.readyState < 2)) add(t('画面：加载中…', 'Visual: loading…'), 'warn');
+      else if (p.visual.kind === 'image' && (!P.image || !P.image.complete)) add(t('画面：加载中…', 'Visual: loading…'), 'warn');
+      else add(t('画面：' + (p.visual.kind === 'image' ? '图片已就绪' : '视频已就绪'), p.visual.kind === 'image' ? 'Visual: image ready' : 'Visual: video ready'), 'good');
+    }
+  }
   function ensureAudio() {
     var P = S.playback;
+    var p = S.project;
     var src = scoreSrc();
-    if (!src) { if (P.audio) { P.audio.pause(); P.audio = null; P.audioKey = null; } return null; }
-    if (P.audioKey !== src) {
-      if (P.audio) P.audio.pause();
-      P.audio = new Audio(src);
-      P.audio.preload = 'auto';
-      P.audioKey = src;
+    if (!src) {
+      if (P.audio) { try { P.audio.pause(); } catch (e) {} P.audio = null; P.audioKey = null; }
+      P.audioState = (p && p.score) ? 'missing' : 'none';
+      P.audioDuration = 0; P.audioError = '';
+      updateMediaStatusUI();
+      return null;
     }
-    return P.audio;
+    if (P.audioKey !== src || !P.audio) {
+      if (P.audio) { try { P.audio.pause(); } catch (e) {} }
+      var audio = new Audio();
+      audio.preload = 'auto';
+      audio.playsInline = true;
+      P.audio = audio; P.audioKey = src;
+      P.audioState = 'loading'; P.audioDuration = 0; P.audioError = '';
+      audio.addEventListener('loadedmetadata', function () {
+        if (P.audio !== audio) return;
+        P.audioDuration = (audio.duration && isFinite(audio.duration)) ? audio.duration : 0;
+        audio.loop = scoreShouldLoop();
+        if (audio.readyState >= 2) P.audioState = 'ready';
+        if (P.playing && !audio.paused && audio.readyState >= 1) {
+          var want = audioTargetTime(P.t);
+          if (isFinite(want) && Math.abs(audio.currentTime - want) > 0.25) { try { audio.currentTime = want; } catch (e) {} }
+        }
+        updateMediaStatusUI();
+      });
+      audio.addEventListener('loadeddata', function () {
+        if (P.audio !== audio) return;
+        if (P.audioState === 'loading') P.audioState = 'ready';
+        updateMediaStatusUI();
+      });
+      audio.addEventListener('canplay', function () {
+        if (P.audio !== audio) return;
+        if (P.audioState === 'loading') P.audioState = 'ready';
+        if (P.playing && !audio.paused && audio.readyState >= 1) {
+          var want = audioTargetTime(P.t);
+          if (isFinite(want) && Math.abs(audio.currentTime - want) > 0.3) { try { audio.currentTime = want; } catch (e) {} }
+        }
+        updateMediaStatusUI();
+      });
+      audio.addEventListener('playing', function () { if (P.audio !== audio) return; P.audioState = 'ready'; P.audioError = ''; updateMediaStatusUI(); });
+      audio.addEventListener('waiting', function () { if (P.audio !== audio) return; P.audioState = 'loading'; updateMediaStatusUI(); });
+      audio.addEventListener('stalled', function () { if (P.audio !== audio) return; if (audio.readyState < 2) { P.audioState = 'loading'; updateMediaStatusUI(); } });
+      audio.addEventListener('pause', function () { if (P.audio !== audio) return; updateMediaStatusUI(); });
+      audio.addEventListener('ended', function () { if (P.audio !== audio) return; updateMediaStatusUI(); });
+      audio.addEventListener('error', function () {
+        if (P.audio !== audio) return;
+        P.audioState = 'error';
+        P.audioError = mediaErrorText(audio.error);
+        updateMediaStatusUI();
+        if (P.lastAudioErrorShown !== src) {
+          P.lastAudioErrorShown = src;
+          setBanner(t('配乐加载失败（', 'Score failed to load (') + P.audioError + t('）。画面仍可播放，但没有声音；请检查网络，或到第 2 步“配乐与画面”重新选择配乐。', '). Video can still play without sound; check your connection or re-choose the score in step 2 “Score & visual”.'), 'warn', [{ label: t('去配乐与画面', 'Fix in Score & visual'), onclick: function () { setActiveTab('models'); } }]);
+        }
+      });
+      audio.src = src;
+    }
+    var a = P.audio;
+    a.loop = scoreShouldLoop();
+    if (p && p.score) a.volume = Math.max(0, Math.min(1, p.score.volume != null ? p.score.volume : 1));
+    return a;
   }
   function ensureVideo() {
     var P = S.playback;
@@ -2321,6 +2750,7 @@
     if (!isVideo || !src) {
       if (P.video) { try { P.video.pause(); } catch (e) {} P.video.remove(); P.video = null; P.videoKey = null; }
       P.videoPainted = false;
+      if (!isVideo) P.videoError = '';
       return null;
     }
     if (P.videoKey !== src) {
@@ -2330,9 +2760,22 @@
       v.src = src;
       v.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0';
       dom.mediaBox.appendChild(v);
-      P.video = v; P.videoKey = src; P.videoPainted = false;
+      P.video = v; P.videoKey = src; P.videoPainted = false; P.videoError = '';
       ['playing', 'seeked', 'timeupdate'].forEach(function (evt) {
-        v.addEventListener(evt, function () { if (v.readyState >= 2) P.videoPainted = true; });
+        v.addEventListener(evt, function () { if (P.video !== v) return; if (v.readyState >= 2) P.videoPainted = true; });
+      });
+      v.addEventListener('loadeddata', function () { if (P.video !== v) return; P.videoError = ''; updateMediaStatusUI(); });
+      v.addEventListener('canplay', function () { if (P.video !== v) return; P.videoError = ''; updateMediaStatusUI(); });
+      v.addEventListener('playing', function () { if (P.video !== v) return; P.videoError = ''; updateMediaStatusUI(); });
+      v.addEventListener('seeked', function () { if (P.video !== v) return; P.videoPainted = true; updateMediaStatusUI(); });
+      v.addEventListener('error', function () {
+        if (P.video !== v) return;
+        P.videoError = mediaErrorText(v.error);
+        updateMediaStatusUI();
+        if (P.lastVideoErrorShown !== src) {
+          P.lastVideoErrorShown = src;
+          setBanner(t('画面加载失败（', 'Visual failed to load (') + P.videoError + t('）；预览会回退到模板背景，可到第 2 步重新选择画面。', '); preview falls back to the template background — re-choose the visual in step 2.'), 'warn', [{ label: t('去配乐与画面', 'Fix in Score & visual'), onclick: function () { setActiveTab('models'); } }]);
+        }
       });
     }
     return P.video;
@@ -2343,49 +2786,95 @@
     var isImage = S.project && S.project.visual && S.project.visual.kind === 'image';
     if (!isImage || !src) { P.image = null; P.imageKey = null; return null; }
     if (P.imageKey !== src) {
-      var img = new Image(); img.onload = function () { drawAt(P.t); }; img.src = src;
-      P.image = img; P.imageKey = src;
+      var img = new Image();
+      img.onload = function () { P.videoError = ''; drawAt(P.t); updateMediaStatusUI(); };
+      img.onerror = function () { P.videoError = t('图片加载失败', 'image load failed'); updateMediaStatusUI(); };
+      img.src = src;
+      P.image = img; P.imageKey = src; P.videoError = '';
     }
     return P.image;
   }
   function syncPreviewMedia() {
-    ensureAudio(); ensureVideo(); ensureImage();
+    ensureAudio(); ensureVideo(); ensureImage(); updateMediaStatusUI();
   }
   function togglePlay() { if (S.playback.playing) stopPlayback(); else startPlayback(); }
   function startPlayback() {
     var p = S.project, P = S.playback;
-    if (p.duration_s <= 0) return;
+    if (!p || p.duration_s <= 0) return;
+    if (P.playing) return;
     if (P.t >= p.duration_s - 0.05) P.t = 0;
     P.playing = true;
+    P.playToken = (P.playToken || 0) + 1;
+    var token = P.playToken;
     P.startWall = performance.now(); P.startT = P.t;
-    var audio = ensureAudio();
-    if (audio) { try { audio.currentTime = scoreStart() + P.t; audio.volume = Math.max(0, Math.min(1, (p.score && p.score.volume != null) ? p.score.volume : 1)); audio.play().catch(function () {}); } catch (e) {} }
-    var video = ensureVideo();
-    if (video) { try { var vd = video.duration && isFinite(video.duration) ? video.duration : 0; if (vd) video.currentTime = P.t % vd; video.play().catch(function () {}); } catch (e) {} }
     updatePlayButton();
+    var audio = ensureAudio();
+    if (audio) {
+      try {
+        audio.loop = scoreShouldLoop();
+        audio.volume = Math.max(0, Math.min(1, (p.score && p.score.volume != null) ? p.score.volume : 1));
+        if (audio.readyState >= 1) {
+          var want = audioTargetTime(P.t);
+          try { audio.currentTime = want; } catch (e) {}
+        }
+        var pr = audio.play();
+        if (pr && pr.catch) pr.catch(function (err) {
+          if (P.playToken !== token || !P.playing) return;
+          if (err && err.name === 'AbortError') return;
+          P.audioState = 'error';
+          P.audioError = (err && err.name === 'NotAllowedError') ? t('浏览器阻止了播放，请再点一次“播放”', 'Browser blocked playback — click Play again') : ((err && err.message) || String(err));
+          updateMediaStatusUI();
+        });
+      } catch (err) {
+        P.audioState = 'error'; P.audioError = (err && err.message) || String(err); updateMediaStatusUI();
+      }
+    }
+    var video = ensureVideo();
+    if (video) {
+      try {
+        if (video.readyState >= 1) {
+          var vd = video.duration && isFinite(video.duration) ? video.duration : 0;
+          if (vd) video.currentTime = P.t % vd;
+        }
+        var vp = video.play();
+        if (vp && vp.catch) vp.catch(function (err) {
+          if (P.playToken !== token || !P.playing) return;
+          if (err && err.name === 'AbortError') return;
+          P.videoError = (err && err.message) || String(err);
+          updateMediaStatusUI();
+        });
+      } catch (err) { P.videoError = (err && err.message) || String(err); updateMediaStatusUI(); }
+    }
+    updateMediaStatusUI();
     P.raf = requestAnimationFrame(tickPlayback);
   }
   function stopPlayback(silent) {
     var P = S.playback;
     P.playing = false;
+    P.playToken = (P.playToken || 0) + 1;
     cancelAnimationFrame(P.raf);
     if (P.audio) { try { P.audio.pause(); } catch (e) {} }
     if (P.video) { try { P.video.pause(); } catch (e) {} }
     updatePlayButton();
+    updateMediaStatusUI();
   }
   function tickPlayback(ts) {
     var P = S.playback, p = S.project;
     if (!P.playing) return;
-    var tNow;
-    if (P.audio && !P.audio.paused && P.audio.readyState >= 2) tNow = P.audio.currentTime - scoreStart();
-    else tNow = P.startT + (ts - P.startWall) / 1000;
+    // The wall clock is authoritative so a slow-loading or failed audio element can never
+    // freeze the timeline, and looping a 25 s preview never rewinds the playhead.
+    var tNow = P.startT + (ts - P.startWall) / 1000;
     if (tNow >= p.duration_s) { P.t = p.duration_s; drawAt(P.t); updateTimeUI(); stopPlayback(); return; }
     P.t = Math.max(0, tNow);
-    if (P.video && P.video.readyState >= 2) {
+    if (P.audio && !P.audio.paused && P.audio.readyState >= 1 && P.audioDuration > 0) {
+      var want = audioTargetTime(P.t);
+      if (isFinite(want) && Math.abs(P.audio.currentTime - want) > 0.35) { try { P.audio.currentTime = want; } catch (e) {} }
+    }
+    if (P.video && P.video.readyState >= 2 && p.visual && p.visual.kind === 'video') {
       var vd = P.video.duration && isFinite(P.video.duration) ? P.video.duration : 0;
-      if (vd && p.visual && p.visual.loop !== false) {
-        var target = P.t % vd;
-        if (Math.abs(P.video.currentTime - target) > 0.3) { try { P.video.currentTime = target; } catch (e) {} }
+      if (vd) {
+        var target = (p.visual.loop === false) ? Math.min(P.t, vd - 0.04) : (P.t % vd);
+        if (Math.abs(P.video.currentTime - target) > 0.35) { try { P.video.currentTime = target; } catch (e) {} }
       }
     }
     drawAt(P.t); updateTimeUI();
@@ -2397,7 +2886,9 @@
     P.t = val;
     if (P.playing) { P.startWall = performance.now(); P.startT = val; }
     var audio = ensureAudio();
-    if (audio) { try { audio.currentTime = scoreStart() + val; } catch (e) {} }
+    if (audio && audio.readyState >= 1) {
+      try { audio.currentTime = audioTargetTime(val); } catch (e) {}
+    }
     var video = ensureVideo();
     if (video && video.readyState >= 1) {
       var vd = video.duration && isFinite(video.duration) ? video.duration : 0;
@@ -2406,7 +2897,7 @@
         try { video.currentTime = target; video.addEventListener('seeked', function once() { video.removeEventListener('seeked', once); drawAt(P.t); }); } catch (e) { drawAt(P.t); }
       }
     }
-    drawAt(val); updateTimeUI();
+    drawAt(val); updateTimeUI(); updateMediaStatusUI();
   }
   function updatePlayButton() { if (dom.playBtn) dom.playBtn.textContent = S.playback.playing ? '⏸ ' + t('暂停', 'Pause') : '▶ ' + t('播放', 'Play'); }
   function updateTimeUI() {
@@ -2560,7 +3051,12 @@
     var p = S.project;
     dom.previewTitle.textContent = (themeTitleOf(p.theme) || p.name) + ' · ' + p.resolution.width + '×' + p.resolution.height + ' · ' + p.duration_s + ' s';
     var msgs = [];
-    if (p.score) msgs.push(t('配乐：', 'Score: ') + (p.score.model_name || '') + (p.score.is_preview_excerpt ? t('（25 秒预览片段）', ' (25 s preview)') : ''));
+    if (p.score) {
+      if (scoreAssetMissing(p)) msgs.push(t('注意：配乐文件不在浏览器里，请到第 2 步重新选择或生成。', 'Note: the score file is not in this browser — re-choose or regenerate it in step 2.'));
+      else msgs.push(t('配乐：', 'Score: ') + (scoreSummaryTitle(p) || p.score.model_name || '') + (p.score.is_preview_excerpt ? t('（25 秒站点预览片段，超出自动循环）', ' (25 s site preview, loops when longer)') : ''));
+    }
+    if (p.visual && p.visual.kind === 'video' && p.visual.src) msgs.push(t('画面：15 秒静音预告，自动循环。', 'Visual: 15 s muted teaser, loops automatically.'));
+    if (visualAssetMissing(p)) msgs.push(t('注意：画面文件不在浏览器里，请到第 2 步重新选择或生成。', 'Note: the visual file is not in this browser — re-choose or regenerate it in step 2.'));
     if (p.provenance && p.provenance.ai_disclosure) msgs.push(p.provenance.ai_disclosure);
     if (p.notes) msgs.push(p.notes);
     if (pvisualPending(p)) msgs.push(t('注意：画面引用了待复核 MV 预告，导出会被锁定。', 'Note: visual references a pending MV teaser; export is locked.'));
@@ -2582,8 +3078,9 @@
     S.playback.t = 0;
     resetLlmForProject(S.project);
     ensureLlmSlot(S.project); syncModelSlots(S.project);
+    fillEnginePromptFromProject();
     scheduleSave(); renderAll();
-    setBanner(t('已打开示例工程：', 'Demo project opened: ') + d.name + t('。配乐为 25 秒站点预览，画面为 15 秒 MV 预告；字幕是模板文案，不是原 MV 逐句歌词。', '. Score is a 25 s site preview, visual is a 15 s MV teaser, and subtitles are template copy — not lyric-synced from the original MV.'), 'warn');
+    setBanner(t('已打开示例工程：', 'Demo project opened: ') + d.name + t('。这是 15 秒试装：配乐为 25 秒站点预览（自动循环），画面是 MV 预告，字幕为模板文案。', '. This is a 15 s demo: the score is a 25 s site preview (loops), the visual is an MV teaser, and subtitles are template copy.'), '');
   }
   function newBlank() {
     S.themeSeq++;
@@ -2592,6 +3089,7 @@
     S.playback.t = 0;
     resetLlmForProject(S.project);
     ensureLlmSlot(S.project); syncModelSlots(S.project);
+    fillEnginePromptFromProject();
     scheduleSave(); setActiveTab('basic'); renderAll(); clearBanner();
   }
   function setThemeDetailGuard(p, req, tid) {
@@ -2623,6 +3121,7 @@
     if (!p.subtitle_style) p.subtitle_style = subtitleStyle();
     resetLlmForProject(p);
     updateVisualSlot(); syncModelSlots(p);
+    fillEnginePromptFromProject();
     p.updated_at = nowIso(); scheduleSave(); renderAll(); clearBanner();
     var defaultScenes = p.shots.map(function (s) { return s.scene; });
     var detail = null;
@@ -2641,14 +3140,14 @@
         if (a) p.score = scoreFromAsset(a);
       }
       syncModelSlots(p); scheduleSave();
-      renderStoryboard(); renderModelSlots(); renderExport(); drawAt(S.playback.t); updatePreviewMeta(); updateSummary(); renderStepNav();
+      renderStoryboard(); renderModelSlots(); renderExport(); syncPreviewMedia(); drawAt(S.playback.t); updatePreviewMeta(); updateSummary(); renderStepNav();
       setBanner(t('已切换主题，但主题详情加载失败（', 'Topic switched, but loading topic details failed (') + ((e && e.message) || String(e)) + t('）；已载入基础主题卡，可刷新重试或手选素材。', '); the base topic card is loaded; reload to retry or pick assets manually.'), 'warn');
       return;
     }
     syncModelSlots(p); scheduleSave();
-    renderStoryboard(); renderModelSlots(); renderExport(); drawAt(S.playback.t); updatePreviewMeta(); updateSummary(); renderStepNav();
-    if (p.score) setBanner(t('已切换主题并载入公开首选配乐；可按需在“素材”页替换或修改字幕。', 'Topic switched and its public best-pick score loaded; swap assets or edit subtitles as needed.'), 'good');
-    else setBanner(th.published ? t('已切换主题；该主题当前没有可用的开放配乐素材。', 'Topic switched; no open score asset is currently available for it.') : t('该主题尚未生成成品（batch-01 已发布 10/220）；已加载主题卡与默认管线，可先搭模板，或从素材库/本地上传配乐。', 'This topic has no generated outputs yet (10/220 published in batch-01); its topic card and default pipeline are loaded — build a template or use an asset/local upload for score.'), th.published ? 'good' : 'warn');
+    renderStoryboard(); renderModelSlots(); renderExport(); syncPreviewMedia(); drawAt(S.playback.t); updatePreviewMeta(); updateSummary(); renderStepNav();
+    if (p.score) setBanner(t('已切换主题并载入公开首选配乐；可在第 2 步“配乐与画面”替换，或继续下一步预览导出。', 'Topic switched and its public best-pick score loaded; swap it in step 2 “Score & visual”, or go on to preview and export.'), 'good');
+    else setBanner(th.published ? t('已切换主题；该主题当前没有可用的开放配乐素材。', 'Topic switched; no open score asset is currently available for it.') : t('该主题尚未生成成品（batch-01 已发布 10/220）；已加载主题卡与默认分镜，可到第 2 步选择素材或上传配乐。', 'This topic has no generated outputs yet (10/220 published in batch-01); its topic card and default shots are loaded — pick an asset or upload a score in step 2.'), th.published ? 'good' : 'warn');
   }
   function onPipelineChange(pid) {
     var p = S.project; if (!p) return;
@@ -2665,7 +3164,7 @@
     applyTemplateKeepScenes(p, tpl); fitSubtitles(p);
     p.subtitle_style = p.subtitle_style || subtitleStyle();
     syncModelSlots(p); scheduleSave(); renderAll();
-    setBanner(t('已切换示范管线：', 'Pipeline switched: ') + pipe.id + t('；分镜已按该管线模板重置，当前主题保留，可继续在“素材”页调整配乐与画面。', '; shots reset to its template, current topic kept; adjust score and visual on the Assets tab.'), 'good');
+    setBanner(t('已切换示范管线：', 'Pipeline switched: ') + pipe.id + t('；分镜已按该管线模板重置，当前主题保留，可到第 2 步“配乐与画面”调整配乐与画面。', '; shots reset to its template, current topic kept; adjust score and visual in step 2 “Score & visual”.'), 'good');
   }
   function onTemplateChange(tid) {
     var p = S.project;
@@ -2693,12 +3192,14 @@
       if (!S.project.subtitle_style) S.project.subtitle_style = subtitleStyle();
       resetLlmUi();
       ensureLlmSlot(S.project); syncModelSlots(S.project);
+      var restored = await restoreLocalMediaForProject(S.project);
       S.playback.t = 0;
       scheduleSave(); renderAll();
       var warns = [];
-      if (p.visual && p.visual.local_name) warns.push(t('项目引用了本地上传画面“' + p.visual.local_name + '”，请重新选择文件后再导出。', 'Project references local upload “' + p.visual.local_name + '”; choose the file again before export.'));
-      if (p.score && (p.score.source === 'byok' || p.score.source === 'local-engine' || p.score.source === 'local-upload')) warns.push(t('配乐来自本地上传/外部通道，请重新上传音频文件后再导出。', 'Score came from a local/external channel; upload the audio again before export.'));
-      setBanner(t('已导入项目：', 'Project imported: ') + p.name + (warns.length ? '。' + warns.join(' ') : ''), warns.length ? 'warn' : 'good');
+      if (p.visual && p.visual.local_name && !restored.visual && !S.local.visual) warns.push(t('项目引用了本地画面“' + p.visual.local_name + '”，请到“配乐与画面”重新选择文件后再导出。', 'Project references local visual “' + p.visual.local_name + '”; re-choose the file in Score & visual before export.'));
+      if (p.score && (p.score.source === 'byok' || p.score.source === 'local-engine' || p.score.source === 'local-upload') && !restored.audio && !S.local.audio) warns.push(t('项目的本地配乐在浏览器缓存中找不到，请到“配乐与画面”重新上传或生成。', 'The project’s local score was not found in this browser’s cache; re-upload or regenerate it in Score & visual.'));
+      var restoredNote = (restored.audio || restored.visual) ? t('已恢复浏览器中保存的本地配乐/画面文件。', 'Restored the locally saved score/visual file(s) from this browser.') : '';
+      setBanner(t('已导入项目：', 'Project imported: ') + p.name + (warns.length ? '。' + warns.join(' ') : '') + (restoredNote ? ' ' + restoredNote : ''), warns.length ? 'warn' : 'good');
     } catch (e) {
       setBanner(t('导入失败：', 'Import failed: ') + ((e && e.message) || String(e)), 'bad');
     }
@@ -2792,7 +3293,7 @@
       if (S.project && S.project.theme && S.project.theme.theme_id === ma.theme_id) {
         S.project.score = scoreFromAsset(ma); S.project.score.preview = ma.preview;
         afterScoreChange(); saveDraftNow();
-        setBanner(t('已按模型「', 'Loaded for model "') + (modelInfo ? modelInfo.name : wantModel) + t('」载入开放曲目 ', '": open track ') + ma.asset_id + t('（主题 ', ' (topic ') + ma.theme_id + t('）；可在第 04 步替换或继续导出。', '); swap it in step 04 or continue to export.'), 'good');
+        setBanner(t('已按模型「', 'Loaded for model "') + (modelInfo ? modelInfo.name : wantModel) + t('」载入开放曲目 ', '": open track ') + ma.asset_id + t('（主题 ', ' (topic ') + ma.theme_id + t('）；可在第 2 步“配乐与画面”替换或继续导出。', '); swap it in step 2 “Score & visual” or continue to export.'), 'good');
       }
       finishDeepLink(); return;
     }
@@ -2829,8 +3330,19 @@
       S.project = draft; if (!S.project.subtitle_style) S.project.subtitle_style = subtitleStyle();
       resetLlmUi();
       ensureLlmSlot(S.project); syncModelSlots(S.project); S.draftRestored = true;
+      var restoredDraft = await restoreLocalMediaForProject(S.project);
       renderAll();
-      setBanner(t('已恢复上次保存在本浏览器的草稿；新开项目可点“新建空白项目”。', 'Restored the draft saved in this browser; use “New blank project” to start fresh.'), '', [{ label: t('新建空白项目', 'New blank project'), onclick: function () { localStorage.removeItem(LS_DRAFT); newBlank(); } }]);
+      var draftActions = [{ label: t('新建空白项目', 'New blank project'), onclick: function () { localStorage.removeItem(LS_DRAFT); newBlank(); } }];
+      var needsLocalAudio = S.project.score && ['local-upload', 'byok', 'local-engine'].indexOf(S.project.score.source) >= 0 && !S.local.audio;
+      var needsLocalVisual = S.project.visual && S.project.visual.kind !== 'template' && S.project.visual.local_name && !S.project.visual.src && !S.local.visual;
+      if (needsLocalAudio || needsLocalVisual) {
+        draftActions.unshift({ label: t('去配乐与画面重新选择', 'Fix in Score & visual'), onclick: function () { setActiveTab('models'); } });
+        setBanner(t('已恢复上次的草稿，但上次保存在浏览器里的本地配乐或画面文件找不到了；请到“配乐与画面”重新选择/上传，或重新生成。', 'Restored your draft, but the locally stored score/visual file is no longer available in this browser; re-choose it or regenerate in Score & visual.'), 'warn', draftActions);
+      } else if (restoredDraft.audio || restoredDraft.visual) {
+        setBanner(t('已恢复上次的草稿，并恢复了本地保存的配乐/画面文件，可以继续试听或导出。', 'Restored your draft together with the locally saved score/visual files — you can preview or export again.'), 'good', draftActions);
+      } else {
+        setBanner(t('已恢复上次保存在本浏览器的草稿；新开项目可点“新建空白项目”。', 'Restored the draft saved in this browser; use “New blank project” to start fresh.'), '', draftActions);
+      }
       finishDeepLink(); return;
     }
     // default: first batch-01 demo if available
@@ -2838,8 +3350,9 @@
     if (firstDemo) {
       S.project = applyDemo(firstDemo); S.playback.t = 0;
       resetLlmUi(); ensureLlmSlot(S.project); syncModelSlots(S.project);
+      fillEnginePromptFromProject();
       renderAll();
-      setBanner(t('已载入 batch-01 示例工程；可切换主题、模板或新建空白项目。', 'Loaded the first batch-01 demo project; switch topic/template or create a blank project.'), 'good');
+      setBanner(t('已载入一个 15 秒示例工程：点中间“播放”就能试听；也可点左侧“1 选主题”换主题。配乐为 25 秒站点预览（自动循环），字幕为模板文案。', 'Loaded a 15 s demo project: press Play to preview, or use “1 Topic” to switch topics. The score is a 25 s site preview (loops) and captions are template copy.'), 'good');
     } else { newBlank(); }
     finishDeepLink();
   }
@@ -2860,7 +3373,11 @@
       var root = document.getElementById('wb-root');
       if (root) {
         clear(root);
-        root.appendChild(h('div', { class: 'wb-error', role: 'alert' }, h('b', { text: t('工作台加载失败', 'Workbench failed to load') }), h('p', { text: ((e && e.message) || String(e)) + ' · ' + t('请通过站点地址访问 /workbench/（不能用 file:// 直接打开）。', 'Open /workbench/ via the site (file:// is not supported).') })));
+        root.appendChild(h('div', { class: 'wb-error', role: 'alert' },
+          h('b', { text: t('工作台加载失败', 'Workbench failed to load') }),
+          h('p', { text: ((e && e.message) || String(e)) + ' · ' + t('请检查网络后重试，或通过站点地址访问 /workbench/。', 'Check your connection and retry, or open /workbench/ via the site.') }),
+          h('button', { class: 'wb-btn primary', type: 'button', text: t('刷新重试', 'Reload'), onclick: function () { location.reload(); } })
+        ));
       }
     }
   }

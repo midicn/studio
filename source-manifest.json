@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "build": "20261231e",
+  "build": "20261231f",
   "files": {
     ".gitattributes": {
       "bytes": 8,
@@ -1371,8 +1371,8 @@
       "sha256": "9f5c6616b73e8f7ab9715b9082e6b5ddb58943b01202fff67fa93e2713c4bd83"
     },
     "deploy/index.html": {
-      "bytes": 56928,
-      "sha256": "d10240c7912c19448a95bba170c582b3c12ee32a45880bd7f15718d0cfd5b236"
+      "bytes": 57309,
+      "sha256": "f5595946ab07605d6062ec6415a04d6fb308faa0507b704f5d790538a18c382a"
     },
     "favicon.ico": {
       "bytes": 4481,
@@ -1384,7 +1384,7 @@
     },
     "file-manifest.json": {
       "bytes": 43820,
-      "sha256": "645668c5f3a03600c3539a14e2b0d41c20938421f61a988b9065dc2fb55d0de4"
+      "sha256": "44788f9e9e8e2dc5fa13e71c0836b92e5308842b2bf34a140a611fdf19abbab2"
     },
     "index.html": {
       "bytes": 26581,
@@ -1420,7 +1420,7 @@
     },
     "release.json": {
       "bytes": 4478,
-      "sha256": "5433ad1f4c9fe8f6c01eeeb04374b832f0831eb18af9fe97528d080e8745b871"
+      "sha256": "1fd2cb96c0a910b5d62873c9de98c31f1e88a193cf943dcf1e8a800978c445c2"
     },
     "robots.txt": {
       "bytes": 422,
@@ -1447,20 +1447,20 @@
       "sha256": "e48fbc8d20d4888b6ac60b27feeaf66a3e1e5890fd4b68026b86d4a2b46bc39a"
     },
     "workbench/app.js": {
-      "bytes": 199569,
-      "sha256": "1d73a4583d19963d70d9fdc131f691ce0e31191cfb9f619211e49a607039807d"
+      "bytes": 234788,
+      "sha256": "c7b880c9771c5ab6416ca95d384ac7472b9732bdd65eb1625f1f85b0e1868bed"
     },
     "workbench/index.html": {
-      "bytes": 22214,
-      "sha256": "c294b26e72031da6787e12968a909bdc1796a7b1d247999a2ab2957c099d2eb8"
+      "bytes": 22102,
+      "sha256": "21febc57732b9b09eec2c30adf87c17c390824149443c1796bbff7b8892944e0"
     },
     "workbench/manifest.json": {
       "bytes": 711,
-      "sha256": "182122badbc04defae5bf9c945a1584b13c1a2ec88de7633650180697cb5bfe2"
+      "sha256": "de74b3fd267a72b94a94835d6b3916f7777839f3a6d008f9720cfd6c0107b0f9"
     },
     "workbench/styles.css": {
-      "bytes": 52429,
-      "sha256": "943defe2f5845628937a99e9f1f35be2a09fed4c48efc2bac961edf908480516"
+      "bytes": 65012,
+      "sha256": "41874d47dad5ce71eb929480ab9f9160bd17631b8e8f0e62fab2046989a15935"
     },
     "workbench/vendor/mp4-muxer.js": {
       "bytes": 73921,
